@@ -50,12 +50,17 @@ class Adapter:
         rid = req.get("id") if isinstance(req, dict) else None
         def error(code, message):
             return {"jsonrpc":"2.0","id":rid,"error":{"code":code,"message":message}}
+        # MCP request IDs are strings or integers. Never echo an arbitrary
+        # object or an overflowing JSON number into the stdio response.
+        if isinstance(req, dict) and "id" in req and type(rid) not in (int, str):
+            rid = None
+            return error(-32600, "Invalid request id")
         if not isinstance(req, dict) or req.get("jsonrpc") != "2.0" or not isinstance(req.get("method"),str):
             return error(-32600,"Invalid request")
         method = req["method"]
         params = req.get("params",{})
         if "id" not in req:
-            if method == "notifications/initialized" and self.initialized:
+            if method == "notifications/initialized" and self.initialized and isinstance(params, dict):
                 self.ready = True
             return None
         if not isinstance(params,dict):
@@ -64,7 +69,9 @@ class Adapter:
             if self.initialized:
                 return error(-32600,"Already initialized")
             requested = params.get("protocolVersion")
-            version = requested if isinstance(requested,str) and requested in VERSIONS else "2025-11-25"
+            if not isinstance(requested, str) or not requested:
+                return error(-32602, "Invalid protocol version")
+            version = requested if requested in VERSIONS else "2025-11-25"
             self.initialized = True
             out = {"protocolVersion":version,"capabilities":{"tools":{}},
                    "serverInfo":{"name":"blender-connector-dev","version":VERSION}}

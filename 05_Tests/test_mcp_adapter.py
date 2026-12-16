@@ -50,6 +50,50 @@ class MCPTests(unittest.TestCase):
         r,=run(req("tools/list"),init=False)
         self.assertEqual(r["error"]["code"],-32002)
 
+    def test_negotiation_and_ready_transition(self):
+        for requested in ("2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25", "future"):
+            with self.subTest(requested=requested):
+                init = req("initialize", {"protocolVersion": requested}, "init")
+                hello, early, duplicate, ready = run(
+                    init, {"jsonrpc": "2.0", "method": "notifications/initialized", "params": []},
+                    req("tools/list"), init,
+                    {"jsonrpc": "2.0", "method": "notifications/initialized"},
+                    req("tools/list", id="list"), init=False)
+                self.assertEqual(hello["id"], "init")
+                expected = "2025-11-25" if requested == "future" else requested
+                self.assertEqual(hello["result"]["protocolVersion"], expected)
+                self.assertEqual(early["error"]["code"], -32002)
+                self.assertEqual(duplicate["error"]["code"], -32600)
+                self.assertEqual(ready["id"], "list")
+                self.assertEqual(len(ready["result"]["tools"]), 3)
+
+    def test_invalid_version_does_not_initialize(self):
+        invalid, valid = run(req("initialize", {"protocolVersion": []}),
+                             req("initialize", {"protocolVersion": "2025-11-25"}, 2), init=False)
+        self.assertEqual(invalid["error"]["code"], -32602)
+        self.assertIn("serverInfo", valid["result"])
+
+    def test_bad_ids_are_not_reflected_or_fatal(self):
+        invalid = [None, True, [], {"private": "omit-me"}, 1.5]
+        rows = run(*(req("ping", id=i) for i in invalid), req("ping", id=0))
+        self.assertEqual(len(rows), len(invalid) + 1)
+        for row in rows[:-1]:
+            self.assertIsNone(row["id"])
+            self.assertEqual(row["error"]["code"], -32600)
+        self.assertEqual(rows[-1], {"jsonrpc": "2.0", "id": 0, "result": {}})
+
+    def test_overflowing_id_keeps_stdio_alive(self):
+        payload = ('{"jsonrpc":"2.0","id":1e999,"method":"ping"}\n'
+                   '{"jsonrpc":"2.0","id":2,"method":"ping"}\n')
+        proc = subprocess.run([sys.executable, str(SERVER)], input=payload,
+                              text=True, capture_output=True, timeout=8, check=True, env={
+                                  k: v for k, v in os.environ.items() if k != "BLENDER_CONNECTOR_PAIRING"
+                              })
+        bad, good = map(json.loads, proc.stdout.splitlines())
+        self.assertEqual(bad["error"]["code"], -32600)
+        self.assertIsNone(bad["id"])
+        self.assertEqual(good["result"], {})
+
     def test_tool_list(self):
         r,=run(req("tools/list"))
         self.assertEqual({t["name"] for t in r["result"]["tools"]},
