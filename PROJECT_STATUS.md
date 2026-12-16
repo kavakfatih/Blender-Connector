@@ -5,3 +5,9 @@
 - FAZ 00/05 gerçek ChatGPT aracı hâlâ erişilemiyor; docs/plan/yüzey sınırlaması raporlandı. Public tunnel veya plan değişikliği yok.
 - Dal phase-05-mcp-integration; ONAY 01–03 bekliyor.
 - Sonraki: CI kanıtı, hedef istemcide gerçek araç keşfi; kullanıcı kontrolü gerektiğinde açıkça bildir.
+
+## FAZ 05B
+- v0.0.8 Windows/Linux 54/54 CI OK; macOS pending. Real ChatGPT invocation still absent.
+- Probe private metadata exists; permissions query says not_installed. Root cause unknown.
+- KULLANICI KONTROLÜ GEREKLİ: check existing Probe installation and supported local thread, then actual BC-TEST-004 ping if possible. No new desktop build needed.
+- Evidence: 07_Reports/BC-TEST-004.md. Main and gate approvals unchanged.
