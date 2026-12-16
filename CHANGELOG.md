@@ -4,6 +4,8 @@
 - Windows CI tek EXE ile bağımsız ZIP ve yerel katalog ZIP'i üretiyor. Tanı paketi kullanıcı makinesine kurulmadı.
 - MCP Python SDK ve bpy ile salt okunur sahne, oturum iptali ve yerel katalog kontrolleri eklendi. [Sonuçlar ve geri dönüş](07_Reports/PHASE_05_MCP_DIAGNOSTICS.md).
 - Normal Chat araç erişimi halen doğrulanmadı. [BC-TEST-007](02_ChatGPT_Plugin/LOCAL_TEST.md) mevcut kaynağın görünürlüğünü sınar.
+- Windows Probe testi mevcut BC006 klasörünü doğrudan doğrulayabiliyor ve katalog, süreç, el sıkışma ile listeleme adımlarını bildiriyor. Başsız Blender testi, yerel masaüstü okumasıyla MCP sahne özetini karşılaştırıyor. [Windows test kanıtı ve geri dönüş](07_Reports/BC-TEST-007_RESULT.md)
+- ChatGPT Desktop Çalışma görünümünde Windows Probe seçilebildi. Kullanıcı denemesinde `connector_ping` oturumda kullanılamadı ve araç kartı oluşmadı. [BC-TEST-007 sonucu](07_Reports/BC-TEST-007_RESULT.md)
 
 ## 0.0.8 — 2026-12-16 (MCP geliştirme adayı)
 - Read-only stdio adapter, 3 tools, 12 new tests. Real ChatGPT tool access blocked, local host pairing handoff pending.

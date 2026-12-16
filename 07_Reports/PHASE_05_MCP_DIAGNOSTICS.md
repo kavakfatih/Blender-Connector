@@ -3,6 +3,8 @@
 16 Aralık 2026 · Başlangıç `phase-05-windows-probe` / `b379c1a384330d3425af65a395f19b2f4a25eee4`.
 Çalışma dalı `phase-05-mcp-diagnostics`. Normal Chat için T00-01 açık. BC-TEST-007 hedef cihazda çalıştırılmadı.
 
+Bu satır referans commit `728baba` sırasındaki durumu kaydeder. Hedef Windows cihazındaki sonraki paket, Codex, Blender ve pilot UI kontrolleri [BC-TEST-007 sonuç kaydında](BC-TEST-007_RESULT.md). ChatGPT Desktop Çalışma görünümünde Windows Probe seçilebildi, ancak kullanıcı denemesinde araç çağrısı yapılamadı.
+
 ## Sonuç
 
 Hedef PC'de Probe bağımsız çalışmış. ChatGPT'nin o EXE'yi başlattığını gösteren işlem kaydı, el sıkışma veya araç yanıtı yok. Boş keşif listesi, sunucunun başarılı bir `tools/list` isteğine boş liste döndürdüğünü göstermiyor. İlk eksik kanıt, aynı hesap ve sohbet bağlamında yerel kaynağın etkinliği ve istemcinin sunucuyu başlatması. Kök neden henüz kesinleşmedi.

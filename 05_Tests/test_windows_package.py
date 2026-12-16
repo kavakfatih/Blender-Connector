@@ -10,6 +10,7 @@ from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "06_Installers/Windows"))
 import package_probe as build
+from windows_probe_binary import catalog_probe
 
 
 class WindowsPackageTests(unittest.TestCase):
@@ -50,3 +51,19 @@ class WindowsPackageTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     build.package(self.source, self.exe, self.root, catalog=True)
                 shutil.copyfile(build.SOURCE / filename, path)
+
+    def test_extracted_catalog_resolves_only_expected_executable(self):
+        local = build.package(self.source, self.exe, self.root, catalog=True)
+        extracted = self.root / "extracted catalog"
+        with ZipFile(local) as archive:
+            archive.extractall(extracted)
+        target, cwd = catalog_probe(extracted)
+        self.assertEqual(target, (extracted / build.PREFIX / build.EXE).resolve())
+        self.assertEqual(cwd, (extracted / build.PREFIX).resolve())
+
+        market_path = extracted / build.CATALOG
+        market = json.loads(market_path.read_text(encoding="utf-8"))
+        market["plugins"][0]["source"]["path"] = "../probe"
+        market_path.write_text(json.dumps(market), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Unexpected local catalog entry"):
+            catalog_probe(extracted)

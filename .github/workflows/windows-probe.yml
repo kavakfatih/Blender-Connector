@@ -1,7 +1,7 @@
 name: Standalone Windows MCP probe
 on:
   push:
-    branches: [phase-05-windows-probe, phase-05-mcp-diagnostics]
+    branches: [phase-05-windows-probe, phase-05-mcp-diagnostics, phase-05-windows-bc-test-007]
     paths:
       - ".github/workflows/windows-probe.yml"
       - "02_ChatGPT_Plugin/probe_windows/**"
@@ -32,6 +32,8 @@ jobs:
           python -m pip install mcp==1.30.0
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m zipfile -e BlenderConnectorProbe_Windows_Local_v0.0.3.zip "local probe"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python 05_Tests/windows_probe_binary.py --catalog "local probe"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python 05_Tests/mcp_sdk_smoke.py --windows-package "local probe/plugins/blender-connector-probe-windows"
       - uses: actions/upload-artifact@v4

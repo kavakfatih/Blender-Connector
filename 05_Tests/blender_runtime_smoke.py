@@ -1,4 +1,5 @@
 """Run inside real headless Blender with --python-exit-code 1."""
+import argparse
 import bpy
 import importlib
 import json
@@ -9,22 +10,38 @@ import time
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--expect-version", default="4.5", metavar="MAJOR.MINOR")
+args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+assert bpy.app.background and not bpy.data.filepath, "Use a fresh headless factory scene"
+assert ".".join(map(str, bpy.app.version[:2])) == args.expect_version, bpy.app.version
 sys.path.insert(0, str(root / "04_Blender_Addon"))
 addon = importlib.import_module("blender_connector")
-assert bpy.app.version[:2] == (4, 5), bpy.app.version
 addon.register()
 child = None
 try:
     assert bpy.ops.connector.start_bridge() == {"FINISHED"}
     addon._refresh()
-    code = """import sys,json
+    code = """import json
+import sys
 from desktop.blender_client import BlenderSession
-s=BlenderSession()
-s.pair(sys.stdin.read())
-scene=s.read_scene()
-print(json.dumps({'scene':scene['scene'],'objects':scene['object_count'],'names':[o['name'] for o in scene['objects']]}))
+from mcp_test_support import call, data, run
+
+pairing = sys.stdin.read()
+session = BlenderSession()
+session.pair(pairing)
+scene = session.read_scene()
+response, = run(call("blender_scene_info"), pairing=pairing)
+assert response["result"]["isError"] is False
+summary = {key: scene[key] for key in ("scene", "object_count", "objects_truncated", "units")}
+summary["objects"] = [{key: obj[key] for key in ("name", "type", "dimensions_bu")}
+                      for obj in scene["objects"]]
+assert data(response) == {"status": "ok", "data": summary}
+print(json.dumps({"scene": scene["scene"], "objects": scene["object_count"],
+                  "names": [obj["name"] for obj in scene["objects"]]}))
 """
-    env = dict(os.environ, PYTHONPATH=str(root / "09_Connector_Desktop"))
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(
+        str(root / folder) for folder in ("09_Connector_Desktop", "05_Tests")))
     child = subprocess.Popen([os.environ["CONNECTOR_TEST_PYTHON"], "-c", code],
                              stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                              stderr=subprocess.PIPE, text=True, env=env)
@@ -43,6 +60,7 @@ print(json.dumps({'scene':scene['scene'],'objects':scene['object_count'],'names'
     assert bpy.ops.connector.stop_bridge() == {"FINISHED"}
     assert not addon._bridge.running
     print("REAL_BLENDER_SMOKE_OK", bpy.app.version_string, json.dumps(result))
+    print("REAL_BLENDER_MCP_SCENE_OK")
 finally:
     if child is not None and child.poll() is None:
         child.kill()

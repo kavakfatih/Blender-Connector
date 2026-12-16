@@ -7,33 +7,12 @@ import subprocess
 import sys
 import unittest
 from bridge_test_support import pumped
+from mcp_test_support import SERVER, call, data, req, run
 
 ROOT = Path(__file__).resolve().parents[1]
-SERVER = ROOT / "03_MCP_Server/server.py"
 spec = importlib.util.spec_from_file_location("mcp_test_bridge",ROOT/"04_Blender_Addon/blender_connector/bridge.py")
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
-
-def req(method,params=None,id=1):
-    return {"jsonrpc":"2.0","id":id,"method":method,"params":params or {}}
-
-def call(name,args=None):
-    return req("tools/call",{"name":name,"arguments":args or {}},3)
-
-def run(*messages,pairing=None,init=True):
-    env = dict(os.environ)
-    env.pop("BLENDER_CONNECTOR_PAIRING",None)
-    if pairing is not None:
-        env["BLENDER_CONNECTOR_PAIRING"]=pairing
-    prefix = [req("initialize",{"protocolVersion":"2025-11-25"}),
-              {"jsonrpc":"2.0","method":"notifications/initialized"}] if init else []
-    p = subprocess.run([sys.executable,str(SERVER)],input="".join(json.dumps(m)+"\n" for m in prefix+list(messages)),
-                       text=True,capture_output=True,timeout=8,check=True,env=env)
-    assert not p.stderr,p.stderr
-    return [json.loads(l) for l in p.stdout.splitlines()][int(init):]
-
-def data(response):
-    return json.loads(response["result"]["content"][0]["text"])
 
 class MCPTests(unittest.TestCase):
     def setUp(self):
