@@ -6,3 +6,5 @@
 - KULLANICI KONTROLÜ GEREKLİ: Windows Probe kurulumu ve BC-TEST-005 gerçek araç çağrısı. Python gerekmez; güvenlik uyarısı varsa dur. Blender sahnesi/anahtar paylaşımı yok.
 - macOS dalı phase-05-macos-pilot korunuyor; iki derleme başarısız, teşhis Windows kabulü sonrasına ertelendi.
 - Aktif dal phase-05-windows-probe. ONAY 01–03 bekliyor. Kanıt: 07_Reports/BC-TEST-005.md.
+
+- BC-TEST-005 kullanıcı sonucu NOT EXECUTED; gerçek araç yok. Bağımsız izin sorgusu not_installed, araç keşfi []. Yeni kişisel eklenti oluşturulmayacak. BC-TEST-006 yerel kaynak ve gerçek Windows EXE teşhisi için ayrı test ZIP'i hazırlandı. Kullanıcı kontrolü gerekli; yerel Work desteği doğrulanmazsa tekrarlı kurulum durdurulacak. Rapor: 07_Reports/BC-TEST-005_RESULT.md.
