@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## Yayımlanmadı — 2026-12-16 · FAZ 05I
+
+- Normal Sohbet önceliği, doğrudan tarayıcı bağlamı hatası, özel paket görünürlüğü ve güncel resmî MCP erişim koşulları kaydedildi. Work geliştirmesi beklemeye alındı. [05I raporu](07_Reports/PHASE_05I_NORMAL_CHAT.md). Üretim kodu değişmedi.
+
 ## Yayımlanmadı — 2026-12-16 · FAZ 05H
 
 - Windows loopback üzerinde yalnızca sentetik `connector_ping` sunan WebMCP prototipi eklendi. Yerleşik tarayıcıda gerçek keşif, çağrı ve sekme izolasyonu doğrulandı. ChatGPT Desktop Çalışma'daki kullanıcı çağrısı geçti. Normal Sohbet'te tarayıcı bağlamı hatası çağrıyı engelledi. [FAZ 05H teknik raporu](07_Reports/PHASE_05H_WEBMCP.md)
