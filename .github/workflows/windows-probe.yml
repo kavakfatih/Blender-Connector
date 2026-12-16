@@ -1,0 +1,28 @@
+name: Standalone Windows MCP probe
+on:
+  push:
+    branches: [phase-05-windows-probe]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - run: python -m pip install pyinstaller==6.16.0
+      - run: python -m PyInstaller --noconfirm --onefile --console --name BlenderConnectorProbe 02_ChatGPT_Plugin/probe_windows/server/probe.py
+      - run: python 05_Tests/windows_probe_binary.py
+      - run: python 06_Installers/Windows/package_probe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BlenderConnectorProbe-Windows-v0.0.3
+          path: |
+            BlenderConnectorProbe_Windows_v0.0.3.zip
+            BlenderConnectorProbe_Windows_v0.0.3.sha256
+          if-no-files-found: error

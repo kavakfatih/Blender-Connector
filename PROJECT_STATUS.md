@@ -1,15 +1,7 @@
 # Proje durumu
-- 2026-12-16 — v0.0.8 MCP geliştirme adayı; main v0.0.1 korunuyor. Kullanıcının v0.0.7 Windows pilotu değişmedi.
-- FAZ 04B: BC-TEST-003 kullanıcı ekran görüntüsü ile GUI, eşleştirme ve üç objelik sahne okuma başarılı. Lifecycle ve macOS açık.
-- FAZ 05: üç salt-okunur MCP aracı, stdio adapter ve 12 yeni test eklendi; CI bekliyor. Yerel host pairing handoff henüz yok.
-- FAZ 00/05 gerçek ChatGPT aracı hâlâ erişilemiyor; docs/plan/yüzey sınırlaması raporlandı. Public tunnel veya plan değişikliği yok.
-- Dal phase-05-mcp-integration; ONAY 01–03 bekliyor.
-- Sonraki: CI kanıtı, hedef istemcide gerçek araç keşfi; kullanıcı kontrolü gerektiğinde açıkça bildir.
-
-## FAZ 05B
-- v0.0.8 Windows/Linux 54/54 CI OK; macOS pending. Real ChatGPT invocation still absent.
-- Probe private metadata exists; permissions query says not_installed. Root cause unknown.
-- KULLANICI KONTROLÜ GEREKLİ: check existing Probe installation and supported local thread, then actual BC-TEST-004 ping if possible. No new desktop build needed.
-- Evidence: 07_Reports/BC-TEST-004.md. Main and gate approvals unchanged.
-
-- BC-TEST-004 UI kanıtı: Probe detay sayfasında Şimdi dene, Ayarlar ve Blender-probe MCP satırı görünüyor. Kurulum/çalışma durumu kesin değil. İzin sorgusu tekrar not_installed; araç yok. Sonraki kullanıcı kontrolü: MCP satırındaki dişli menüsü; ayar değişikliği yok.
+- 2026-12-16 — MCP v0.0.8; kullanıcı Windows pilotu v0.0.7 korunuyor, main v0.0.1 korunuyor.
+- FAZ 05: 54/54 Windows/Linux CI başarılı; macOS açık. ChatGPT MCP gerçek çağrı yok.
+- BC-TEST-004: Probe v0.0.2 UI kurulu görünüyor; izin sorgusu not_installed; araç keşfi yok.
+- BC-TEST-005: ikinci Windows PC PowerShell python3/python bulunamadı; py sonucu görünmüyor. Python bağımlılığını kaldırmak için ayrı Windows x64 standalone Probe v0.0.3 aday kaynakları ve derleme/test workflow eklendi. EXE, ZIP, ChatGPT kurulumu henüz doğrulanmadı.
+- Dal phase-05-windows-probe. Önceki plugin ve pilot değiştirilmedi. ONAY 01–03 bekliyor.
+- Sonraki: derleme ve artifact sonuçlarını doğrula, desteklenen yükleme yolunu değerlendir. Şu an kullanıcı işlemi yok.
