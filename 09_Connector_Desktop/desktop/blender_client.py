@@ -5,7 +5,7 @@ import math
 import re
 
 MAX_RESPONSE = 2_100_000
-BRIDGE_VERSION = "0.0.5"
+BRIDGE_VERSION = "0.0.7"
 
 class PairingError(ValueError):
     pass

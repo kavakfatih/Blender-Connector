@@ -1,3 +1,2 @@
-# Windows kurulum
-
-FAZ 08 hedefi; henüz kurulum paketi yok.
+# Windows Pilot
+v0.0.7 portable build workflow, not installed or verified yet. PyInstaller 6.16.0 (GPLv2-or-later with distribution exception; https://pypi.org/project/pyinstaller/6.16.0/). Full distribution dependency/license inventory and signing remain pending; private pilot only. Official Blender 4.5.0 baseline archive and official checksum downloaded at CI run; patch releases and Windows real runtime need separate validation. Pilot packaging requires real headless smoke and frozen Windows self-test success. No claim of GUI or ChatGPT connection. Instructions: PILOT_TR.md.
