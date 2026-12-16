@@ -1,0 +1,13 @@
+{
+  "name": "blender-connector-probe-windows",
+  "version": "0.0.3",
+  "description": "Windows x64 standalone local MCP diagnostic. No Blender or scene access.",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Blender Connector Probe Windows",
+    "shortDescription": "Standalone Windows local MCP test",
+    "longDescription": "Windows x64 standalone local MCP diagnostic. No Blender or scene access.",
+    "category": "Other",
+    "capabilities": []
+  }
+}

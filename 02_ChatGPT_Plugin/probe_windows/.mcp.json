@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "blender-probe-windows": {
+      "type": "stdio",
+      "command": "./server/BlenderConnectorProbe.exe",
+      "args": [],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

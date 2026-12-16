@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "blender-connector-probe-windows",
+  "version": "0.0.3",
+  "description": "Windows x64 standalone local MCP diagnostic. No Blender or scene access.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Blender Connector Probe Windows",
+        "shortDescription": "Standalone Windows local MCP test"
+      }
+    }
+  }
+}
