@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "blender-connector-probe-macos",
+  "version": "0.0.3",
+  "description": "Standalone macOS local MCP diagnostic. No Blender or scene access.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Blender Connector Probe macOS",
+        "shortDescription": "Standalone macOS local MCP test"
+      }
+    }
+  }
+}

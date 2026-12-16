@@ -1,0 +1,13 @@
+{
+  "name": "blender-connector-probe-macos",
+  "version": "0.0.3",
+  "description": "Standalone macOS local MCP diagnostic. No Blender or scene access.",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Blender Connector Probe macOS",
+    "shortDescription": "Standalone macOS local MCP test",
+    "longDescription": "Standalone macOS local MCP diagnostic. No Blender or scene access.",
+    "category": "Other",
+    "capabilities": []
+  }
+}
