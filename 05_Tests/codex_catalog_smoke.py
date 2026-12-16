@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import traceback
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,13 +61,15 @@ def check(proc):
         "status": "ok", "challenge": "BC-CATALOG", "runtime_os": platform.system(),
         "probe_version": "0.0.3", "blender_connected": False,
     }
-    print("CODEX_LOCAL_CATALOG_OK", platform.system())
+    print("::notice::CODEX_LOCAL_CATALOG_OK", platform.system(), flush=True)
 
 
 def main():
     if not __debug__ or not MARKET.is_file():
         raise RuntimeError("Expected assertions and a freshly extracted CI catalog")
-    with tempfile.TemporaryDirectory(prefix="bc-host-") as home:
+    profile = tempfile.TemporaryDirectory(prefix="bc-host-")
+    home = profile.name
+    try:
         env = {k: os.environ[k] for k in ("PATH", "SYSTEMROOT", "TEMP", "TMP", "PATHEXT")
                if k in os.environ}
         env.update(HOME=home, USERPROFILE=home, CODEX_HOME=home, APPDATA=home, LOCALAPPDATA=home)
@@ -80,12 +83,23 @@ def main():
                 check(proc)
             finally:
                 proc.stdin.close()
-                proc.terminate()
                 try:
-                    proc.wait(timeout=10)
+                    proc.wait(timeout=5)
                 except subprocess.TimeoutExpired:
                     proc.kill()
                 timer.cancel()
+    finally:
+        # Windows may still hold the cached PyInstaller EXE while the
+        # child exits after pipe closure. Never ignore a permanent lock.
+        deadline = time.monotonic() + 15
+        while True:
+            try:
+                profile.cleanup()
+                break
+            except PermissionError:
+                if time.monotonic() >= deadline:
+                    raise
+                time.sleep(0.25)
 
 
 if __name__ == "__main__":
