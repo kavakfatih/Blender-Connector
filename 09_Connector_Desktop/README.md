@@ -1,16 +1,9 @@
-# Blender Connector Desktop — v0.0.4 development candidate
+# Blender Connector Desktop v0.0.6 (development candidate)
+Standard library desktop diagnostics and read-only Blender pairing. No ChatGPT bridge, mutation, image capture or installer yet.
 
-The Python standard-library diagnostic core now has a first desktop interface using Tkinter. No Blender add-on, MCP bridge or real ChatGPT integration yet. No installer.
+From repository root: python -m unittest discover -s 05_Tests -v
+From 09_Connector_Desktop: python -m core --self-test ; python -m desktop
 
-From repository root:
+Tkinter and GUI session required. Pair from clipboard reads only a strict loopback endpoint and ephemeral token copied by the Blender Add-on v0.0.5. No arbitrary host, proxy, redirect, shell or file access. Pairing token kept in memory and not logged; clipboard cleared after success where possible, OS clipboard history may retain credentials. Do not paste pairing details into ChatGPT. Blender scene reads independent of local diagnostic service. Start Blender bridge explicitly; changing .blend stops bridge. Scene table shows object name/type and raw dimensions in Blender units, scale shown separately. No claim of CAD measurement tolerance. First 200 objects only. Status checked on explicit actions, not continuously; network operations can briefly block UI. Actual Blender, Tkinter and OS behavior unverified.
 
-    python -m unittest discover -s 05_Tests -v
-
-From 09_Connector_Desktop:
-
-    python -m core --self-test
-    python -m desktop
-
-Tkinter and a graphical session are required for the UI; the controller tests do not require a display. UI launch has not been verified on a real desktop. Start/stop/test operate on the real authenticated loopback health service; service starts only on explicit click. Activity log is in memory and does not contain tokens. Blender and ChatGPT remain explicitly not integrated.
-
-Core version 0.0.3; desktop version 0.0.4. Tkinter selected for the diagnostic prototype to avoid Qt dependencies; PySide6 remains an option subject to distribution/license review. Core uses loopback, OS-assigned port, per-start bearer token and strict Host validation. Not an MCP server; no internet exposure.
+Rollback: close desktop, stop/unregister add-on, discard development branch or revert changes. No autostart or system changes.
