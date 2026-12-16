@@ -8,3 +8,6 @@ User checkpoint: open existing private Probe from Desktop; inspect whether Insta
 
 ## Desktop UI evidence (user screenshot)
 Observed plugin details v0.0.2, buttons Ayarlar and Şimdi dene, MCP sunucuları 1, Blender-probe row with separate gear. No explicit install button or runtime status visible. Repeat permissions query still not_installed; tool discovery empty. UI and backend discrepancy remains; neither proves local process launch. Next diagnostic: inspect server-row gear without changing settings, capture visible runtime configuration/status/error with secrets redacted. Do not reinstall or change account yet. Screenshot not stored in repo.
+
+## Second Windows PC — plugin settings evidence
+User supplied plugin settings screenshot showing Blender Connector Probe v0.0.2 and Remove (Kaldır), indicating installed state in desktop UI. No MCP runtime status or launcher log visible. Independent permissions query still returns not_installed and no probe tool discovered in this thread; discrepancy persists. Repository manifest verified: stdio command python3, args ${PLUGIN_ROOT}/server/probe.py. Next diagnostic: on second PC, PowerShell python3 --version, python --version, py --version; determine executable availability without changes. No installation removal, account change or credentials. Screenshot not copied to repo.
