@@ -1,5 +1,14 @@
 # Değişiklik geçmişi
 
+## Yayımlanmadı — 2026-12-17 · BC-TEST-009
+
+- Normal ChatGPT sohbetinden özel Secure MCP Tunnel üzerinden gerçek yerel Windows Probe v0.0.3 çağrısı geçti; T00-01 sentetik erişim PASS. [Test sonucu](07_Reports/BC-TEST-009_RESULT.md). Canlı Blender bağlantısı henüz yok. Sadece belge güncellemesi, main birleştirilmedi.
+
+## Yayımlanmadı — 2026-12-16 · FAZ 05I
+
+- Normal Sohbet önceliği, doğrudan tarayıcı bağlamı hatası, özel paket görünürlüğü ve güncel resmî MCP erişim koşulları kaydedildi. Work geliştirmesi beklemeye alındı. [05I raporu](07_Reports/PHASE_05I_NORMAL_CHAT.md). Üretim kodu değişmedi.
+- BC-TEST-008 normal Sohbet özel uzak salt okunur MCP keşfi ve iki gerçek çağrı başarılı. Yerel tünel henüz kurulmadı.
+
 ## Yayımlanmadı — 2026-12-16 · FAZ 05H
 
 - Windows loopback üzerinde yalnızca sentetik `connector_ping` sunan WebMCP prototipi eklendi. Yerleşik tarayıcıda gerçek keşif, çağrı ve sekme izolasyonu doğrulandı. ChatGPT Desktop Çalışma'daki kullanıcı çağrısı geçti. Normal Sohbet'te tarayıcı bağlamı hatası çağrıyı engelledi. [FAZ 05H teknik raporu](07_Reports/PHASE_05H_WEBMCP.md)
