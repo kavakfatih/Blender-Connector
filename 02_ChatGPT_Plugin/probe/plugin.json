@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "blender-connector-probe",
+  "version": "0.0.2",
+  "description": "Read-only local MCP feasibility probe. Does not connect to Blender.",
+  "extensions": {"com.openai": {"interface": {"displayName": "Blender Connector Probe", "shortDescription": "Test local MCP connectivity"}}}
+}

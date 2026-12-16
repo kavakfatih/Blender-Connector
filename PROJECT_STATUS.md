@@ -1,13 +1,11 @@
 # Proje durumu
 
-- Sürüm: 0.0.1 (başlangıç dokümantasyonu)
+- Sürüm: 0.0.2 (geliştirme adayı; main 0.0.1)
 - Tarih: 2026-12-16
-- Aktif faz: FAZ 00 — teknik fizibilite
-- Durum: Açık
-- Önceki onaylar: Yok
-- Hedef: ChatGPT Desktop öncelikli, web sohbeti ayrı uyumluluk hedefi; Blender 4.5 LTS; Windows/macOS; Adam ve Codex bağımsızlığı.
-- Mevcut bulgu: GitHub depo okuma/yazma erişimi doğrulandı. Gerçek ChatGPT→Blender komut çağrısı ve görsel dönüş doğrulanmadı.
-- Blokerler: Hedef sohbet modunda MCP çalıştırma/kurulum yetkisi ve yerel erişim; açık kaynak lisans ve protokol incelemesi.
-- Testler: Henüz gerçekleştirilmedi.
-- Sonraki adım: FAZ 00 için güncel resmî belgeler, hedef istemci/hesap yetkileri ve mevcut MCP altyapısını incele; en küçük güvenli salt-okunur bağlantı deneyi tasarla ve gerçek sonucu kaydet.
-- Sonraki onay: ONAY 01 — FAZ 00–03 kabul kriterleri sağlandıktan sonra.
+- Aktif faz: FAZ 00 — teknik fizibilite (açık)
+- Dal: phase-00-feasibility
+- Hedef: ChatGPT Desktop yerel sohbet; Windows/macOS, Blender 4.5 LTS; Adam/Codex zorunlu değil.
+- Başarı: Resmî doküman araştırması, bağımsız salt-okunur MCP Probe, 8/8 izole test, kişisel eklenti paketi oluşturuldu.
+- Bloker: Gerçek ChatGPT Desktop araç çağrısı, yerel Python başlatma ve Blender bağlantısı; upstream sabit sürümü/lisans doğrulaması.
+- Sonraki adım: Kişisel Probe kurulumu ve connector_ping gerçek çağrısı. Ardından salt-okunur Blender bağlantı denemesi; sonuç kanıtını rapora ekle.
+- ONAY 01: henüz değil. FAZ 00–03 kabul kriterleri bekliyor.
