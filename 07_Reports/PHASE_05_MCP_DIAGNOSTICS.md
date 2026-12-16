@@ -3,7 +3,7 @@
 16 Aralık 2026 · Başlangıç `phase-05-windows-probe` / `b379c1a384330d3425af65a395f19b2f4a25eee4`.
 Çalışma dalı `phase-05-mcp-diagnostics`. Normal Chat için T00-01 açık. BC-TEST-007 hedef cihazda çalıştırılmadı.
 
-Bu satır referans commit `728baba` sırasındaki durumu kaydeder. Hedef Windows cihazındaki sonraki paket, Codex, Blender ve pilot UI kontrolleri [BC-TEST-007 sonuç kaydında](BC-TEST-007_RESULT.md). ChatGPT Desktop kontrolü bekleniyor.
+Bu satır referans commit `728baba` sırasındaki durumu kaydeder. Hedef Windows cihazındaki sonraki paket, Codex, Blender ve pilot UI kontrolleri [BC-TEST-007 sonuç kaydında](BC-TEST-007_RESULT.md). ChatGPT Desktop Çalışma görünümünde Windows Probe seçilebildi, ancak kullanıcı denemesinde araç çağrısı yapılamadı.
 
 ## Sonuç
 
