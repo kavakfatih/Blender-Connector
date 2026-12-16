@@ -1,3 +1,6 @@
-# Blender add-on
+# Blender Add-on v0.0.5
+Legacy installable add-on source targeting Blender 4.5 LTS. Not installed or validated in real Blender yet. For later packaging, zip blender_connector/ as top-level folder.
 
-Blender ana iş parçacığı üzerinde tipli bpy işlemleri, sahne okuma ve görüntü dönüşü. Henüz uygulanmadı.
+Explicit start/stop in View3D > Sidebar > Connector. The main-thread timer publishes bounded read-only scene snapshots; worker thread serves cached JSON only, without bpy access. Loopback ephemeral port, per-start bearer token, strict Host check, read-only endpoints, 5-second snapshot expiry. Opening another .blend stops the bridge. No external network exposure, file writing or arbitrary Python command. Pairing details can be copied locally; never paste into a chat or commit. Clipboard may be retained by OS history; stop bridge to invalidate credentials.
+
+Scene summary includes object types, dimensions in Blender units (not implicitly millimetres), parent, material slots, active camera, scene units and frame. Object list max 200, top-level collections only; not full scene inventory. Light/camera object types are included but detailed properties are deferred. Real Blender API behavior, UI registration, timer lifecycle and live scene validity require actual Blender tests. Desktop pairing client/UI will be added in FAZ 04.
