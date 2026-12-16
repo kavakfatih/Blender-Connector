@@ -2,7 +2,7 @@
 
 16 Aralık 2026 · Windows x64 öncelikli · FAZ 05 ve 05H açık · ONAY 01–03 bekliyor.
 
-- Geliştirme dalı `phase-05-windows-bc-test-007`, taban `phase-05-mcp-diagnostics` / `728baba`. Desktop ve eklenti v0.0.7, MCP v0.0.8 geliştirme sürümü, bağımsız Windows Probe v0.0.3.
+- BC-TEST-007 referans dalı `phase-05-windows-bc-test-007`, taban `phase-05-mcp-diagnostics` / `728baba`. Desktop ve eklenti v0.0.7, MCP v0.0.8 geliştirme sürümü, bağımsız Windows Probe v0.0.3.
 - [BC-TEST-003](07_Reports/BC-TEST-003.md) kullanıcı kaydı Windows yerel eşleştirme ve üç nesne okumasını doğruluyor. [BC-TEST-006](07_Reports/BC-TEST-006_RESULT.md) hedef Windows EXE için başarılı PowerShell sonucu içeriyor.
 - [FAZ 05 teknik raporu](07_Reports/PHASE_05_MCP_DIAGNOSTICS.md) 60 test, MCP SDK, sentetik başsız Blender 4.5.18 LTS, Windows paketleme ve araç keşfi kanıtlarını ayırıyor. Geçersiz istek kimliğinin adaptörü kapatması düzeltildi.
 - Windows x64 CI üzerinde Codex 0.178.0 yerel katalogdan bağımsız EXE’yi başlattı, tek aracı buldu ve gerçek connector_ping çağrısını doğruladı. Codex yalnızca test aracıdır.

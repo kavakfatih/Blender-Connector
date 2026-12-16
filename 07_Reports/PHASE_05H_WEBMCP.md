@@ -21,7 +21,7 @@
 | ChatGPT Desktop Sohbet | Kullanıcı loopback sayfasını açtı, kayıt başarılıydı ve diğer sekmeden farklı oturum kimliği görüntülendi. İlk gözlemde çağrı alanı boştu. Site Tools paneli ve Sohbet model çağrısı ayrı kanıt bekliyor. |
 | Tarayıcı izolasyonu | İki gerçek yerleşik tarayıcı sekmesinin WebMCP kayıt kimlikleri ve sekme oturumları farklıydı. İkinci sekmede sayfa içi `getTools/executeTool` çağrısı `BC-05H-BROWSER` ile geçti. Birinci sekmenin işlem kimliği sabit kaldı. İkinci sekme yenilenince kayıt ve oturum kimlikleri değişti, sonuç temizlendi. Boşluk içeren değer gerçek tarayıcı çağrısında reddedildi ve son geçerli sonuç korundu. |
 | HTTP güvenlik sınırı | Sabit dosya yolları, IPv4 loopback, birebir Host/Origin, cross-site ve same-site istek reddi, önbellek yasağı, çerçeve ve dış bağlantı kısıtları denetlendi. `GET /mcp` ve depo dosyası isteği 404, POST/PUT/OPTIONS 501. CORS izni veya çerez yok. |
-| Derleme ve regresyon | Python `compileall`, Node v24.24.0 `--check` ve Windows CPython 3.13.13 üzerinde 64/64 test geçti. Üç yeni test gerçek loopback HTTP soketi kullanır. |
+| Derleme ve regresyon | Python `compileall`, Node v24.24.0 `--check` ve Windows CPython 3.13.13 üzerinde 64/64 test geçti. Windows Python 3.11 CI da 64/64 test ve çekirdek öz sınamasını geçti. Üç yeni test gerçek loopback HTTP soketi kullanır. [Windows CI](https://github.com/kavakfatih/Blender-Connector/actions/runs/49898428384/job/153778239570) |
 | Blender API / mevcut stdio | Blender 5.3.1 ile ayrı başsız fabrika sahnesi açıldı. Cube, Light ve Camera gerçek `bpy` sahnesinden mevcut MCP adaptörü ve Desktop istemcisi üzerinden okundu. Yeni WebMCP sayfasının bu sürece erişimi yok. |
 
 ## Connector'a güvenli uyarlama tasarımı
