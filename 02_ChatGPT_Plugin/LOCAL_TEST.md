@@ -1,11 +1,15 @@
-# Yerel Probe test prosedürü (v0.0.2)
+# BC-TEST-007 — Mevcut yerel kaynağın görünürlüğü
 
-1. Güncel ChatGPT Desktop uygulamasını aç. Web tarayıcısı veya bulut sohbeti yerel stdio için kabul yüzeyi değildir. Yerel çalışan normal Chat sohbeti seçilebiliyorsa önce mevcut kişisel Probe ile dene; yoksa yüzey kısıtını kaydet.
-2. Alternatif: bu özel deponun phase-00-feasibility dalını yerel klasöre GitHub Desktop veya git ile al. Repo root'taki .agents/plugins/marketplace.json, Probe klasörüne işaret eder. Uygulamayı yeniden başlat; yerel proje/klasör bağlamından Plugins Directory'de Blender Connector Development kaynağını ve Blender Connector Probe'u bul. Kur/etkinleştir; hesap kopyasıyla çakışma varsa yalnız test edilen kopyayı etkin tut. İstemci bu yerel kaynağı göstermiyorsa zorunlu destek var sayma.
-3. Yeni yerel normal Chat sohbetinde eklentiyi seç ve BC-TEST-002 challenge ile connector_ping gerçek çağrısını iste.
-4. Beklenen gerçek araç yanıtı: status ok, aynı challenge, runtime_os Darwin veya Windows (hedef cihaz), probe_version 0.0.2, blender_connected false. Linux yanıtı hedef cihaz kanıtı değildir.
-5. Araç yoksa Desktop sürümünü, işletim sistemini, Chat/Work/Codex ve local/cloud yüzeyini, katalog görünürlüğünü ve tam hata mesajını kaydet.
-6. İsteğe bağlı yerel teşhis: macOS'ta python3 --version; Windows'ta python3 --version ve py -3 --version. Windows py başarılı ama python3 başarısız ise manifest launcher uyarlaması ayrı revizyon olarak yapılır. Yerel Python testi ChatGPT entegrasyon testi değildir.
-7. Her iki yerel kurulum da engellenirse istemci/plan yetkisi ve destek kanalı araştırılır. Codex çalışsa bile hedef Chat testi geçmez. Genel internet tüneli kurulmaz; Blender dosyaları kullanılmaz.
+**KULLANICI KONTROLÜ GEREKLİ**
 
-Belge: https://developers.openai.com/plugins/build/plugins ve https://developers.openai.com/plugins/deploy/desktop-only .
+Hedef Windows PC'de mevcut BC006 klasörünü kullan. ChatGPT Desktop'ta yerel proje açılabiliyorsa, içinde `.agents/plugins/marketplace.json` bulunan klasörü aç. Eklenti dizininde bu yerel kaynak ve **Blender Connector Probe Windows v0.0.3** görünüyor mu? Yerel proje seçilemiyorsa veya kaynak görünmüyorsa burada dur. Yalnızca Desktop sürümünü, Chat/Work bağlamını, yerel seçenek ve katalog görünürlüğünü bildir. Yeniden kurma, global ayarları değiştirme, izin genişletme veya güvenlik uyarısını geçme.
+
+Kaynak görünüyorsa ve eklenti zaten etkinse yeni yerel oturumda o kaynağı seç. Şu sentetik isteği kullan.
+
+> connector_ping aracını challenge değeri BC-TEST-007 ile gerçekten çağır. Araç yoksa çalıştırılmadığını belirt.
+
+Araç kartı ve gerçek araç yanıtında status ok, aynı challenge, Windows, probe_version 0.0.3 ve blender_connected false beklenir. Modelin ürettiği örnek JSON kanıt sayılmaz. İstemci hata verirse oluştuğu adımı ve hassas kısımları temizlenmiş hata kodunu kaydet. Anahtar, kişisel dosya yolu, hesap kimliği, sahne veya firma verisi paylaşma.
+
+Work sonucu yalnızca o bağlamı doğrular. Normal Chat için T00-01 ayrı kalır. Blender'ı veya Desktop tanı servisini başlatmak gerekmez. Kaynak bulunmazsa önce resmî destekle hedef istemci ve çalışma alanı politikasını doğrula. Yeni ZIP kurmak bu kontrolün parçası değil.
+
+Önceki v0.0.2 prosedürü [geçmişte](https://github.com/kavakfatih/Blender-Connector/blob/b379c1a384330d3425af65a395f19b2f4a25eee4/02_ChatGPT_Plugin/LOCAL_TEST.md) korunuyor.

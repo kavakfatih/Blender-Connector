@@ -2,7 +2,7 @@
 
 Native ChatGPT integration for local Blender control via MCP.
 
-**Sürüm:** 0.0.1 — proje başlangıcı (çalışan yazılım henüz yok).
+**FAZ 05** · Windows pilot v0.0.7 · MCP v0.0.8 · Windows Probe v0.0.3
 
 ## Hedef
 ChatGPT sohbetinden doğal dil ile kullanıcının bilgisayarındaki Blender oturumunu incelemek, düzenlemek, görsel sonuç almak ve ayrı revizyon dosyası kaydetmek. Adam ve Codex zorunlu değildir.
@@ -16,4 +16,4 @@ ChatGPT sohbetinden doğal dil ile kullanıcının bilgisayarındaki Blender otu
 - [Güvenlik](01_Documentation/SECURITY.md)
 - [Test planı](05_Tests/ACCEPTANCE.md)
 
-İlk hedef FAZ 00: hedef ChatGPT sohbetinde gerçek MCP araç çağrısının mümkün olduğunu doğrulamak. Yerel bağlantı, eklenti dağıtımı ve Blender testi henüz doğrulanmadı. Bu depo kurulum için hazır değildir.
+Windows pilotunda yerel eşleştirme ve sahne okuma gözlendi. Normal ChatGPT sohbetinde yerel araç çağrısı henüz doğrulanmadı. [Tanı raporu](07_Reports/PHASE_05_MCP_DIAGNOSTICS.md) ve [BC-TEST-007](02_ChatGPT_Plugin/LOCAL_TEST.md).
