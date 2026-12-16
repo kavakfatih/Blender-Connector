@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import traceback
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "local probe"
@@ -24,13 +25,15 @@ def check(proc):
 
     def request(method, **params):
         rid = next(ids)
-        print("Checking", method, flush=True)
+        print("::notice::Checking", method, flush=True)
         send({"id": rid, "method": method, "params": params})
         for line in proc.stdout:
             response = json.loads(line)
             if response.get("id") == rid and "method" not in response:
                 if "error" in response:
-                    raise RuntimeError(method, response["error"]["code"])
+                    error = response["error"]
+                    print(f'::error::{method} returned RPC error {int(error["code"])}', flush=True)
+                    raise RuntimeError(method)
                 return response["result"]
         raise RuntimeError("Host exited during " + method)
 
@@ -44,7 +47,10 @@ def check(proc):
     request("plugin/install", marketplacePath=str(MARKET), pluginName=PLUGIN)
     thread = request("thread/start", ephemeral=True, sandbox="read-only")["thread"]["id"]
     status = request("mcpServerStatus/list", threadId=thread, serverName=SERVER)
+    print("::notice::Matching servers", len(status["data"]), flush=True)
     server, = status["data"]
+    print("::notice::Plugin linked", bool(server["pluginId"]), "discovery error",
+          bool(server["toolsError"]), "tool count", len(server["tools"]), flush=True)
     assert server["pluginId"] and not server["toolsError"]
     assert list(server["tools"]) == ["connector_ping"]
     response = request("mcpServer/tool/call", threadId=thread, server=SERVER,
@@ -83,4 +89,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        # Publish only local code locations, never raw paths or host messages.
+        frames = [str(f.lineno) for f in traceback.extract_tb(exc.__traceback__) if f.filename == __file__]
+        print("::error::Catalog check", type(exc).__name__, "at lines", ",".join(frames))
+        sys.exit(1)
