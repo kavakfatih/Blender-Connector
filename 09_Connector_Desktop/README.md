@@ -1,15 +1,16 @@
-# Blender Connector Desktop — core v0.0.3
+# Blender Connector Desktop — v0.0.4 development candidate
 
-First diagnostic core, Python standard library only. No UI, Blender add-on, MCP or ChatGPT connection yet.
+The Python standard-library diagnostic core now has a first desktop interface using Tkinter. No Blender add-on, MCP bridge or real ChatGPT integration yet. No installer.
 
-From the repository root, run:
+From repository root:
 
     python -m unittest discover -s 05_Tests -v
 
 From 09_Connector_Desktop:
 
     python -m core --self-test
+    python -m desktop
 
-The self-test starts an authenticated loopback service on an OS-assigned port, reads health, stops it. No install, persistent service, internet connection or Blender modification. Health deliberately reports both integrations false. This is an internal transport diagnostic, not proof of MCP integration.
+Tkinter and a graphical session are required for the UI; the controller tests do not require a display. UI launch has not been verified on a real desktop. Start/stop/test operate on the real authenticated loopback health service; service starts only on explicit click. Activity log is in memory and does not contain tokens. Blender and ChatGPT remain explicitly not integrated.
 
-Design: random per-start bearer token, strict Host validation, loopback binding, GET health only, no CORS, no general code execution. HTTP socket timeout is not a complete adversarial security boundary; this prototype must not be exposed to other hosts. Lifecycle methods called from one owner thread. Later UI owns lifecycle; Blender transport and MCP remain separate.
+Core version 0.0.3; desktop version 0.0.4. Tkinter selected for the diagnostic prototype to avoid Qt dependencies; PySide6 remains an option subject to distribution/license review. Core uses loopback, OS-assigned port, per-start bearer token and strict Host validation. Not an MCP server; no internet exposure.
