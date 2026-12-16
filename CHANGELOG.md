@@ -1,17 +1,13 @@
 # Değişiklik geçmişi
-
-## 0.0.4 — 2026-12-16 (geliştirme adayı)
-- İlk Tkinter masaüstü arayüzü, gerçek yerel sağlık kontrolü, start/stop/test ve geçici işlem kaydı.
-- Altı controller test senaryosu; yeni sonuçlar bekleniyor.
-- Core Windows/Ubuntu CI 16/16 ve CLI self-test başarılı; macOS bekliyor.
-- Henüz gerçek GUI, Blender veya ChatGPT validasyonu yok.
-
-## 0.0.3 — 2026-12-16
-- Kimlik doğrulamalı loopback sağlık servisi, CLI self-test ve 8 test.
-- Cross-platform GitHub Actions.
-
-## 0.0.2 — 2026-12-16
-- Salt-okunur MCP Probe, 8/8 izole test, kişisel eklenti; BC-TEST-001 engelli.
-
-## 0.0.1 — 2026-12-16
-- Başlangıç proje dokümantasyonu.
+## 0.0.5 — 2026-12-16 (geliştirme adayı)
+- Blender 4.5 hedefli salt-okunur add-on ve yerel snapshot bridge.
+- 10 yeni bridge/sentetik snapshot testi; gerçek Blender ve CI bekliyor.
+- v0.0.4 Windows/Ubuntu 22/22 CI doğrulandı; macOS bekliyor.
+## 0.0.4
+- Tkinter masaüstü arayüzü ve 6 controller testi.
+## 0.0.3
+- Kimlik doğrulamalı yerel core, CLI ve CI.
+## 0.0.2
+- MCP Probe, kişisel eklenti; gerçek çağrı engelli.
+## 0.0.1
+- Başlangıç dokümantasyonu.
