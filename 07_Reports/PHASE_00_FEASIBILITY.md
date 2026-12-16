@@ -32,3 +32,6 @@ ChatGPT Desktop'ta kişisel Probe eklentisini aç/kur; yerel yürütme destekley
 - Karar: Probe bağımsız kalır. GPL kodu kopyalanmaz; nihai upstream kullanımı veya özgün tipli köprü kararı istemci testi sonrası alınır.
 - https://help.openai.com/en/articles/20001256-plugins-in-chatgpt ve https://developers.openai.com/plugins/deploy/desktop-only güncel kontrol: yerel MCP yalnızca masaüstünde, yerel çalışan sohbetlerde kullanılabilir; hesaba kaydetmek web/mobil araç erişimi sağlamaz. Eklenti otomatik kurulmuş olabilir, kurulum düğmesi zorunlu değildir.
 - Mevcut sohbet araçları arasında connector_ping yok; gerçek çağrı yapılmadı. Yerel test kullanıcı tarafından gerçekleştirilecek. Main birleştirilmedi.
+
+## BC-TEST-001 sonucu
+Kullanıcı denemesi ve bu sohbetin tekrar kontrolü: araç keşfi boş. BLOCKED — TOOL NOT AVAILABLE. Ayrıntılar [BC-TEST-001.md](BC-TEST-001.md). Aynı Probe için repo-local marketplace alternatif yükleme yolu eklendi; gerçek yerel test yapılmadı.

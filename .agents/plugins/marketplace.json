@@ -1,0 +1,20 @@
+{
+  "name": "blender-connector-dev",
+  "interface": {
+    "displayName": "Blender Connector Development"
+  },
+  "plugins": [
+    {
+      "name": "blender-connector-probe",
+      "source": {
+        "source": "local",
+        "path": "./02_ChatGPT_Plugin/probe"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
