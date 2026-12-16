@@ -43,3 +43,11 @@ jobs:
             BlenderConnectorProbe_Windows_Local_v0.0.3.zip
             BlenderConnectorProbe_Windows_Local_v0.0.3.sha256
           if-no-files-found: error
+      - name: Check local marketplace discovery in isolated Codex (no model call)
+        shell: pwsh
+        run: |
+          npm install --prefix "$env:RUNNER_TEMP/bc-host" --ignore-scripts --no-fund --no-audit @openai/codex@0.178.0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $hostExe = Get-ChildItem "$env:RUNNER_TEMP/bc-host/node_modules/@openai/codex-win32-x64/vendor" -Filter codex.exe -Recurse
+          if ($hostExe.Count -ne 1) { throw "Expected one Windows x64 test host" }
+          python 05_Tests/codex_catalog_smoke.py $hostExe.FullName
