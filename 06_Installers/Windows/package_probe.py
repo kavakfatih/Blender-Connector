@@ -16,6 +16,6 @@ with ZipFile(out) as z:
     assert z.testzip() is None
     for name in ("mcp.json",".mcp.json"):
         cfg=json.loads(z.read(name))["mcpServers"]["blender-probe-windows"]
-        assert cfg["command"]=="${PLUGIN_ROOT}/server/BlenderConnectorProbe.exe"
+        assert cfg["command"]=="./server/BlenderConnectorProbe.exe"
         assert "server/BlenderConnectorProbe.exe" in z.namelist()
 (root/"BlenderConnectorProbe_Windows_v0.0.3.sha256").write_text(hashlib.sha256(out.read_bytes()).hexdigest()+"  "+out.name+"\n",encoding="ascii")
