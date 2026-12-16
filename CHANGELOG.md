@@ -1,17 +1,18 @@
 # Değişiklik geçmişi
-## 0.0.7 — 2026-12-16 (pilot adayı)
-- Blender tarafı sürekli Python thread yerine ana-thread nonblocking poll.
-- Gerçek Blender 4.5.0 headless smoke ve Windows portable paket CI; sonuçlar bekliyor.
-- v0.0.6 Windows/Linux 42/42 doğrulandı.
+## 0.0.8 — 2026-12-16 (MCP geliştirme adayı)
+- Read-only stdio adapter, 3 tools, 12 new tests. Real ChatGPT tool access blocked, local host pairing handoff pending.
+- v0.0.7 Windows user GUI/pairing/scene read observed successful.
+## 0.0.7
+- Main-thread Blender bridge, actual headless Blender 4.5.0 smoke, Windows pilot built.
 ## 0.0.6
-- Local pairing, read-only scene table and 10 integration tests.
+- Local pairing and scene display; 42 tests verified Windows/Linux.
 ## 0.0.5
-- Read-only Blender add-on and bridge/mock tests.
+- Read-only Blender add-on.
 ## 0.0.4
-- Desktop UI and controller.
+- Desktop UI.
 ## 0.0.3
 - Core and CI.
 ## 0.0.2
-- MCP Probe; real tool blocked.
+- MCP Probe; real call blocked.
 ## 0.0.1
 - Project baseline.
