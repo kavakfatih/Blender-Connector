@@ -1,4 +1,10 @@
 # Değişiklik geçmişi
+## Yayımlanmadı — 2026-12-16 · FAZ 05
+- MCP adaptörü geçersiz kimlik ve el sıkışma girdilerini oturumu bozmadan reddediyor.
+- Windows CI tek EXE ile bağımsız ZIP ve yerel katalog ZIP'i üretiyor. Tanı paketi kullanıcı makinesine kurulmadı.
+- MCP Python SDK ve bpy ile salt okunur sahne, oturum iptali ve yerel katalog kontrolleri eklendi. [Sonuçlar ve geri dönüş](07_Reports/PHASE_05_MCP_DIAGNOSTICS.md).
+- Normal Chat araç erişimi halen doğrulanmadı. [BC-TEST-007](02_ChatGPT_Plugin/LOCAL_TEST.md) mevcut kaynağın görünürlüğünü sınar.
+
 ## 0.0.8 — 2026-12-16 (MCP geliştirme adayı)
 - Read-only stdio adapter, 3 tools, 12 new tests. Real ChatGPT tool access blocked, local host pairing handoff pending.
 - v0.0.7 Windows user GUI/pairing/scene read observed successful.

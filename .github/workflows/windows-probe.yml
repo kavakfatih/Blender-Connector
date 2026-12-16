@@ -1,7 +1,14 @@
 name: Standalone Windows MCP probe
 on:
   push:
-    branches: [phase-05-windows-probe]
+    branches: [phase-05-windows-probe, phase-05-mcp-diagnostics]
+    paths:
+      - ".github/workflows/windows-probe.yml"
+      - "02_ChatGPT_Plugin/probe_windows/**"
+      - "03_MCP_Server/**"
+      - "05_Tests/**"
+      - "06_Installers/Windows/package_probe.py"
+      - "09_Connector_Desktop/**"
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,10 +26,31 @@ jobs:
       - run: python -m PyInstaller --noconfirm --onefile --console --name BlenderConnectorProbe 02_ChatGPT_Plugin/probe_windows/server/probe.py
       - run: python 05_Tests/windows_probe_binary.py
       - run: python 06_Installers/Windows/package_probe.py
+      - name: Exercise extracted local catalog with MCP SDK
+        shell: pwsh
+        run: |
+          python -m pip install mcp==1.30.0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m zipfile -e BlenderConnectorProbe_Windows_Local_v0.0.3.zip "local probe"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python 05_Tests/mcp_sdk_smoke.py --windows-package "local probe/plugins/blender-connector-probe-windows"
       - uses: actions/upload-artifact@v4
         with:
           name: BlenderConnectorProbe-Windows-v0.0.3
           path: |
             BlenderConnectorProbe_Windows_v0.0.3.zip
             BlenderConnectorProbe_Windows_v0.0.3.sha256
+            BlenderConnectorProbe_Windows_Local_v0.0.3.zip
+            BlenderConnectorProbe_Windows_Local_v0.0.3.sha256
           if-no-files-found: error
+      - name: Prepare isolated Codex CLI test host
+        shell: pwsh
+        run: |
+          npm install --prefix "$env:RUNNER_TEMP/bc-host" --ignore-scripts --no-fund --no-audit @openai/codex@0.178.0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check local marketplace discovery in isolated Codex (no model call)
+        shell: pwsh
+        run: |
+          $hostExe = Get-ChildItem "$env:RUNNER_TEMP/bc-host/node_modules/@openai/codex-win32-x64/vendor" -Filter codex.exe -Recurse
+          if ($hostExe.Count -ne 1) { Write-Output "::error::Expected one Windows x64 test host"; exit 1 }
+          python 05_Tests/codex_catalog_smoke.py $hostExe.FullName
