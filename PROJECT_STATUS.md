@@ -10,3 +10,8 @@
 - v0.0.7 Windows/Linux 42/42 başarılı; gerçek headless Blender 4.5.0 testi başarılı, Windows EXE ve frozen self-test başarılı; artifact 17012657207 hazır. macOS bekliyor.
 - KULLANICI KONTROLÜ GEREKLİ: gerçek Windows GUI ve Blender eşleştirme testi; PILOT_TR.md. ChatGPT MCP blokeri açık, nihai kabul yok.
 - Kanıt: 07_Reports/PHASE_04B_PILOT_VALIDATION.md. Derlenen kaynak commit 2c6b41055c17056311d61cd53324f954b6e559cb. Bu belge değişikliği paket içeriğini değiştirmez.
+
+## BC-TEST-003 — Windows kullanıcı pilotu
+- Kullanıcı ekran görüntüsü: v0.0.7 GUI, Blender Connected, başarılı eşleştirme ve üç objelik gerçek sahne okuma. Görüntüyle desteklenen yerel test başarılı.
+- Kesme/yeniden bağlanma, kullanıcı Blender tam sürümü, macOS ve gerçek ChatGPT MCP doğrulanmadı. ONAY 01 bekliyor.
+- Kanıt: 07_Reports/BC-TEST-003.md. Sonraki iş FAZ 05 salt-okunur MCP entegrasyonu; kullanıcıdan şu an yeni kurulum istenmiyor.

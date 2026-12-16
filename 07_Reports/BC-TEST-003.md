@@ -1,0 +1,5 @@
+# BC-TEST-003 — Windows pilot user evidence
+Date: 2026-12-16. User supplied screenshot of Blender Connector desktop v0.0.7. Source artifact 17012657207, source commit 2c6b41055c17056311d61cd53324f954b6e559cb.
+Observed: GUI opened, Blender Connected, ChatGPT Not integrated, local diagnostic service Stopped (independent), scene Scene, 3 objects, METRIC scale 1; Cube MESH 2×2×2 BU, Light LIGHT 0×0×0, Camera CAMERA 0×0×0. Activity: Local pairing accepted; Read-only scene snapshot received.
+Result: PASS for observed Windows GUI launch, local authenticated pairing, scene read/display. Evidence is user screenshot, not direct assistant device access. Blender exact runtime version, package checksum on user's device, bridge stop/disconnect, restart, file-load stop, macOS and live ChatGPT MCP are not established by screenshot. No image copied to repository; no credentials recorded. No full gate acceptance or merge.
+Next: FAZ 05 read-only ChatGPT MCP integration feasibility. User need not reinstall current pilot yet. Actual MCP invocation required; no public tunnel or credentials in chat. Disconnection and lifecycle checks remain pending.
