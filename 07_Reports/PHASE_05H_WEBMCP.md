@@ -1,8 +1,8 @@
 # FAZ 05H — Windows WebMCP fizibilitesi
 
-16 Aralık 2026 · Dal `phase-05h-windows-webmcp` · Taban `7fe62de78f8320aea3e35feb24c52b65b015f967`
+16 Aralık 2026 · ChatGPT Desktop Windows `26.1212.5555.0` x64 · Dal `phase-05h-windows-webmcp` · Taban `7fe62de78f8320aea3e35feb24c52b65b015f967`
 
-**Yerel WebMCP çalıştı.** Windows'taki Codex oturumunun ChatGPT yerleşik tarayıcısı, loopback sayfasında `connector_ping` aracını gerçekten keşfetti ve çağırdı. Kullanıcı, aynı sayfanın ChatGPT Desktop'ta hem Çalışma hem Sohbet bağlamında açıldığını bildirdi. Hedef sohbetlerin model çağrısı henüz kabul aşamasında. T00-01, FAZ 05H ve ONAY 01 açık.
+**ChatGPT Desktop Çalışma'da yerel WebMCP çağrısı geçti.** Kullanıcı `BC-05H-WORK` çağrısının `ok` yanıtını ve işlem kimliğini paylaştı. Windows'taki Codex bağlamında tarayıcı keşfi ve çağrısı da bağımsız olarak geçti. Normal Sohbet'te sayfanın yüklenmesi ve araç kaydı doğrulandı. Bu bağlamın model çağrısı, T00-01, FAZ 05H ve ONAY 01 açık.
 
 ## Teknoloji ve mimari referanslar
 
@@ -17,7 +17,7 @@
 |---|---|
 | Yerel HTTP sunucusu | Windows ağ bağlamında `http://127.0.0.1:8765/` HTTP 200. İlk süreç terminal sandbox'ında dinliyordu, normal Windows tarayıcısına bağlantı zaman aşımına uğradı. Yalnızca loopback sunucusu Windows ağ bağlamında yeniden başlatılınca yerleşik tarayıcı açtı. |
 | Gerçek kayıt, keşif ve çağrı | Codex oturumundaki ChatGPT yerleşik tarayıcısı tek salt okunur `connector_ping` kaydını doğru origin ile keşfetti. Gerçek site aracı çağrısı `BC-05H-IAB`, `status=ok`, `transport=webmcp`, `call=1` ve işlem kimliği `1dac0b43-9b3c-4857-8edf-ee19ef11ec6c` döndürdü. İşlem kimliği aynı sayfadaki kayıtla eşleşti. Görsel Windows kontrolü geçti. |
-| ChatGPT Desktop Çalışma | Kullanıcının aktardığı ekranda loopback sayfası açıldı ve kayıt başarılıydı. Sayfa içi gerçek tarayıcı testi `BC-05H-BROWSER` ve `2f05f174-b6fa-4573-9f89-e2ea5f050bec` işlem kimliğiyle geçti. Site Tools paneli ve Çalışma model çağrısı ayrı kanıt bekliyor. |
+| ChatGPT Desktop Çalışma | Kullanıcı önce sayfa içi `BC-05H-BROWSER` testiyle kayıt ve çağrıyı doğruladı. Ayrı Çalışma sohbetinden yapılan WebMCP araç çağrısı `BC-05H-WORK`, `status=ok`, `transport=webmcp`, `call=1` ve işlem kimliği `1351710b-994f-41c0-94d0-b9a479ae913c` döndürdü. Bu sonuç kullanıcının paylaştığı gerçek çağrı kaydına dayanır. |
 | ChatGPT Desktop Sohbet | Kullanıcı loopback sayfasını açtı, kayıt başarılıydı ve diğer sekmeden farklı oturum kimliği görüntülendi. İlk gözlemde çağrı alanı boştu. Site Tools paneli ve Sohbet model çağrısı ayrı kanıt bekliyor. |
 | Tarayıcı izolasyonu | İki gerçek yerleşik tarayıcı sekmesinin WebMCP kayıt kimlikleri ve sekme oturumları farklıydı. İkinci sekmede sayfa içi `getTools/executeTool` çağrısı `BC-05H-BROWSER` ile geçti. Birinci sekmenin işlem kimliği sabit kaldı. İkinci sekme yenilenince kayıt ve oturum kimlikleri değişti, sonuç temizlendi. Boşluk içeren değer gerçek tarayıcı çağrısında reddedildi ve son geçerli sonuç korundu. |
 | HTTP güvenlik sınırı | Sabit dosya yolları, IPv4 loopback, birebir Host/Origin, cross-site ve same-site istek reddi, önbellek yasağı, çerçeve ve dış bağlantı kısıtları denetlendi. `GET /mcp` ve depo dosyası isteği 404, POST/PUT/OPTIONS 501. CORS izni veya çerez yok. |
