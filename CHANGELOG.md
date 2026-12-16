@@ -1,13 +1,15 @@
 # Değişiklik geçmişi
-## 0.0.5 — 2026-12-16 (geliştirme adayı)
-- Blender 4.5 hedefli salt-okunur add-on ve yerel snapshot bridge.
-- 10 yeni bridge/sentetik snapshot testi; gerçek Blender ve CI bekliyor.
-- v0.0.4 Windows/Ubuntu 22/22 CI doğrulandı; macOS bekliyor.
+## 0.0.6 — 2026-12-16 (geliştirme adayı)
+- Strict local pairing client, explicit disconnect, read-only scene table and 10 integration tests.
+- Windows/Ubuntu v0.0.5 CI 32/32 verified; macOS queued.
+- No real Blender, GUI or ChatGPT validation yet.
+## 0.0.5
+- Read-only Blender snapshot add-on and 10 bridge/mock tests.
 ## 0.0.4
-- Tkinter masaüstü arayüzü ve 6 controller testi.
+- Tkinter desktop UI and 6 controller tests.
 ## 0.0.3
-- Kimlik doğrulamalı yerel core, CLI ve CI.
+- Authenticated local service, CLI and CI.
 ## 0.0.2
-- MCP Probe, kişisel eklenti; gerçek çağrı engelli.
+- MCP Probe, personal plugin; real tool blocked.
 ## 0.0.1
-- Başlangıç dokümantasyonu.
+- Project baseline.
