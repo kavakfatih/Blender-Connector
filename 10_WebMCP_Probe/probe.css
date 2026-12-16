@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 38rem;
+  margin: clamp(1rem, 8vw, 5rem) auto;
+  padding-inline: 1rem;
+}
+
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.15rem; }
+dt { font-weight: 600; }
+dd { margin: 0.25rem 0 1rem; }
+
+button {
+  border: 1px solid GrayText;
+  border-radius: 0.4rem;
+  font: inherit;
+  padding: 0.55rem 0.8rem;
+}
+
+pre {
+  border: 1px solid GrayText;
+  border-radius: 0.4rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  white-space: pre-wrap;
+}
