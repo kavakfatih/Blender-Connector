@@ -2,7 +2,7 @@
 bl_info = {
     "name": "Blender Connector",
     "author": "Blender Connector project",
-    "version": (0, 0, 5),
+    "version": (0, 0, 7),
     "blender": (4, 5, 0),
     "location": "View3D > Sidebar > Connector",
     "description": "Read-only local scene snapshot bridge",
@@ -10,26 +10,34 @@ bl_info = {
 }
 
 import bpy
+import time
 from bpy.app.handlers import persistent
 from .bridge import Bridge
 from .snapshot import build_snapshot
 
 _bridge = Bridge()
 _last_error = False
+_last_snapshot = 0.0
 
 def _refresh():
-    global _last_error
+    global _last_error, _last_snapshot
     if not _bridge.running:
         return None
-    try:
-        _bridge.publish(build_snapshot(bpy))
-        _last_error = False
-    except Exception:
-        _bridge.invalidate()
-        _last_error = True
-    return 1.0
+    now = time.monotonic()
+    if now - _last_snapshot >= 1.0:
+        try:
+            _bridge.publish(build_snapshot(bpy))
+            _last_error = False
+        except Exception:
+            _bridge.invalidate()
+            _last_error = True
+        _last_snapshot = now
+    _bridge.poll()
+    return 0.05 if _bridge.running else None
 
 def _stop():
+    global _last_snapshot
+    _last_snapshot = 0.0
     if bpy.app.timers.is_registered(_refresh):
         bpy.app.timers.unregister(_refresh)
     _bridge.stop()
@@ -77,7 +85,7 @@ class CONNECTOR_PT_panel(bpy.types.Panel):
     bl_category = "Connector"
     def draw(self, context):
         layout = self.layout
-        layout.label(text="Read-only | v0.0.5")
+        layout.label(text="Read-only | v0.0.7")
         layout.label(text="Running" if _bridge.running else "Stopped")
         if _bridge.running:
             layout.label(text=_bridge.endpoint)

@@ -3,6 +3,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from bridge_test_support import pumped
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "09_Connector_Desktop"))
@@ -14,7 +15,7 @@ spec.loader.exec_module(mod)
 
 class IntegrationTests(unittest.TestCase):
     def setUp(self):
-        self.bridge = mod.Bridge()
+        self.bridge = pumped(mod.Bridge)()
         self.bridge.start()
         self.addCleanup(self.bridge.stop)
         self.session = BlenderSession()

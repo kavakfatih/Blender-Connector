@@ -12,7 +12,8 @@ def load(name):
     spec.loader.exec_module(module)
     return module
 
-Bridge = load("bridge").Bridge
+from bridge_test_support import pumped
+Bridge = pumped(load("bridge").Bridge)
 build_snapshot = load("snapshot").build_snapshot
 
 class BridgeTests(unittest.TestCase):

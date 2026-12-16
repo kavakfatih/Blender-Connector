@@ -1,0 +1,55 @@
+name: Pilot package
+on:
+  push:
+    branches: [phase-04-pilot-package]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  blender-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download pinned Blender 4.5 baseline and check official checksum
+        run: |
+          set -euo pipefail
+          base=https://download.blender.org/release/Blender4.5
+          file=blender-4.5.0-linux-x64.tar.xz
+          curl --fail --location --retry 3 "$base/$file" -o "$file"
+          curl --fail --location --retry 3 "$base/blender-4.5.0.sha256" -o checksums
+          grep -E "[ *]$file$" checksums | sha256sum -c -
+          tar -xf "$file"
+      - name: Real Blender smoke
+        run: |
+          export CONNECTOR_TEST_PYTHON="$(command -v python)"
+          ./blender-4.5.0-linux-x64/blender --background --factory-startup --python-exit-code 1 --python 05_Tests/blender_runtime_smoke.py
+  windows-pilot:
+    runs-on: windows-latest
+    needs: blender-runtime
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - run: python -m unittest discover -s 05_Tests -v
+      - run: python -m pip install pyinstaller==6.16.0
+      - run: python -m PyInstaller --noconfirm --onedir --windowed --name BlenderConnector --paths 09_Connector_Desktop 06_Installers/Windows/launcher.py
+      - name: Frozen self-test
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath dist/BlenderConnector/BlenderConnector.exe -ArgumentList '--self-test' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Frozen self-test failed: $($p.ExitCode)" }
+      - run: python 06_Installers/Windows/package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BlenderConnector-Windows-Pilot-v0.0.7
+          path: |
+            BlenderConnector_Windows_Pilot_v0.0.7.zip
+            BlenderConnector_Windows_Pilot_v0.0.7.sha256
+          if-no-files-found: error

@@ -5,7 +5,7 @@ from datetime import datetime
 from .controller import DesktopController
 from .blender_client import BlenderSession, BridgeError, PairingError
 
-VERSION = "0.0.6"
+VERSION = "0.0.7"
 
 class App:
     def __init__(self, root):
