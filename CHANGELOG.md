@@ -1,4 +1,9 @@
 # Değişiklik geçmişi
+
+## Yayımlanmadı — 2026-12-16 · FAZ 05H
+
+- Windows loopback üzerinde yalnızca sentetik `connector_ping` sunan WebMCP prototipi eklendi. Yerleşik tarayıcıda gerçek keşif, çağrı ve sekme izolasyonu doğrulandı. ChatGPT Desktop Çalışma'daki kullanıcı çağrısı geçti. Normal Sohbet'te tarayıcı bağlamı hatası çağrıyı engelledi. [FAZ 05H teknik raporu](07_Reports/PHASE_05H_WEBMCP.md)
+
 ## Yayımlanmadı — 2026-12-16 · FAZ 05
 - MCP adaptörü geçersiz kimlik ve el sıkışma girdilerini oturumu bozmadan reddediyor.
 - Windows CI tek EXE ile bağımsız ZIP ve yerel katalog ZIP'i üretiyor. Tanı paketi kullanıcı makinesine kurulmadı.

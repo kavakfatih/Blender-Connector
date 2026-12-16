@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender Connector · WebMCP</title>
+<link rel="stylesheet" href="/probe.css">
+<script type="module" src="/probe.js"></script>
+<main>
+  <h1>Blender Connector · WebMCP</h1>
+  <p><code>connector_ping</code> sentetik bir test değerini geri döndürür.</p>
+  <dl>
+    <dt>WebMCP durumu</dt>
+    <dd id="registration" aria-live="polite">Tarayıcı denetleniyor…</dd>
+    <dt>Sekme oturumu</dt>
+    <dd><code id="session">—</code></dd>
+  </dl>
+  <button type="button" id="self-test" disabled>Tarayıcı testini çalıştır</button>
+  <p id="self-test-status" role="status"></p>
+  <h2>Son araç çağrısı</h2>
+  <pre id="result" aria-live="polite">Bu sekmede henüz çağrı yok.</pre>
+</main>
+</html>
