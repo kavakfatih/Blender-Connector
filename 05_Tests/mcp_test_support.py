@@ -8,6 +8,12 @@ import sys
 SERVER = Path(__file__).resolve().parents[1] / "03_MCP_Server/server.py"
 
 
+def server_command():
+    # Explicit test-only override to run the same suite against the frozen EXE.
+    exe = os.environ.get("BC_TEST_ADAPTER_EXE")
+    return [exe] if exe else [sys.executable, str(SERVER)]
+
+
 def req(method, params=None, id=1):
     return {"jsonrpc": "2.0", "id": id, "method": method, "params": params or {}}
 
@@ -24,8 +30,8 @@ def run(*messages, pairing=None, init=True):
     prefix = [req("initialize", {"protocolVersion": "2025-11-25"}),
               {"jsonrpc": "2.0", "method": "notifications/initialized"}] if init else []
     proc = subprocess.run(
-        [sys.executable, str(SERVER)], input="".join(json.dumps(m) + "\n" for m in prefix + list(messages)),
-        text=True, capture_output=True, timeout=8, check=True, env=env,
+        server_command(), input="".join(json.dumps(m) + "\n" for m in prefix + list(messages)),
+        text=True, capture_output=True, timeout=30, check=True, env=env,
     )
     assert not proc.stderr, proc.stderr
     return [json.loads(line) for line in proc.stdout.splitlines()][int(init):]

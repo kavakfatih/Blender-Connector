@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "09_Connector_Desktop"))
 from desktop.blender_client import BlenderClient, BridgeError, PairingError
 
-VERSION = "0.0.8"
+VERSION = "0.0.9"
 VERSIONS = {"2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"}
 def tool(name, description, properties, required):
     return {"name": name, "description": description,
@@ -116,6 +116,10 @@ class Adapter:
 
 def main():
     # Only the local host supplies this environment variable. Never a tool argument.
+    # The tunnel client inherits the runtime key into its stdio child.
+    # It is not needed by this adapter. Never persist or return it.
+    os.environ.pop("CONTROL_PLANE_API_KEY", None)
+    os.environ.pop("OPENAI_API_KEY", None)
     adapter = Adapter(os.environ.pop("BLENDER_CONNECTOR_PAIRING",None))
     while True:
         line = sys.stdin.buffer.readline(65537)

@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## Yayımlanmadı — 2026-12-17 · FAZ 05J
+
+- Windows v0.0.9 salt okunur tünel pilotu: bağımsız EXE paketleme, açık sentetik sahne onayı, geçici gizli ortam değişkenleri ve mevcut tünel ile foreground launcher. Frozen adapter testleri ve PowerShell sözdizimi kontrolü CI'a eklendi. CI sonuçları ve canlı Blender/ChatGPT testi henüz doğrulanmadı.
+
 ## Yayımlanmadı — 2026-12-17 · BC-TEST-009
 
 - Normal ChatGPT sohbetinden özel Secure MCP Tunnel üzerinden gerçek yerel Windows Probe v0.0.3 çağrısı geçti; T00-01 sentetik erişim PASS. [Test sonucu](07_Reports/BC-TEST-009_RESULT.md). Canlı Blender bağlantısı henüz yok. Sadece belge güncellemesi, main birleştirilmedi.

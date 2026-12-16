@@ -1,0 +1,51 @@
+name: Windows read-only tunnel pilot
+on:
+  push:
+    branches: [phase-05j-windows-readonly-tunnel]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - run: python -m pip install pyinstaller==6.16.0
+      - run: python -m unittest discover -s 05_Tests -v
+      - run: python -m PyInstaller --noconfirm --onefile --console --paths 09_Connector_Desktop --name BlenderConnectorReadOnly 03_MCP_Server/server.py
+      - name: Run frozen adapter against synthetic bridge
+        shell: pwsh
+        run: |
+          $env:BC_TEST_ADAPTER_EXE = (Resolve-Path dist/BlenderConnectorReadOnly.exe).Path
+          python -m unittest discover -s 05_Tests -p test_mcp_adapter.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Validate Windows PowerShell script syntax
+        shell: powershell
+        run: |
+          $tokens = $null
+          $errors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path '06_Installers/Windows/Start-ReadOnlyPilot.ps1').Path,
+            [ref]$tokens, [ref]$errors)
+          if ($errors.Count -ne 0) { $errors | Out-String | Write-Error; exit 1 }
+      - name: Package verified executable and launcher
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path pilot | Out-Null
+          Copy-Item dist/BlenderConnectorReadOnly.exe pilot/
+          Copy-Item 06_Installers/Windows/Start-ReadOnlyPilot.ps1 pilot/
+          Copy-Item 06_Installers/Windows/READ_ONLY_PILOT.md pilot/
+          Compress-Archive -Path pilot/* -DestinationPath BlenderConnector_ReadOnly_Windows_v0.0.9.zip
+          (Get-FileHash BlenderConnector_ReadOnly_Windows_v0.0.9.zip -Algorithm SHA256).Hash.ToLowerInvariant() | Set-Content -Encoding ascii BlenderConnector_ReadOnly_Windows_v0.0.9.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BlenderConnector-ReadOnly-Windows-v0.0.9
+          path: |
+            BlenderConnector_ReadOnly_Windows_v0.0.9.zip
+            BlenderConnector_ReadOnly_Windows_v0.0.9.sha256
+          if-no-files-found: error

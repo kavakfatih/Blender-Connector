@@ -16,3 +16,5 @@
 - **BC-TEST-008 PASS:** OpenAI Docs Test özel uzak MCP uygulaması 5 salt okunur araçla etkin; normal sohbetten gerçek search_openai_docs ve fetch_openai_doc çağrıları başarılı. Bu aşamada yerel Windows yanıtı henüz yoktu.
 
 - **BC-TEST-009 PASS:** özel Secure MCP Tunnel v0.0.23 + BC006 Windows Probe v0.0.3; normal sohbetten gerçek connector_ping yanıtı status=ok, challenge=BC-TEST-009, runtime_os=Windows, blender_connected=false. T00-01 sentetik erişim geçti. Sonraki adım FAZ 05J salt okunur Blender adaptörü, kullanıcı onaylı eşleştirme. [Test sonucu](07_Reports/BC-TEST-009_RESULT.md). Work/Codex/Adam kullanılmadı; canlı Blender entegrasyonu ve Windows ürün kabulü bekliyor.
+
+- **FAZ 05J — Windows read-only tunnel pilot, v0.0.9 candidate:** separate branch from BC-TEST-009, existing loopback bridge reused. Frozen adapter and local-only foreground launcher; three read-only tools; runtime key removed from adapter environment; no secret in command/profile. New Windows packaging workflow and frozen test suite. CI and live user test not yet verified; no local installation or scene access. [Pilot instructions](06_Installers/Windows/READ_ONLY_PILOT.md).

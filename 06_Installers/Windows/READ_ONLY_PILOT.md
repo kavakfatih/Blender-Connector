@@ -1,0 +1,11 @@
+# Windows read-only tunnel pilot v0.0.9
+
+Development candidate; not a signed installer. Requires the previously validated v0.0.7 Blender add-on and official Tunnel Client v0.0.23. No Python installation required for the frozen adapter. Do not run until CI and package integrity are checked.
+
+1. Extract the verified ZIP to C:\BlenderConnector\ReadOnlyPilot. Inspect the PowerShell script before running it. Do not bypass OS execution policies or security warnings.
+2. Stop the BC006 probe tunnel first. In Blender use a new, unsaved factory test scene, not a production file. Start the read-only bridge explicitly. Ensure no sensitive object names or data.
+3. Open a fresh PowerShell window, change to the pilot directory, run .\Start-ReadOnlyPilot.ps1. Enter the existing tunnel ID and confirm synthetic data transfer. Paste the restricted runtime key only into the hidden local prompt. When prompted, copy local pairing details in Blender and paste into the hidden local prompt. Clipboard history may retain data even if clipboard clearing succeeds; clear clipboard history if enabled. Never paste keys or pairing into ChatGPT. No secret is written by this script to profile or command line. Trusted local processes inherit environment values; this is not an isolated credential vault.
+4. Check /readyz and then refresh the existing private MCP application's tools in ChatGPT, while the tunnel runs. Expect exactly connector_ping, blender_connection_status, blender_scene_info. Confirm synthetic scene sharing before calling scene_info. No writes, image capture or render.
+5. Stop bridge in Blender first; subsequent reads must fail. Stop tunnel with Ctrl+C, verify the two environment variables are absent (check existence, never print values), close terminal. Restore BC006 profile only if needed. No changes to the existing probe profile or main repository branch.
+
+No authentication change or additional tunnel creation needed for the isolated synthetic pilot. Never use No authentication for a public service. Do not purchase credits; tunnel billing is not independently verified. No autostart or permanent service. CI uses a synthetic bridge and does not prove live Blender or ChatGPT transport. Windows end-to-end acceptance remains separate.
