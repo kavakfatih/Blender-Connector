@@ -11,3 +11,5 @@
 - Probe private metadata exists; permissions query says not_installed. Root cause unknown.
 - KULLANICI KONTROLÜ GEREKLİ: check existing Probe installation and supported local thread, then actual BC-TEST-004 ping if possible. No new desktop build needed.
 - Evidence: 07_Reports/BC-TEST-004.md. Main and gate approvals unchanged.
+
+- BC-TEST-004 UI kanıtı: Probe detay sayfasında Şimdi dene, Ayarlar ve Blender-probe MCP satırı görünüyor. Kurulum/çalışma durumu kesin değil. İzin sorgusu tekrar not_installed; araç yok. Sonraki kullanıcı kontrolü: MCP satırındaki dişli menüsü; ayar değişikliği yok.
