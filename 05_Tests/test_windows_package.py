@@ -58,8 +58,8 @@ class WindowsPackageTests(unittest.TestCase):
         with ZipFile(local) as archive:
             archive.extractall(extracted)
         target, cwd = catalog_probe(extracted)
-        self.assertEqual(target, extracted / build.PREFIX / build.EXE)
-        self.assertEqual(cwd, extracted / build.PREFIX)
+        self.assertEqual(target, (extracted / build.PREFIX / build.EXE).resolve())
+        self.assertEqual(cwd, (extracted / build.PREFIX).resolve())
 
         market_path = extracted / build.CATALOG
         market = json.loads(market_path.read_text(encoding="utf-8"))
