@@ -10,6 +10,7 @@ bl_info = {
 }
 
 import bpy
+from bpy.app.handlers import persistent
 from .bridge import Bridge
 from .snapshot import build_snapshot
 
@@ -37,6 +38,9 @@ class CONNECTOR_OT_start(bpy.types.Operator):
     bl_idname = "connector.start_bridge"
     bl_label = "Start read-only bridge"
     def execute(self, context):
+        if _bridge.running:
+            self.report({"WARNING"}, "Bridge already running")
+            return {"CANCELLED"}
         try:
             _bridge.start()
             bpy.app.timers.register(_refresh, first_interval=0.0, persistent=False)
@@ -92,6 +96,7 @@ def register():
         bpy.utils.register_class(cls)
     bpy.app.handlers.load_pre.append(_before_load)
 
+@persistent
 def _before_load(_):
     _stop()
 
