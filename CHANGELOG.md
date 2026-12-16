@@ -2,7 +2,7 @@
 
 ## Yayımlanmadı — 2026-12-17 · FAZ 05J
 
-- Windows v0.0.9 salt okunur tünel pilotu: bağımsız EXE paketleme, açık sentetik sahne onayı, geçici gizli ortam değişkenleri ve mevcut tünel ile foreground launcher. Frozen adapter testleri ve PowerShell sözdizimi kontrolü CI'a eklendi. CI sonuçları ve canlı Blender/ChatGPT testi henüz doğrulanmadı.
+- Windows v0.0.9 salt okunur tünel pilotu: bağımsız EXE paketleme, açık sentetik sahne onayı, geçici gizli ortam değişkenleri ve mevcut tünel ile foreground launcher. Frozen adapter testleri ve PowerShell sözdizimi kontrolü CI'a eklendi. Windows CI 49910713389: 65 kaynak ve 17 tekrar frozen EXE testi PASS; paket artifact 17049543932 mevcut. Canlı BC-TEST-010 ve yerel hash doğrulaması bekliyor. [CI ve kabul planı](07_Reports/PHASE_05J_WINDOWS_READONLY.md).
 
 ## Yayımlanmadı — 2026-12-17 · BC-TEST-009
 
