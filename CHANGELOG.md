@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## Yayımlanmadı — 2026-12-17 · BC-TEST-009
+
+- Normal ChatGPT sohbetinden özel Secure MCP Tunnel üzerinden gerçek yerel Windows Probe v0.0.3 çağrısı geçti; T00-01 sentetik erişim PASS. [Test sonucu](07_Reports/BC-TEST-009_RESULT.md). Canlı Blender bağlantısı henüz yok. Sadece belge güncellemesi, main birleştirilmedi.
+
 ## Yayımlanmadı — 2026-12-16 · FAZ 05I
 
 - Normal Sohbet önceliği, doğrudan tarayıcı bağlamı hatası, özel paket görünürlüğü ve güncel resmî MCP erişim koşulları kaydedildi. Work geliştirmesi beklemeye alındı. [05I raporu](07_Reports/PHASE_05I_NORMAL_CHAT.md). Üretim kodu değişmedi.
