@@ -2,7 +2,7 @@
 
 16 Aralık 2026 · Windows · Taban `728baba` · Çalışma dalı `phase-05-windows-bc-test-007`
 
-**ChatGPT Desktop doğrulaması bekleniyor.** Paketin yerel Windows yürütümü ve Codex çağrısı geçti. Boş ChatGPT keşif listesinin kök nedeni açık. Hesap, çalışma alanı ve hedef sohbet bağlamında katalog kaynağının görünürlüğü ve gerçek araç kartı gerekli. Normal Chat için T00-01 ve FAZ 05 açık.
+**ChatGPT Desktop Çalışma görünümünde Windows Probe seçilebilir.** Paketin yerel Windows yürütümü ve Codex çağrısı geçti. Kullanıcının ekran görüntüsü eklenti seçimini doğruluyor. Uygulama sürümü, katalog kaynağının dizin görünürlüğü ve gerçek araç kartı bekleniyor. Boş ChatGPT araç keşfinin kök nedeni, Normal Chat için T00-01 ve FAZ 05 açık.
 
 | Katman | Gözlenen sonuç |
 |---|---|
@@ -12,11 +12,11 @@
 | Codex oturumu | Var olan araç `connector_ping` ile `BC-TEST-007-CODEX` değerini geri verdi. Sonuç Windows, v0.0.3 ve `blender_connected: false` içerdi. Bu çağrı mevcut Codex oturumuna ait. |
 | Başsız gerçek Blender | Yeni fabrika sürecinde Blender 5.3.1, varsayılan Cube/Light/Camera sahnesini köprü üzerinden okudu. Masaüstü istemcisi ve stdio MCP adaptörü sahne, birim, nesne türü ve boyut alanlarında eşleşti. Köprü durduruldu. Varsayılan kabul hedefi 4.5 olarak kaldı. Bu cihazda 5.3 keşif testi yapıldı. |
 | Gerçek Windows arayüzü | Mevcut v0.0.7 pilot EXE'si `--self-test` ile sıfır çıkış kodu verdi. Computer Use ile pilot penceresi açıldı, hizmet `Stopped → Running → Stopped` olarak görüldü ve test penceresi kapandı. ChatGPT satırı `Not integrated` gösterdi. Bu görsel testte Blender eşleştirmesi yapılmadı. |
-| ChatGPT Desktop | Computer Use becerisi ChatGPT Desktop otomasyonuna izin vermiyor. Kullanıcının mevcut BC006 klasörüyle yerel seçeneği ve kaynak görünürlüğünü kontrol etmesi istendi. Chat veya Work araç kartı bekleniyor. |
+| ChatGPT Desktop | Kullanıcının paylaştığı Çalışma görünümünde yerel klasör seçili, hem **Blender Connector Probe Windows** hem eski **Blender Connector Probe** mesaj kutusuna eklenmiş. Kullanıcı seçicide katalog adını görmediğini bildirdi. Görüntü katalog kaynağını, etkin EXE sürümünü veya MCP çağrısını kanıtlamıyor. Computer Use becerisi Desktop arayüzünün otomasyonuna izin vermiyor. |
 
 İlk başsız çalıştırma mevcut 5.3.1 kurulumunda testin 4.5 sürüm denetimine takıldı. Sürüm beklentisi açık bir parametre oldu. MCP ile masaüstünün ilk karşılaştırması masaüstünün daha geniş veri kümesi nedeniyle başarısız oldu. Tekrar testinde MCP'nin izin verilen özeti doğrulandı. Kullanıcının açık Blender oturumu ve sahne dosyaları test dışında kaldı.
 
-İlk Windows CI birim testi geçici dizinin kısa NTFS yolunu (`RUNNER~1`) uzun, çözümlenmiş yolla karşılaştırdı. Test artık beklenen ve gerçek yolları aynı biçimde çözümlüyor. [İlk Windows CI sonucu](https://github.com/kavakfatih/Blender-Connector/actions/runs/49891120360/job/153752110401)
+İlk Windows CI birim testi geçici dizinin kısa NTFS yolunu (`RUNNER~1`) uzun, çözümlenmiş yolla karşılaştırdı. Test artık beklenen ve gerçek yolları aynı biçimde çözümlüyor. Windows Python 3.11 CI tekrarında 61 test ve çekirdek öz sınaması geçti. [İlk Windows CI sonucu](https://github.com/kavakfatih/Blender-Connector/actions/runs/49891120360/job/153752110401) · [Windows CI tekrarı](https://github.com/kavakfatih/Blender-Connector/actions/runs/49891648446/job/153753918484)
 
 OpenAI, yerel stdio eklentilerinin Desktop ve yerel sohbet gerektirdiğini, yayımlama başvurularının ise onaylı iş ortaklarıyla sınırlı olduğunu belgeliyor. Yerel katalog görünürlüğü istemciye göre değişebilir. Bu yayımlama şartı, bu hesaptaki katalog sorununun nedeni olarak doğrulanmadı. [Desktop-only](https://developers.openai.com/plugins/deploy/desktop-only) · [Katalog paketleme](https://developers.openai.com/plugins/build/plugins) · [Work ve istemci koşulları](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex)
 
@@ -35,4 +35,4 @@ blender --background --factory-startup --python-exit-code 1 --python 05_Tests/bl
 
 Çekirdek öz sınaması için `09_Connector_Desktop` klasöründe `python -m core --self-test` çalıştır. Yerel tanı arşivleri yok sayılan `dist/bc-test-007` klasöründe. Geri dönmek için çalışma dalını birleştirmeden `phase-05-mcp-diagnostics` dalına geç.
 
-Sonraki adım mevcut [BC006 yerel kaynak kontrolü](../02_ChatGPT_Plugin/LOCAL_TEST.md). Yerel kaynak ve eklenti etkinse gerçek `connector_ping` araç kartının sonucu kaydedilir. Kaynak yoksa sürüm, Chat/Work bağlamı ve eksik menü seçeneği kaydedilir.
+Sonraki adım [Çalışma görünümünde Windows Probe'u tek başına çağırmak](../02_ChatGPT_Plugin/LOCAL_TEST.md). İki eklenti de `connector_ping` adını ilan ettiğinden yalnızca Windows Probe seçilir. Gerçek araç kartı veya istemcideki hata kaydedilir. Normal Chat ayrıca sınanır.
