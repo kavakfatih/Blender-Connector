@@ -12,3 +12,5 @@
 - **FAZ 05H WebMCP** — `phase-05h-windows-webmcp`, taban `7fe62de`. Windows loopback prototipi Codex'in yerleşik tarayıcısında gerçek keşif ve çağrıyı doğruladı. ChatGPT Desktop Çalışma `BC-05H-WORK` çağrısı geçti. Normal Sohbet `BC-05H-CHAT` denemesi tarayıcı bağlamı hatasıyla durdu. Normal Sohbet (T00-01) açık. [Teknik rapor ve adaptasyon tasarımı](07_Reports/PHASE_05H_WEBMCP.md)
 
 - **FAZ 05I — normal Sohbet önceliği:** normal sohbetten Browser list_tabs doğrudan aynı kaynak bağlamı hatasıyla durdu. Work adaptasyonu beklemede. Özel MCP ekleme yetkisi kontrolü bekliyor; tünel/uzak servis kurulmadı. [05I erişim önkoşulu ve test](07_Reports/PHASE_05I_NORMAL_CHAT.md)
+
+- **BC-TEST-008 PASS:** OpenAI Docs Test özel uzak MCP uygulaması 5 salt okunur araçla etkin; normal sohbetten gerçek search_openai_docs ve fetch_openai_doc çağrıları başarılı. Yerel Windows yanıtı henüz yok. Platform tünel yetkisi ve kullanıcı onayı bekliyor.

@@ -3,6 +3,7 @@
 ## Yayımlanmadı — 2026-12-16 · FAZ 05I
 
 - Normal Sohbet önceliği, doğrudan tarayıcı bağlamı hatası, özel paket görünürlüğü ve güncel resmî MCP erişim koşulları kaydedildi. Work geliştirmesi beklemeye alındı. [05I raporu](07_Reports/PHASE_05I_NORMAL_CHAT.md). Üretim kodu değişmedi.
+- BC-TEST-008 normal Sohbet özel uzak salt okunur MCP keşfi ve iki gerçek çağrı başarılı. Yerel tünel henüz kurulmadı.
 
 ## Yayımlanmadı — 2026-12-16 · FAZ 05H
 
