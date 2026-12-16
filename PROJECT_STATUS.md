@@ -8,3 +8,5 @@
 - Aktif dal phase-05-windows-probe. ONAY 01–03 bekliyor. Kanıt: 07_Reports/BC-TEST-005.md.
 
 - BC-TEST-005 kullanıcı sonucu NOT EXECUTED; gerçek araç yok. Bağımsız izin sorgusu not_installed, araç keşfi []. Yeni kişisel eklenti oluşturulmayacak. BC-TEST-006 yerel kaynak ve gerçek Windows EXE teşhisi için ayrı test ZIP'i hazırlandı. Kullanıcı kontrolü gerekli; yerel Work desteği doğrulanmazsa tekrarlı kurulum durdurulacak. Rapor: 07_Reports/BC-TEST-005_RESULT.md.
+
+- BC-TEST-006: gerçek ikinci Windows PC PowerShell transcript PASS (initialize, tools/list, tools/call; challenge BC-TEST-006, Windows, v0.0.3, isError false). ChatGPT entegrasyonu hâlâ bloke. Sonraki kontrollü kullanıcı testi BC-TEST-007: mevcut BC006 klasörü üzerinden desteklenen yerel Work/katalog erişimi. Kaynak yoksa dur ve destek yolunu değerlendir. Rapor 07_Reports/BC-TEST-006_RESULT.md.
