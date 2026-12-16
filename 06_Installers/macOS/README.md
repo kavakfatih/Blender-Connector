@@ -1,3 +1,2 @@
-# macOS kurulum
-
-FAZ 08 hedefi; henüz kurulum paketi yok.
+# macOS — first-class platform
+Separate Apple Silicon and Intel builds using standard GitHub runners macos-15 / macos-15-intel. Desktop v0.0.7 and separate frozen Probe v0.0.3. Bundled runtime; no user Python dependency targeted. Package .app as ZIP preserving symlinks and code signatures; Probe archive preserves executable mode. Build gates: 54 existing tests, real headless Blender 4.5.0 with official checksum, frozen desktop self-test, frozen stdio probe, architecture/signature verification. GUI/ChatGPT tests remain independent. Ad-hoc signed developer builds only, not Developer ID/notarized. No distribution claim until checks and local user validation. Prior macOS CI jobs cancelled (reason not established); standard runner availability remains a risk. No paid larger or self-hosted runner selected.

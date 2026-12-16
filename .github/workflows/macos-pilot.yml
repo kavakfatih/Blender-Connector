@@ -1,0 +1,68 @@
+name: macOS pilot
+on:
+  push:
+    branches: [phase-05-macos-pilot]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+            python_arch: arm64
+            blender_arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+            python_arch: x64
+            blender_arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: ${{ matrix.python_arch }}
+      - name: Verify architecture and run unit tests
+        run: |
+          test "$(uname -m)" = "${{ matrix.arch }}"
+          python -c 'import platform,tkinter; assert platform.machine()=="${{ matrix.arch }}"; print(tkinter.TkVersion)'
+          python -m unittest discover -s 05_Tests -v
+      - name: Real Blender 4.5 baseline smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://download.blender.org/release/Blender4.5
+          file=blender-4.5.0-macos-${{ matrix.blender_arch }}.dmg
+          curl -fL --retry 3 "$base/$file" -o "$file"
+          curl -fL --retry 3 "$base/blender-4.5.0.sha256" -o checksums
+          grep -E "[ *]$file$" checksums | shasum -a 256 -c -
+          mount="$RUNNER_TEMP/blender-pilot"
+          mkdir -p "$mount"
+          hdiutil attach "$file" -readonly -nobrowse -mountpoint "$mount"
+          trap 'hdiutil detach "$mount"' EXIT
+          export CONNECTOR_TEST_PYTHON="$(command -v python)"
+          "$mount/Blender.app/Contents/MacOS/Blender" --background --factory-startup --python-exit-code 1 --python 05_Tests/blender_runtime_smoke.py
+      - run: python -m pip install pyinstaller==6.16.0
+      - name: Build desktop app
+        run: python -m PyInstaller --noconfirm --onedir --windowed --target-arch ${{ matrix.arch }} --osx-bundle-identifier com.blenderconnector.pilot --name BlenderConnector --paths 09_Connector_Desktop 06_Installers/Windows/launcher.py
+      - name: Frozen desktop self-test
+        run: dist/BlenderConnector.app/Contents/MacOS/BlenderConnector --self-test
+      - name: Build and test frozen stdio probe
+        run: |
+          python -m PyInstaller --noconfirm --onefile --console --target-arch ${{ matrix.arch }} --name BlenderConnectorProbe 02_ChatGPT_Plugin/probe_macos/server/probe.py
+          python 05_Tests/macos_probe_binary.py
+      - run: bash 06_Installers/macOS/package.sh ${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BlenderConnector-macOS-Pilot-${{ matrix.arch }}
+          path: |
+            BlenderConnector_macOS_Pilot_v0.0.7_${{ matrix.arch }}.zip
+            BlenderConnector_macOS_Pilot_v0.0.7_${{ matrix.arch }}.zip.sha256
+            BlenderConnectorProbe_macOS_v0.0.3_${{ matrix.arch }}.zip
+            BlenderConnectorProbe_macOS_v0.0.3_${{ matrix.arch }}.zip.sha256
+          if-no-files-found: error

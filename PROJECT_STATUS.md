@@ -1,7 +1,7 @@
 # Proje durumu
-- 2026-12-16 — MCP v0.0.8; kullanıcı Windows pilotu v0.0.7 korunuyor, main v0.0.1 korunuyor.
-- FAZ 05: 54/54 Windows/Linux CI başarılı; macOS açık. ChatGPT MCP gerçek çağrı yok.
-- BC-TEST-004: Probe v0.0.2 UI kurulu görünüyor; izin sorgusu not_installed; araç keşfi yok.
-- BC-TEST-005: ikinci Windows PC PowerShell python3/python bulunamadı; py sonucu görünmüyor. Python bağımlılığını kaldırmak için ayrı Windows x64 standalone Probe v0.0.3 aday kaynakları ve derleme/test workflow eklendi. EXE, ZIP, ChatGPT kurulumu henüz doğrulanmadı.
-- Dal phase-05-windows-probe. Önceki plugin ve pilot değiştirilmedi. ONAY 01–03 bekliyor.
-- Sonraki: derleme ve artifact sonuçlarını doğrula, desteklenen yükleme yolunu değerlendir. Şu an kullanıcı işlemi yok.
+- 2026-12-16 — Windows ve macOS eşit hedef platform. Windows pilot v0.0.7 korunuyor; MCP kaynak v0.0.8; main v0.0.1.
+- Windows/Linux 54/54 CI başarılı. Windows gerçek GUI ve yerel Blender bağlantısı başarılı (BC-TEST-003).
+- BC-TEST-005: Windows standalone Probe v0.0.3 EXE test/ZIP başarılı, artifact 17037565850; ChatGPT çağrısı henüz yok.
+- Önceki macOS CI işler iptal edildi, neden doğrulanmadı. macOS arm64/x86_64 ayrı yerel derleme, Blender smoke ve paket workflow eklendi (BC-TEST-006). Sonuçlar bekliyor.
+- FAZ 05 ChatGPT MCP erişimi bloke; kullanıcı mevcut Python/Probe/Desktop kurulumunu değiştirmesin. Kendi runtime'ını içeren macOS ve Windows probe adayları ayrı tutuluyor.
+- Dal phase-05-macos-pilot. ONAY 01–03 bekliyor. Yeni derleme, GUI ve imza/notarizasyon doğrulanmadı.

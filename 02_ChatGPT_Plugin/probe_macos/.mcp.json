@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "blender-probe-macos": {
+      "type": "stdio",
+      "command": "${PLUGIN_ROOT}/server/BlenderConnectorProbe",
+      "args": [],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}
