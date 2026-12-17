@@ -143,3 +143,5 @@
 - K04c: separate v4 stdio adapter and legacy isolation; actual headless source/frozen test candidate, CI pending.
 
 - K04d unreleased: distinct candidate package, exact file hashes, explicit local GUI and foreground tunnel launchers; six package tests and extracted verification. K04a headless lifecycle PASS recorded; full CI/human acceptance pending.
+
+- K04c dual-version headless source/frozen v4 PASS; K04d 152 source Windows/Ubuntu PASS, extracted package validation pending. No live acceptance.
