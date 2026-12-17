@@ -35,3 +35,23 @@ Actual BC-TEST-014 live start stopped before tunnel launch after valid pairing f
 ## K04 R2 automated verification PASS (2026-12-17)
 
 Pinned ba471aa697ca85564accfbd9bdd32cc67d900c18, run 50152547179 jobs 154653783564 (4.5.0) and 154653784167 (5.3.1) SUCCESS. Actual logs show 152 source tests, 6/5/6 frozen K01/K03/K04 tests, real headless lifecycle/source/frozen/extracted v4, launcher parser/manifest recheck, and two actual clipboard clear calls plus K04_CLIPBOARD_SYNTHETIC_TEST_OK on each Windows runner. K00 152/9 PASS, general Windows/Ubuntu PASS, macOS queued. Artifact 17160624742 (8,006,552 bytes, not expired), outer SHA-256 0fc3073bea1a22ab680c8905214e90314bf6a66cf5f206a5914d08c72aa21359, published inner ZIP SHA-256 b936dd0d50e83828267353f827ca66a9e6877ef005d9c2f72a56e02a6a767659. User reported Forms Clear returned without error but ContainsText separately threw ExternalException; sync disabled by user. Local R2 exact helper and package verification remain pending, as does live acceptance. CI evidence does not prove user's clipboard works. Keep original package untouched; fresh R2 directory, run helper before reentering credentials. No merge.
+
+## BC-TEST-014 / K04 Windows live technical acceptance — PASS
+
+2026-12-17, Windows Blender 5.3.1, R2 bundle pinned ba471aa697ca85564accfbd9bdd32cc67d900c18. User transcript confirms outer/inner hashes, exact manifest source, and local K04_CLIPBOARD_CLEARED. User disabled clipboard sync and explicitly consented to synthetic live pilot. Tunnel Client 0.0.23 reported process started; normal Chat actual MCP status independently confirmed connection. Catalog initially cached K01 three tools; user refreshed it and all four K04 tools were discovered. No Adam, Codex, Work or simulated calls used for live geometry.
+
+| Gate | Actual evidence | Result |
+|---|---|---|
+| Local GUI | Earlier cancellation end-state and local synthetic cylinder screenshot | PASS (functional evidence) |
+| Remote status | Fresh synthetic revision 0 | PASS |
+| Remote plan | BC_K04_LIVE_Cylinder, diameter 100 mm, height 20 mm, pending | PASS |
+| Unapproved apply | Actual MCP error approval_required | PASS |
+| Local approval | User confirmed; actual operation status approved | PASS |
+| Remote apply | Actual applied response, measured [100.0,100.0,20.0] mm, result revision 1 | PASS |
+| Readback | Separate operation status applied with same result; scene revision 1 | PASS |
+| Visual | User screenshot shows cylinder and matching measured mm in K04 tunnel acceptance GUI | PASS |
+| Replay | Same operation returned same object ID and measurement, scene revision remained 1 | PASS |
+| Revocation | Actual status and operation read unavailable, apply outcome_unknown; no successful remote mutation response | PASS (functional denial) |
+| Shutdown | User PowerShell: all four credential/opt-in variables False, named tunnel and adapter processes absent, loopback /readyz connection refused/unreachable | PASS (reported technical evidence) |
+
+No raw session/scene/operation/object IDs, secrets, tunnel ID or screenshots committed. Replay evidence is actual same ID/revision and host ownership checks, not an independent remote object enumeration. Outcome_unknown after revoked apply is conservative uncertainty, not proof of a new mutation or a settled response. Earlier headless regressions independently verified exact single-object count and preservation. Local clipboard clearance verified by R2 helper; post-test clipboard history, final unsaved GUI closure and separate platform approval dialog not independently observed. macOS general job 154653783180 cancelled; no Mac acceptance. Windows K04 technical live gate PASS; no production write capability, broader product release or ONAY 01–03. K05 technical shutdown subset passed; K05 still OPEN for explicit 05J rollback/read-only compatibility and remaining hygiene checks. Preserve all packages and draft PR #15. Do not restart live pilot without consent; clear clipboard history and close dedicated GUI unsaved. Next K05 rollback acceptance, then K06 separately designed typed extensions only after appropriate gate. Documentation only.

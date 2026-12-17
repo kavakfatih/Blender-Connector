@@ -151,3 +151,5 @@
 - K04 R2 candidate: correct Windows PowerShell 5.1 clipboard clearance, verify actual empty state, explicit STA and OpenGL GUI default; separate bundle revision, no adapter version change. CI pending.
 
 - K04 R2 Windows automated verification PASS, including real synthetic clipboard tests, separate artifact 17160624742. Local clipboard and live acceptance pending.
+
+- 2026-12-17 K04 R2 Windows live technical acceptance PASS: normal Chat actual locally approved cylinder and measured readback, replay, revocation, reported shutdown. K05 shutdown subset PASS, read-only rollback acceptance open; macOS cancelled. No release/merge.

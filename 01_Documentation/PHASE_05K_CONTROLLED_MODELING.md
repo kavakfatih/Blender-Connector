@@ -67,3 +67,7 @@ K01 / BC-TEST-013 R2 technical acceptance PASS, 2026-12-17. Final user PowerShel
 ## 9. K03 Windows headless paket sonucu — PASS
 
 [Detailed K03 report](../07_Reports/PHASE_05K_K03_WINDOWS_PACKAGE.md). Pinned 376d2bc, both Windows Blender versions verified, 140 source / 5 new frozen K03 / 6 prior frozen K01 tests each, actual extracted package and launcher repeated. Windows/Ubuntu general pass, macOS source test timeout under investigation. Headless-only bundle, not live adapter; K04 requires explicit local GUI and normal Chat acceptance. Previous packages retained, draft PR and ONAY 01–03 unchanged.
+
+## 10. K04 gerçekleşen sonuç — Windows canlı teknik PASS
+
+BC-TEST-014 R2, pinned ba471aa6. Normal Chat actual four-tool catalog after refresh, pending cylinder Ø100×20 mm, pre-approval apply rejected, local approval readback, actual apply and separate result readback 100.0×100.0×20.0 mm revision 1, matching GUI screenshot, same-object replay revision 1. After Stop and revoke actual reads unavailable and apply outcome_unknown. User PowerShell four False, no named child processes, /readyz unreachable. [Detailed evidence](../07_Reports/PHASE_05K_K04_LIVE_MODELING.md). K04 Windows technical PASS; K05 shutdown subset PASS but rollback to 05J read-only and remaining clipboard-history/GUI closure evidence pending. macOS general cancelled, no Mac claim. K06 not started; no production write, release or main merge. ONAY 01–03 open.
