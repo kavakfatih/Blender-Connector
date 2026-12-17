@@ -141,3 +141,5 @@
 - K04b: correct panel result rendering and add fixed local GUI preview harness; no GUI/live acceptance yet.
 
 - K04c: separate v4 stdio adapter and legacy isolation; actual headless source/frozen test candidate, CI pending.
+
+- K04d unreleased: distinct candidate package, exact file hashes, explicit local GUI and foreground tunnel launchers; six package tests and extracted verification. K04a headless lifecycle PASS recorded; full CI/human acceptance pending.

@@ -118,3 +118,5 @@
 - K04b UI review corrected undefined result in draw and removed unused approval helper; fixed local GUI preview harness prepared, no tunnel/pairing. Actual GUI NOT RUN; CI pending.
 
 - K04c separate stdio candidate, explicit opt-in and distinct v4 wire protocol; 6 source/frozen tests and real source/frozen Blender chain smoke, no live registration. CI pending, K04 OPEN.
+
+- K04a actual headless lifecycle PASS on both Blender versions (50147265411); K04b draw fix and K04c v4 candidate pending final CI. K04d separate v0.0.14-k04-candidate package, GUI/preview and explicit tunnel launchers, 6 new package tests and extracted frozen test pipeline. No GUI/live/tunnel executed or registration. K04 OPEN.

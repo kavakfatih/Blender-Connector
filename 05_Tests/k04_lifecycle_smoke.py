@@ -2,6 +2,7 @@
 import bpy
 import socket
 import sys
+sys.dont_write_bytecode = True
 import tempfile
 import uuid
 from pathlib import Path
