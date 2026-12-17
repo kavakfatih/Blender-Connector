@@ -37,7 +37,7 @@ try {
     Invoke-Checked -Exe $python -Arguments @('--version')
     Invoke-Checked -Exe $blender -Arguments @('--version')
     Invoke-Checked -Exe $python -Arguments @('-m','unittest','discover','-s','05_Tests','-v')
-    foreach ($smoke in @('k01_blender_smoke.py','k01_lifecycle_smoke.py','k01_mcp_smoke.py')) {
+    foreach ($smoke in @('k01_blender_smoke.py','k01_lifecycle_smoke.py','k01_mcp_smoke.py','k01_event_smoke.py')) {
         Invoke-Checked -Exe $blender -Arguments @('--background','--factory-startup',
             '--disable-autoexec','--python-exit-code','1','--python',"05_Tests/$smoke")
     }
