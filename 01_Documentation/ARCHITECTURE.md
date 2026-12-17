@@ -23,3 +23,6 @@ Sonuçlar ters yönde yapılandırılmış veri ve desteklenen görsel formatlar
 
 ## Açık kararlar
 ChatGPT istemci desteği, kimlik doğrulama yöntemi, görsel dönüş biçimi, paket manifesti ve dağıtım modeli, Blender add-on lisansı ve açık kaynak bağımlılıkları. Lisans belirlenene kadar üçüncü taraf kodu kopyalanmaz.
+
+## FAZ 05K kontrollü modelleme (öneri)
+[05K.01 tasarım ve kabul kapıları](PHASE_05K_CONTROLLED_MODELING.md). 05J salt okunur davranışı korunur. Normal sohbet write-class probe başarısı ve yerel izin kapısı olmadan canlı Blender mutasyonu yapılmaz. Bu tasarım henüz uygulanmadı.
