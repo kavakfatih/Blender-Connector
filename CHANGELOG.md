@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## Yayımlanmadı — 2026-12-17 · v0.0.10 FAZ 05J
+
+- BC-TEST-010 v0.0.9 gerçek Windows ping PASS; araç yenileme başarısız, ikinci ping `Already initialized`. Yerel launcher ile sınırlı yeniden initialize uyumluluğu, readiness reset ve dört stdio regresyon testi eklendi. Salt okunur kapsam ve pairing değişmedi. Windows CI 50105752760 PASS (69 kaynak, 21 frozen EXE tekrar testi); iki Connector tests workflow da PASS. BC-TEST-010 v0.0.10 canlı salt okunur pilot J01–J08 PASS: üç araç, gerçek sentetik sahne, erişim iptali, tünel ve ortam temizliği doğrulandı. İlk 401 polling denemesi ve düzeltme kanıtı, güvenlik sınırlamaları raporda. Üretim sürümü değil; PR taslak, main değişmedi.
+
+## Yayımlanmadı — 2026-12-17 · FAZ 05J
+
+- Windows v0.0.9 salt okunur tünel pilotu: bağımsız EXE paketleme, açık sentetik sahne onayı, geçici gizli ortam değişkenleri ve mevcut tünel ile foreground launcher. Frozen adapter testleri ve PowerShell sözdizimi kontrolü CI'a eklendi. Windows CI 49910713389: 65 kaynak ve 17 tekrar frozen EXE testi PASS; paket artifact 17049543932 mevcut. Canlı BC-TEST-010 ve yerel hash doğrulaması bekliyor. [CI ve kabul planı](07_Reports/PHASE_05J_WINDOWS_READONLY.md).
+
 ## Yayımlanmadı — 2026-12-17 · BC-TEST-009
 
 - Normal ChatGPT sohbetinden özel Secure MCP Tunnel üzerinden gerçek yerel Windows Probe v0.0.3 çağrısı geçti; T00-01 sentetik erişim PASS. [Test sonucu](07_Reports/BC-TEST-009_RESULT.md). Canlı Blender bağlantısı henüz yok. Sadece belge güncellemesi, main birleştirilmedi.

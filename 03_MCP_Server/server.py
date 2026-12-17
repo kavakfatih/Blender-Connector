@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "09_Connector_Desktop"))
 from desktop.blender_client import BlenderClient, BridgeError, PairingError
 
-VERSION = "0.0.8"
+VERSION = "0.0.10"
 VERSIONS = {"2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"}
 def tool(name, description, properties, required):
     return {"name": name, "description": description,
@@ -36,8 +36,9 @@ def scene_summary(scene):
                        for o in scene["objects"]]}
 
 class Adapter:
-    def __init__(self, pairing=None):
+    def __init__(self, pairing=None, allow_reinitialize=False):
         self.client = None
+        self.allow_reinitialize = allow_reinitialize
         self.initialized = False
         self.ready = False
         if pairing is not None:
@@ -66,12 +67,16 @@ class Adapter:
         if not isinstance(params,dict):
             return error(-32602,"Invalid params")
         if method == "initialize":
-            if self.initialized:
+            if self.initialized and not self.allow_reinitialize:
                 return error(-32600,"Already initialized")
             requested = params.get("protocolVersion")
             if not isinstance(requested, str) or not requested:
                 return error(-32602, "Invalid protocol version")
             version = requested if requested in VERSIONS else "2025-11-25"
+            # A private tunnel can reuse the same stdio child for a fresh
+            # logical MCP handshake. Opt-in only by the local host. Never
+            # change pairing or permissions; require a new ready notification.
+            self.ready = False
             self.initialized = True
             out = {"protocolVersion":version,"capabilities":{"tools":{}},
                    "serverInfo":{"name":"blender-connector-dev","version":VERSION}}
@@ -116,7 +121,13 @@ class Adapter:
 
 def main():
     # Only the local host supplies this environment variable. Never a tool argument.
-    adapter = Adapter(os.environ.pop("BLENDER_CONNECTOR_PAIRING",None))
+    # The tunnel client inherits the runtime key into its stdio child.
+    # It is not needed by this adapter. Never persist or return it.
+    os.environ.pop("CONTROL_PLANE_API_KEY", None)
+    os.environ.pop("OPENAI_API_KEY", None)
+    allow_reinitialize = os.environ.pop("BLENDER_CONNECTOR_TUNNEL_REINIT", "") == "1"
+    adapter = Adapter(os.environ.pop("BLENDER_CONNECTOR_PAIRING",None),
+                      allow_reinitialize=allow_reinitialize)
     while True:
         line = sys.stdin.buffer.readline(65537)
         if not line or len(line)>65536:

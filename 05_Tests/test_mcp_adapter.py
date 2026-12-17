@@ -7,7 +7,7 @@ import subprocess
 import sys
 import unittest
 from bridge_test_support import pumped
-from mcp_test_support import SERVER, call, data, req, run
+from mcp_test_support import SERVER, call, data, req, run, server_command
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("mcp_test_bridge",ROOT/"04_Blender_Addon/blender_connector/bridge.py")
@@ -46,6 +46,55 @@ class MCPTests(unittest.TestCase):
                 self.assertEqual(ready["id"], "list")
                 self.assertEqual(len(ready["result"]["tools"]), 3)
 
+    def test_tunnel_reinitializes_same_child(self):
+        hello = req("initialize", {"protocolVersion": "2025-11-25"}, "refresh")
+        notify = {"jsonrpc": "2.0", "method": "notifications/initialized"}
+        first, second, early, listing, scene, third, early_again, ping = run(
+            call("connector_ping", {"challenge": "FIRST"}),
+            hello, call("blender_scene_info"), notify, req("tools/list"),
+            call("blender_scene_info"), hello, req("tools/list"), notify,
+            call("connector_ping", {"challenge": "AFTER-REFRESH"}),
+            pairing=self.pairing, tunnel_reinit=True)
+        self.assertEqual(data(first)["challenge"], "FIRST")
+        self.assertEqual(second["result"]["serverInfo"]["version"], "0.0.10")
+        self.assertEqual(early["error"]["code"], -32002)
+        self.assertEqual({t["name"] for t in listing["result"]["tools"]},
+                         {"connector_ping", "blender_connection_status", "blender_scene_info"})
+        self.assertEqual(data(scene)["status"], "ok")
+        self.assertEqual(data(scene)["data"]["objects"][0]["dimensions_bu"], [2,2,2])
+        self.assertEqual(third["result"]["protocolVersion"], "2025-11-25")
+        self.assertEqual(early_again["error"]["code"], -32002)
+        self.assertEqual(data(ping)["challenge"], "AFTER-REFRESH")
+        self.assertNotIn(self.bridge.token, json.dumps([first, second, listing, scene, third, ping]))
+
+    def test_tunnel_reinit_invalid_request_does_not_change_ready(self):
+        invalid, ping = run(req("initialize", {"protocolVersion": []}),
+                            call("connector_ping", {"challenge": "STILL-READY"}),
+                            tunnel_reinit=True)
+        self.assertEqual(invalid["error"]["code"], -32602)
+        self.assertEqual(data(ping)["challenge"], "STILL-READY")
+
+    def test_tunnel_reinit_does_not_grant_pairing_or_write(self):
+        hello = req("initialize", {"protocolVersion": "2025-11-25",
+                                  "pairing": self.pairing})
+        notify = {"jsonrpc": "2.0", "method": "notifications/initialized"}
+        _, scene, write = run(hello, notify, call("blender_scene_info"),
+                              call("execute_python"), tunnel_reinit=True)
+        self.assertEqual(data(scene)["status"], "not_paired")
+        self.assertEqual(write["error"]["code"], -32602)
+        self.assertNotIn(self.bridge.token, json.dumps([scene, write]))
+
+    def test_tunnel_reinit_does_not_restore_revoked_bridge(self):
+        self.bridge.stop()
+        hello = req("initialize", {"protocolVersion": "2025-11-25"})
+        notify = {"jsonrpc": "2.0", "method": "notifications/initialized"}
+        _, status, scene = run(hello, notify, call("blender_connection_status"),
+                               call("blender_scene_info"), pairing=self.pairing,
+                               tunnel_reinit=True)
+        for response in (status, scene):
+            self.assertTrue(response["result"]["isError"])
+            self.assertEqual(data(response)["status"], "unavailable")
+
     def test_invalid_version_does_not_initialize(self):
         invalid, valid = run(req("initialize", {"protocolVersion": []}),
                              req("initialize", {"protocolVersion": "2025-11-25"}, 2), init=False)
@@ -64,8 +113,8 @@ class MCPTests(unittest.TestCase):
     def test_overflowing_id_keeps_stdio_alive(self):
         payload = ('{"jsonrpc":"2.0","id":1e999,"method":"ping"}\n'
                    '{"jsonrpc":"2.0","id":2,"method":"ping"}\n')
-        proc = subprocess.run([sys.executable, str(SERVER)], input=payload,
-                              text=True, capture_output=True, timeout=8, check=True, env={
+        proc = subprocess.run(server_command(), input=payload,
+                              text=True, capture_output=True, timeout=30, check=True, env={
                                   k: v for k, v in os.environ.items() if k != "BLENDER_CONNECTOR_PAIRING"
                               })
         bad, good = map(json.loads, proc.stdout.splitlines())
@@ -82,6 +131,16 @@ class MCPTests(unittest.TestCase):
     def test_ping(self):
         r,=run(call("connector_ping",{"challenge":"BC-TEST-004"}))
         self.assertEqual(data(r)["challenge"],"BC-TEST-004")
+
+    def test_runtime_key_not_returned(self):
+        from unittest.mock import patch
+        canary = "BC-TEST-KEY-CANARY-NOT-A-REAL-KEY"
+        with patch.dict(os.environ, {"CONTROL_PLANE_API_KEY": canary}):
+            rows = run(req("tools/list"), call("connector_ping", {"challenge":"BC-KEY-CHECK"}),
+                       call("blender_scene_info"), pairing=self.pairing)
+        self.assertNotIn(canary, json.dumps(rows))
+        self.assertNotIn(self.bridge.token, json.dumps(rows))
+        self.assertEqual(data(rows[-1])["status"], "ok")
 
     def test_not_paired(self):
         r,=run(call("blender_scene_info"))
