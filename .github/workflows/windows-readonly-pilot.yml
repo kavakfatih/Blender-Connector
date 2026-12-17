@@ -40,12 +40,12 @@ jobs:
           Copy-Item dist/BlenderConnectorReadOnly.exe pilot/
           Copy-Item 06_Installers/Windows/Start-ReadOnlyPilot.ps1 pilot/
           Copy-Item 06_Installers/Windows/READ_ONLY_PILOT.md pilot/
-          Compress-Archive -Path pilot/* -DestinationPath BlenderConnector_ReadOnly_Windows_v0.0.9.zip
-          (Get-FileHash BlenderConnector_ReadOnly_Windows_v0.0.9.zip -Algorithm SHA256).Hash.ToLowerInvariant() | Set-Content -Encoding ascii BlenderConnector_ReadOnly_Windows_v0.0.9.sha256
+          Compress-Archive -Path pilot/* -DestinationPath BlenderConnector_ReadOnly_Windows_v0.0.10.zip
+          (Get-FileHash BlenderConnector_ReadOnly_Windows_v0.0.10.zip -Algorithm SHA256).Hash.ToLowerInvariant() | Set-Content -Encoding ascii BlenderConnector_ReadOnly_Windows_v0.0.10.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: BlenderConnector-ReadOnly-Windows-v0.0.9
+          name: BlenderConnector-ReadOnly-Windows-v0.0.10
           path: |
-            BlenderConnector_ReadOnly_Windows_v0.0.9.zip
-            BlenderConnector_ReadOnly_Windows_v0.0.9.sha256
+            BlenderConnector_ReadOnly_Windows_v0.0.10.zip
+            BlenderConnector_ReadOnly_Windows_v0.0.10.sha256
           if-no-files-found: error

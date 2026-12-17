@@ -22,9 +22,12 @@ def call(name, args=None):
     return req("tools/call", {"name": name, "arguments": args or {}}, 3)
 
 
-def run(*messages, pairing=None, init=True):
+def run(*messages, pairing=None, init=True, tunnel_reinit=False):
     env = dict(os.environ)
     env.pop("BLENDER_CONNECTOR_PAIRING", None)
+    env.pop("BLENDER_CONNECTOR_TUNNEL_REINIT", None)
+    if tunnel_reinit:
+        env["BLENDER_CONNECTOR_TUNNEL_REINIT"] = "1"
     if pairing is not None:
         env["BLENDER_CONNECTOR_PAIRING"] = pairing
     prefix = [req("initialize", {"protocolVersion": "2025-11-25"}),

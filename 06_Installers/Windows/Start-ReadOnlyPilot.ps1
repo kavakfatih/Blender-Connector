@@ -12,6 +12,7 @@ if ($command -cnotmatch '^[A-Za-z]:/[A-Za-z0-9_./-]+\.exe$') {
 }
 if (Test-Path Env:CONTROL_PLANE_API_KEY) { throw 'Use a fresh PowerShell session.' }
 if (Test-Path Env:BLENDER_CONNECTOR_PAIRING) { throw 'Use a fresh PowerShell session.' }
+if (Test-Path Env:BLENDER_CONNECTOR_TUNNEL_REINIT) { throw 'Use a fresh PowerShell session.' }
 $tunnelId = Read-Host 'Existing Tunnel ID'
 if ($tunnelId -cnotmatch '^tunnel_(?:[a-z0-9]{4}_)?[a-z0-9]{32}$') {
     throw 'Invalid tunnel ID.'
@@ -48,9 +49,11 @@ try {
     finally { Remove-Variable p,names -ErrorAction SilentlyContinue }
     try { Set-Clipboard -Value '' -ErrorAction Stop } catch { Write-Warning 'Clipboard could not be cleared. Clear it manually.' }
     Write-Host 'Starting foreground tunnel. Ctrl+C stops the test. Stop the Blender bridge to revoke access.'
+    $env:BLENDER_CONNECTOR_TUNNEL_REINIT = '1'
     & $client run --control-plane.tunnel-id $tunnelId --mcp.command $command --mcp.stdio-failure-policy=exit --health.listen-addr 127.0.0.1:8080
     if ($LASTEXITCODE -ne 0) { throw 'Tunnel Client exited with an error.' }
 } finally {
+    Remove-Item Env:BLENDER_CONNECTOR_TUNNEL_REINIT -ErrorAction SilentlyContinue
     Remove-Item Env:BLENDER_CONNECTOR_PAIRING -ErrorAction SilentlyContinue
     Remove-Item Env:CONTROL_PLANE_API_KEY -ErrorAction SilentlyContinue
 }
