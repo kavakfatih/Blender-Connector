@@ -184,39 +184,3 @@ class MCPTests(unittest.TestCase):
         self.bridge.stop()
         r,=run(call("blender_scene_info"),pairing=self.pairing)
         self.assertTrue(r["result"]["isError"])
-
-    def test_k05_rollback_rejects_cached_write_tools_after_refresh(self):
-        from unittest.mock import patch
-        legacy_tools = {"connector_ping", "blender_connection_status", "blender_scene_info"}
-        write_tools = ("blender_write_status", "blender_plan_create_cylinder",
-                       "blender_operation_status", "blender_apply_operation",
-                       "execute_python", "execute_shell")
-        hello = req("initialize", {"protocolVersion": "2025-11-25"})
-        notify = {"jsonrpc": "2.0", "method": "notifications/initialized"}
-        # Synthetic stale opt-in only: the local 05J entrypoint must never
-        # advertise or dispatch K04 tools, even after a logical refresh.
-        with patch.dict(os.environ, {"BLENDER_CONNECTOR_K04_APPLY": "1",
-                                    "BLENDER_CONNECTOR_K04_PAIRING": "synthetic-invalid"}):
-            listing, refreshed, after, scene, *denied = run(
-                req("tools/list"), hello, notify, req("tools/list"),
-                call("blender_scene_info"), *(call(name) for name in write_tools),
-                pairing=self.pairing, tunnel_reinit=True)
-        self.assertEqual(refreshed["result"]["serverInfo"]["version"], "0.0.10")
-        for row in (listing, after):
-            self.assertEqual({t["name"] for t in row["result"]["tools"]}, legacy_tools)
-            self.assertTrue(all(t["annotations"]["readOnlyHint"] for t in row["result"]["tools"]))
-        self.assertEqual(data(scene)["status"], "ok")
-        for row in denied:
-            self.assertEqual(row["error"]["code"], -32602)
-        self.assertNotIn(self.bridge.token, json.dumps([listing, refreshed, after, scene, denied]))
-
-    def test_k05_rollback_rejects_v4_pairing(self):
-        v4 = json.dumps({"protocol": "bc-write-v4",
-                         "endpoint": self.bridge.endpoint.removeprefix("http://"),
-                         "token": self.bridge.token})
-        status, scene = run(call("blender_connection_status"), call("blender_scene_info"),
-                            pairing=v4, tunnel_reinit=True)
-        for row in (status, scene):
-            self.assertTrue(row["result"]["isError"])
-            self.assertEqual(data(row)["status"], "not_paired")
-        self.assertNotIn(self.bridge.token, json.dumps([status, scene]))

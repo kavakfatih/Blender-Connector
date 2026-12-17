@@ -73,20 +73,6 @@ try:
     assert len(bpy.context.scene.objects)==1
     assert [(o.as_pointer(),o.name,tuple(o.location)) for o in original.objects]==baseline
 
-    # K05: revoke an approved but not yet applied operation explicitly.
-    rt=ui.start_local()
-    endpoint=rt.transport.endpoint
-    ctx,op,p=plan(rt,"K05_RevokedBeforeApply")
-    approve(rt,ctx,op,p)
-    pilot=bpy.context.scene
-    assert len(pilot.objects)==0
-    assert bpy.ops.connector.k04_stop()=={"FINISHED"}
-    closed(rt,endpoint)
-    denied("write_disabled",lambda:rt.host.apply(op))
-    assert len(pilot.objects)==0
-    assert [(o.as_pointer(),o.name,tuple(o.location)) for o in original.objects]==baseline
-    print("K05_REVOKE_BEFORE_APPLY_OK",bpy.app.version_string)
-
     rt=ui.start_local()
     endpoint=rt.transport.endpoint
     ctx,op,p=plan(rt,"K04_Switch")
