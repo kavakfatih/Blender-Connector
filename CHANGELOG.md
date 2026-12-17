@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## Yayımlanmadı — 2026-12-17 · FAZ 05K.02c
+
+- K01b parser candidate commit 19d5552828c2feac93499a4fe5c849ff6864b430: Connector tests run 50120980089 Ubuntu job 154542747613 logs confirm 96/96 PASS including 7 new parser tests. Windows evidence for this commit was still pending when checked.
+- K01c experimental unregistered TCP receiver: loopback ephemeral port, random bearer, main-thread polling, 8 clients, 2 s deadline, bounded frame, stop/revoke and per-tick context check. Explicit candidate v2 half-close contract (client shuts down write side before dispatch) rejects delayed trailing bytes; not compatible with the current v1 HTTP client, so no adapter wiring yet. Five real TCP tests with fake trusted host, no Blender mutation. Dedicated Windows 4.5.0 baseline headless workflow with official checksum and K01 smoke; target 5.3.1 still needs verification. New tests/CI pending; no installed or advertised runtime, no production scene, no main merge. Remaining: lifecycle handlers/UI, real headless result, adapter compatibility, revision and geometry ownership before K02. Revert this commit to remove receiver and workflow.
+
 ## Yayımlanmadı — 2026-12-17 · FAZ 05K.02b
 
 - K01a Windows CI 50120027001, pinned 21dd1bef1bfd34627f34a879b4e8125a5416d472: 89 source tests (all 11 gate tests), 9 frozen K00 repeats, packaging and parser PASS; verified from job 154539424333 logs. This is isolated policy evidence, not full K01 acceptance.

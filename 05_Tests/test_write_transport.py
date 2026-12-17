@@ -1,0 +1,106 @@
+"""Real loopback TCP, fake trusted host, no Blender or MCP runtime."""
+import importlib
+from pathlib import Path
+import socket
+import sys
+import time
+import types
+import unittest
+
+pkg = types.ModuleType("k01_transport_candidate")
+pkg.__path__ = [str(Path(__file__).resolve().parents[1] / "04_Blender_Addon/blender_connector")]
+sys.modules[pkg.__name__] = pkg
+transport = importlib.import_module(pkg.__name__ + ".write_transport")
+gate = importlib.import_module(pkg.__name__ + ".write_gate")
+
+
+class Host:
+    binding = None
+    def __init__(self):
+        self.calls = 0
+        self.revoked = False
+    def status(self):
+        self.calls += 1
+        return {"revision": 0}
+    def revoke_local(self):
+        self.binding = None
+        self.revoked = True
+
+
+class TransportTests(unittest.TestCase):
+    def setUp(self):
+        self.host = Host()
+        self.server = transport.CandidateTransport(self.host)
+        self.server.start()
+        self.addCleanup(self.server.stop)
+
+    def client(self):
+        sock = socket.create_connection(("127.0.0.1", int(self.server.endpoint.split(":")[1])), timeout=1)
+        self.addCleanup(sock.close)
+        return sock
+
+    def frame(self, token=None):
+        return (f"POST /v2/write/status HTTP/1.1\r\nHost: {self.server.endpoint}\r\n"
+                f"Authorization: Bearer {token or self.server.token}\r\n"
+                "Content-Type: application/json\r\nContent-Length: 2\r\n\r\n{}").encode()
+
+    def pump(self):
+        for _ in range(8):
+            self.server.poll()
+
+    def finish(self, sock):
+        sock.shutdown(socket.SHUT_WR)
+        self.pump()
+        result = bytearray()
+        while True:
+            chunk = sock.recv(4096)
+            if not chunk:
+                break
+            result.extend(chunk)
+        return bytes(result)
+
+    def test_half_close_required_and_fragmented_frame(self):
+        sock = self.client()
+        raw = self.frame()
+        sock.sendall(raw[:20])
+        self.pump()
+        sock.sendall(raw[20:])
+        self.pump()
+        self.assertEqual(self.host.calls, 0)
+        self.assertIn(b"200 OK", self.finish(sock))
+        self.assertEqual(self.host.calls, 1)
+
+    def test_delayed_trailing_data_never_dispatched(self):
+        sock = self.client()
+        sock.sendall(self.frame())
+        self.pump()
+        self.assertEqual(self.host.calls, 0)
+        sock.sendall(b"EXTRA")
+        self.assertIn(b"400 Bad Request", self.finish(sock))
+        self.assertEqual(self.host.calls, 0)
+
+    def test_wrong_token(self):
+        sock = self.client()
+        sock.sendall(self.frame("wrong"))
+        self.assertIn(b"401 Unauthorized", self.finish(sock))
+        self.assertEqual(self.host.calls, 0)
+
+    def test_stop_closes_pending_and_revokes(self):
+        sock = self.client()
+        sock.sendall(self.frame())
+        self.pump()
+        self.server.stop()
+        self.assertTrue(self.host.revoked)
+        self.assertIsNone(self.server.endpoint)
+        self.assertEqual(self.host.calls, 0)
+
+    def test_deadline_drops_unfinished_frame(self):
+        sock = self.client()
+        sock.sendall(self.frame()[:10])
+        self.pump()
+        self.assertEqual(len(self.server.clients), 1)
+        for state in self.server.clients.values():
+            state["deadline"] = time.monotonic() - 1
+        self.server.poll()
+        self.assertEqual(len(self.server.clients), 0)
+        self.assertEqual(self.host.calls, 0)
