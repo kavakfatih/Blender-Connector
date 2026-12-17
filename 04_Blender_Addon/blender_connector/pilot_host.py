@@ -81,6 +81,9 @@ class PilotHost:
         # the entire session rather than attempting a geometry revision.
         return (sid, cid, 0, True)
 
+    def validate_local(self):
+        self._context()
+
     def status(self):
         sid, _, revision, _ = self._context()
         return {"session_id": self.session, "scene_id": sid, "revision": revision}

@@ -52,6 +52,7 @@ class CandidateTransport:
         self._thread()
         if self.server:
             raise RuntimeError("already_running")
+        self.host.validate_local()
         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         try:
             sock.bind(("127.0.0.1", 0))
@@ -77,21 +78,27 @@ class CandidateTransport:
         self.lease_deadline = None
         self.host.revoke_local()
 
-    def poll(self):
+    def require_active(self):
+        """Local UI and receiver share the same fail-closed validity check."""
         self._thread()
         if not self.server:
+            raise GateError("write_disabled")
+        if self.lease_deadline is None or self.clock() >= self.lease_deadline:
+            self.stop()
+            raise GateError("write_disabled")
+        try:
+            self.host.validate_local()
+        except Exception:
+            self.stop()
+            raise GateError("write_disabled") from None
+
+    def poll(self):
+        self._thread()
+        try:
+            self.require_active()
+        except GateError:
             return
         now = self.clock()
-        if self.lease_deadline is None or now >= self.lease_deadline:
-            self.stop()
-            return
-        # Observe context on every tick, not just authenticated requests.
-        if self.host.binding is not None:
-            try:
-                self.host.status()
-            except Exception:
-                self.stop()
-                return
         for conn, state in list(self.clients.items()):
             if now >= state["deadline"]:
                 self._drop(conn)

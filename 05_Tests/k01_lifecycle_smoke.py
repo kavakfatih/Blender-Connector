@@ -82,6 +82,21 @@ try:
     rt2.tick()
     assert rt2.transport.server is None and rt2.host.session is None
     assert [(o.as_pointer(), o.name) for o in original.objects] == objects
+    assert bpy.ops.connector.k01_start() == {"FINISHED"}
+    rt3 = pilot_ui._runtime
+    rt3.host.revoke_local()
+    rt3.tick()
+    assert rt3.transport.server is None and rt3.transport.token is None
+    assert bpy.ops.connector.k01_start() == {"FINISHED"}
+    rt4 = pilot_ui._runtime
+    rt4.transport.lease_deadline = rt4.transport.clock() - 1
+    try:
+        rt4.pending()
+    except pilot_ui.GateError:
+        pass
+    else:
+        raise AssertionError("Expired lease allowed local action")
+    assert rt4.transport.server is None and rt4.host.session is None
     print("K01D_REAL_BLENDER_TCP_LIFECYCLE_OK", bpy.app.version_string)
 finally:
     pilot_ui.unregister_candidate()

@@ -15,10 +15,13 @@ gate = importlib.import_module(pkg.__name__ + ".write_gate")
 
 
 class Host:
-    binding = None
     def __init__(self):
+        self.binding = True
         self.calls = 0
         self.revoked = False
+    def validate_local(self):
+        if self.binding is None:
+            gate.fail("wrong_scene")
     def status(self):
         self.calls += 1
         return {"revision": 0}
@@ -115,6 +118,30 @@ class TransportTests(unittest.TestCase):
         sock.sendall(self.frame())
         self.assertIn(b"200 OK", self.finish(sock))
         self.assertGreater(self.server.lease_deadline, old)
+
+    def test_revoked_host_closes_listener_and_pending_socket(self):
+        sock = self.client()
+        sock.sendall(self.frame())
+        self.pump()
+        self.host.revoke_local()
+        self.server.poll()
+        self.assertIsNone(self.server.endpoint)
+        self.assertIsNone(self.server.token)
+        self.assertFalse(self.server.clients)
+        self.assertEqual(self.host.calls, 0)
+
+    def test_start_requires_valid_local_host(self):
+        self.server.stop()
+        with self.assertRaises(gate.GateError):
+            self.server.start()
+        self.assertIsNone(self.server.endpoint)
+
+    def test_expired_lease_blocks_local_action_before_poll(self):
+        self.server.lease_deadline = self.server.clock() - 1
+        with self.assertRaises(gate.GateError):
+            self.server.require_active()
+        self.assertTrue(self.host.revoked)
+        self.assertIsNone(self.server.endpoint)
 
     def test_deadline_drops_unfinished_frame(self):
         sock = self.client()

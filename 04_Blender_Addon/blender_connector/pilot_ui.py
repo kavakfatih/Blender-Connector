@@ -63,10 +63,12 @@ class LocalRuntime:
     def pending(self):
         if not self.transport.server:
             return None
+        self.transport.require_active()
         return self.host.pending_local()
 
     def approve(self, session, operation, fingerprint):
-        if not self.transport.server or session != self.host.session:
+        self.transport.require_active()
+        if session != self.host.session:
             raise GateError("wrong_scene")
         return self.host.approve_local(operation, fingerprint)
 
