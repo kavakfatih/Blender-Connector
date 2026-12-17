@@ -1,6 +1,6 @@
 # K01 GUI acceptance (source-only, experimental)
 
-Prerequisite: K01 headless CI PASS on Blender 5.3.1. Launch a separate Blender process using the verified clean checkout and factory startup. No production file, no add-on installation, no tunnel, no API key or clipboard. This is a local test of actual GUI confirmation, not normal ChatGPT tool acceptance.
+Prerequisite: K01 headless CI PASS on Blender 5.3.1. Verified source revision: 7749d3d3ff70ce65189051aa54047338ce571414 (Windows run 50128912981). Launch a separate Blender process using the verified clean checkout and factory startup. No production file, no add-on installation, no tunnel, no API key or clipboard. This is a local test of actual GUI confirmation, not normal ChatGPT tool acceptance.
 
 PowerShell (replace Blender executable path with the existing installation):
 ```powershell
