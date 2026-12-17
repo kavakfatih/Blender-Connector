@@ -2,6 +2,8 @@
 
 ## Yayımlanmadı — 2026-12-17 · FAZ 05K.01
 
+- K00 v0.0.11-k00 ayrı sentetik bellek probe: gerçek write annotation, varsayılan kapalı, UUID/session bağlı idempotent artış, sınırlı kayıt, Windows source/frozen CI ve foreground launcher. CI ve canlı ChatGPT kabulü henüz doğrulanmadı; v0.0.10 ve Blender add-on değişmedi.
+
 - Ayrı geliştirme dalında kontrollü yazma tasarımı ve kabul kapıları: gerçek write-class probe, yerel tek işlem onayı, sentetik sahne sınırı, mm/BU ölçü sözleşmesi, tekrar ve iptal güvenliği. Belge değişikliği; kod ve canlı test yok.
 
 ## Yayımlanmadı — 2026-12-17 · v0.0.10 FAZ 05J
