@@ -82,3 +82,7 @@ User made repository public; visibility confirmed through GitHub API. Rerun of p
 ## K01j target matrix PASS / K01k actual lifecycle events
 
 K01j 12d2092: Windows matrix run 50127607726 SUCCESS both jobs (4.5.0:154565993043; target 5.3.1:154565992635), official checksum/version gates and 115 source tests plus all three real Blender Host/TCP/MCP v2 smoke markers PASS on each. K01k adds actual save_pre/load_pre event exercise via temporary synthetic save-copy/open operators, checks listener/token/session revocation and saved-file and legacy bridge start refusal. No user file or geometry mutation; temp synthetic file only, deleted by test. CI and local script include test. Actual undo/redo event, GUI and live tunnel not established; K01 OPEN. Revert commit for rollback.
+
+## K01l local GUI acceptance harness
+
+K01l adds source-only GUI acceptance harness (05_Tests/k01_gui_acceptance.py and 06_Installers/Windows/K01_GUI_ACCEPTANCE.md). Explicit fresh factory GUI launch only, no auto arm, no install, no clipboard or tunnel/keys. Local fixed plan and status requests use verified v2 client on worker; bpy/approval remain on main thread; results discarded on old/stopped runtime. Actual GUI button confirmation and cancel require user observation. Harness not executed yet; no GUI PASS. K01k save/load CI pending at authoring. No geometry or K02 transition. Revert commit for rollback.
