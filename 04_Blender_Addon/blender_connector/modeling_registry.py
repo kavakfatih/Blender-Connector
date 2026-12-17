@@ -55,6 +55,7 @@ _SPECS = {
         482, 512, (("segments", 32), ("rings", 16))),
 }
 REGISTRY = MappingProxyType(_SPECS)
+del _SPECS  # Drop the mutable backing reference; only the proxy remains.
 
 
 def operation_names():

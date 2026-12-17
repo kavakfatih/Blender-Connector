@@ -94,6 +94,7 @@ class ModelingRegistryTests(unittest.TestCase):
         self.rejected(None, {}, "unknown_operation")
 
     def test_registry_is_immutable_and_catalog_is_detached(self):
+        self.assertFalse(hasattr(registry, "_SPECS"))
         with self.assertRaises(TypeError):
             registry.REGISTRY["execute_python"] = registry.REGISTRY["create_box"]
         first = registry.describe_operations()
