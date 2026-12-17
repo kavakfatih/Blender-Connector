@@ -1,0 +1,27 @@
+# FAZ 05K / K06 — Advanced modeling roadmap
+
+Date: 18 December 2026 (TR). Windows Blender 5.3.1 is primary; Blender 4.5.0 compatibility is mandatory. Dedicated GUI uses OpenGL. No Adam, Codex or Work. No main merge without explicit user approval.
+
+## K05 technical acceptance decision
+
+K05 is technically accepted on the evidence below. A fresh BC-TEST-015 live tunnel round-trip is intentionally not required: it would repeat the already completed BC-TEST-010 v0.0.10 live acceptance without changing the 05J code or package. The prior 05J report records J01–J08 PASS, including the exact three-tool read-only catalog, scene/status reads, stop/revoke, tunnel shutdown and environment cleanup. The original v0.0.10 artifact was downloaded and independently checked in this session: outer SHA-256 matches GitHub's artifact digest and inner ZIP SHA-256 matches its included checksum. K05 CI additionally confirms the legacy catalog is immutable against stale K04 write-tool environment flags, rejects v4 pairing and denies cached write calls.
+
+K04 shutdown was rechecked locally: all 11 requested environment names absent; tunnel-client and BlenderConnectorK04Candidate processes absent; loopback /readyz unreachable; current clipboard data object empty; dedicated K04 Blender window closed without saving. Windows clipboard history/sync setting was not independently confirmed and remains a hygiene note before any future credential-bearing live pilot. No secrets were copied into ChatGPT. No main merge.
+
+## K06 stages
+
+| Stage | Scope | Gate |
+|---|---|---|
+| K06a | Typed immutable operation registry and bounded schemas; offline only | Exact allowlist, finite mm inputs, complexity budgets, negative tests, no runtime registration |
+| K06b | Deterministic box, cone, sphere generators; cylinder parity | Analytic dimension/topology validation on 4.5.0 and 5.3.1, negative geometry, rollback |
+| K06c | Translation, rotation and bounded scaling of owned objects | Ownership, units/axes, world-space dimensions, replay and revision checks |
+| K06d | Owned collections and bounded multi-operation plans | One-shot approval per operation, explicit partial/unknown state, resource cap |
+| K06e | Materials and typed modifiers | Owned data only, bounded parameters, no external textures or arbitrary nodes/scripts |
+| K06f | Recovery and compensating operations | No remote global undo; failure, response-loss, stop, save/load and restart tests |
+| K06g | Separate Windows candidate package and live acceptance | Dual Blender CI, source/frozen/GUI tests, hashes, explicit local authorization |
+
+K06a implementation details: see PHASE_05K_K06A_OPERATION_REGISTRY.md.
+
+## Non-goals and hard boundaries
+
+No general Python, shell, arbitrary bpy operator, arbitrary file access, network access, external assets, render, save, delete, or production-scene mutation. Every new operation remains offline until its schema, ownership model, geometric validation, failure semantics and CI pass. K04 R2 and all previous verified artifacts remain immutable. No K06 code is exposed through the live MCP adapter in K06a.
