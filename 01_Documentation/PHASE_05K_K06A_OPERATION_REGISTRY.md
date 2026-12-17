@@ -37,7 +37,7 @@ These are schema contracts and conservative complexity budgets, not yet proof of
 3. Inclusive numeric bounds; reject bool, non-finite, huge integer, string, null, unknown and malformed values.
 4. Canonical integer/float equivalence and detached return values.
 5. No Blender, transport, registration or mutation symbols.
-6. Run the full source suite and both-version Blender host workflow; tests not yet run are not accepted as PASS.
+6. Run the full source suite, embedded Blender Python smoke on 4.5.0 and 5.3.1, and both-version Blender host workflow; tests not yet run are not accepted as PASS.
 
 ## Next stages
 
