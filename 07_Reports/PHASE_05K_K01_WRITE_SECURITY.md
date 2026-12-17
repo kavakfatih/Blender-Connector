@@ -14,3 +14,11 @@ Design decisions: start with isolated state machine to test the trust boundary b
 | K01 full negative acceptance | NOT RUN |
 
 Command: python -m unittest discover -s 05_Tests -v. Rollback: revert this source-only commit; no package, configuration, add-on registration or runtime entrypoint changed. Main unchanged. No local user action required for offline development.
+
+## K01a CI evidence and K01b implementation
+
+K01a Windows CI 50120027001, pinned 21dd1bef1bfd34627f34a879b4e8125a5416d472: 89 source tests (all 11 gate tests), 9 frozen K00 repeats, packaging and parser PASS; verified from job 154539424333 logs. This is isolated policy evidence, not full K01 acceptance.
+
+K01b candidate: separate unregistered Blender pilot host creates only a new empty scene/collection from explicit local invocation in an unsaved single-window context; validates identity, empty topology and units on each request; strict complete-frame HTTP v2 parser/dispatch with fixed allowlist, auth/Host, duplicate/framing/size/JSON checks. No socket wiring, local panel, lifecycle handlers or geometry apply; v0.0.7 and v0.0.10 entrypoints unchanged. New offline parser tests and real headless smoke script; new CI and smoke NOT RUN. Current revision fixed at zero; changes invalidate context instead of tracking geometry. Receiver must enforce deadline and trailing-byte behavior; lifecycle revocation between polls and actual Blender tests still pending. Rollback: revert K01b commit, no installation or runtime registration.
+
+Commands: python -m unittest discover -s 05_Tests -v; blender --background --factory-startup --python-exit-code 1 --python 05_Tests/k01_blender_smoke.py. The second command has not run. K01 acceptance remains OPEN.

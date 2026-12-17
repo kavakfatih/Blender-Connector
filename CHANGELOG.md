@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## Yayımlanmadı — 2026-12-17 · FAZ 05K.02b
+
+- K01a Windows CI 50120027001, pinned 21dd1bef1bfd34627f34a879b4e8125a5416d472: 89 source tests (all 11 gate tests), 9 frozen K00 repeats, packaging and parser PASS; verified from job 154539424333 logs. This is isolated policy evidence, not full K01 acceptance.
+- K01b candidate: separate unregistered Blender pilot host creates only a new empty scene/collection from explicit local invocation in an unsaved single-window context; validates identity, empty topology and units on each request; strict complete-frame HTTP v2 parser/dispatch with fixed allowlist, auth/Host, duplicate/framing/size/JSON checks. No socket wiring, local panel, lifecycle handlers or geometry apply; v0.0.7 and v0.0.10 entrypoints unchanged. New offline parser tests and real headless smoke script; new CI and smoke NOT RUN. Current revision fixed at zero; changes invalidate context instead of tracking geometry. Receiver must enforce deadline and trailing-byte behavior; lifecycle revocation between polls and actual Blender tests still pending. Rollback: revert K01b commit, no installation or runtime registration.
+
 ## Yayımlanmadı — 2026-12-17 · FAZ 05K.02a
 
 - K01 izole yetki politikası ve 11 ünite testi; varsayılan kapalı, tek işlem yerel onayı, bağlam/revizyon, süre, UUID/hash, tek kullanımlı claim, tekrar reddi. CI bekliyor; bpy, HTTP, UI veya MCP entegrasyonu henüz yok. Salt okunur ürün davranışı değişmedi.
