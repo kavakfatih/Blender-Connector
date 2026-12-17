@@ -153,3 +153,5 @@
 - K04 R2 Windows automated verification PASS, including real synthetic clipboard tests, separate artifact 17160624742. Local clipboard and live acceptance pending.
 
 - 2026-12-17 K04 R2 Windows live technical acceptance PASS: normal Chat actual locally approved cylinder and measured readback, replay, revocation, reported shutdown. K05 shutdown subset PASS, read-only rollback acceptance open; macOS cancelled. No release/merge.
+
+- **FAZ 05K.05 / K05 OPEN (2026-12-18):** reviewed PR #15 and pinned R2 CI; Windows dual version and Ubuntu success, macOS cancelled, PR macOS job rerun requested. 05J runtime/launcher unchanged at baseline. Added two source read-only rollback regressions and headless approved-before-apply stop check; CI pending, no new local launch. [K05 acceptance record](07_Reports/PHASE_05K_K05_ACCEPTANCE.md); [gated K06 roadmap](01_Documentation/PHASE_05K_K06_ROADMAP.md). New live rollback and hygiene remain open; prior packages retained, no main merge.
