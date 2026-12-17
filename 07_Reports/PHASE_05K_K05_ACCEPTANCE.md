@@ -26,3 +26,7 @@
 ## Residual limits
 
 No crash-persistent ledger, instant tunnel disconnect proof or general multiplexing guarantee. K04 cooperative expiry is not proof of immediate revocation on network loss; outcome_unknown must be reconciled locally before any new apply. No independent platform approval-dialog observation. No Mac live acceptance. No general production write, render, file or shell permission. Prior R2 launcher and artifacts immutable; any new CI package is unaccepted and must not replace them. Rollback of these K05 test/doc changes: ordinary revert, no force push.
+
+## K05 interim CI evidence — 18 December 2026 (TR)
+
+Pinned test commit `020a6b27bd3cd52593c72615ce4aa877ca0b5f9e`. PR general run [50157995824](https://github.com/kavakfatih/Blender-Connector/actions/runs/50157995824): Windows job 154672965878 and Ubuntu job 154672966512 completed successfully; both raw logs explicitly show the two new rollback tests passing and 154/154 source tests OK. K00 run 50157980235 job 154672913985 completed success (workflow job metadata checked). Dual Blender run 50157980433 both jobs in progress; new explicit revoke-before-apply marker NOT VERIFIED. macOS PR job queued; R2 rerun 50152556583 also queued. No overall all-platform PASS. GitHub artifact metadata independently confirms 05J 17140477685 and K04 R2 17160624742 unexpired and matching the recorded outer SHA256 digests; local extracted files and new live rollback not inspected. K05 remains OPEN. No package replacement or main merge.
