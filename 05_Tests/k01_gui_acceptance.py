@@ -10,19 +10,19 @@ from pathlib import Path
 import queue
 import sys
 import threading
-import uuid
 
 if bpy.app.background or bpy.data.filepath or "--factory-startup" not in sys.argv:
     raise RuntimeError("Use a separate unsaved factory Blender GUI process")
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/"04_Blender_Addon"))
 sys.path.insert(0,str(root/"03_MCP_Server"))
+sys.path.insert(0,str(root/"05_Tests"))
 from blender_connector import pilot_ui
 from write_client import WriteClient, ClientError
+from k01_gui_state import PlanIdentity
 
 _job=None
-_bound_runtime=None
-_op=None
+_identity=PlanIdentity()
 _message="Start the empty pilot using the security panel above."
 
 
@@ -67,9 +67,9 @@ def _poll():
     elif kind!="ok":
         _message="Test refused: "+state
     elif action=="plan" and state=="pending":
-        _message="PENDING: confirm the exact plan in the security panel."
+        _message="PENDING: review or cancel approval."
     elif action=="check" and state=="approved":
-        _message="APPROVED: local GUI confirmation observed; no geometry created."
+        _message="APPROVED: no geometry created."
     else:
         _message="Observed state: "+state
     _redraw()
@@ -77,7 +77,7 @@ def _poll():
 
 
 def _start(action):
-    global _job,_bound_runtime,_op,_message
+    global _job,_message
     if _job is not None:
         return False
     rt=pilot_ui._runtime
@@ -87,16 +87,16 @@ def _start(action):
         rt.transport.require_active()
     except Exception:
         return False
-    if action=="plan":
-        _op=str(uuid.uuid4())
-        _bound_runtime=rt
-    elif _bound_runtime is not rt or not _op:
+    # Explicit repeated clicks replay the same fixed plan ID, even after an
+    # ambiguous response. A fresh pilot is required for a fresh plan.
+    operation = _identity.for_plan(rt) if action=="plan" else _identity.for_check(rt)
+    if operation is None:
         return False
     raw=json.dumps({"protocol":"bc-write-v2","endpoint":rt.transport.endpoint,
                     "token":rt.transport.token})
     out=queue.Queue(maxsize=1)
-    worker=threading.Thread(target=_worker,args=(raw,action,_op,out),daemon=True)
-    _job=(rt,action,_op,out,worker)
+    worker=threading.Thread(target=_worker,args=(raw,action,operation,out),daemon=True)
+    _job=(rt,action,operation,out,worker)
     _message="Testing local loopback..."
     worker.start()
     bpy.app.timers.register(_poll,first_interval=0.1,persistent=False)
@@ -105,7 +105,7 @@ def _start(action):
 
 class BC_K01_OT_gui_plan(bpy.types.Operator):
     bl_idname="connector.k01_gui_plan"
-    bl_label="1. Create fixed test plan"
+    bl_label="1. Create / replay fixed test plan"
     def execute(self,context):
         return {"FINISHED"} if _start("plan") else {"CANCELLED"}
 
@@ -135,7 +135,7 @@ class BC_K01_PT_gui_acceptance(bpy.types.Panel):
         col.operator("connector.k01_gui_plan")
         col.label(text="2. Approve in K01 security panel")
         col.operator("connector.k01_gui_check")
-        layout.label(text=_message if _bound_runtime is rt else "New session; create a plan.")
+        layout.label(text=_message if _identity.runtime is rt else "New session; create a plan.")
 
 
 pilot_ui.register_candidate()
