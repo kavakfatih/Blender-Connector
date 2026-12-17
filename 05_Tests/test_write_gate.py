@@ -127,6 +127,32 @@ class GateTests(unittest.TestCase):
         self.g.finish_local(self.ctx, self.op, False)
         self.assertEqual(self.g.claim(self.ctx, self.op), {"state": "outcome_unknown", "execute": False})
 
+    def test_unknown_outcome_locks_new_operations_and_rearm(self):
+        self.arm()
+        self.approve()
+        self.g.claim(self.ctx, self.op)
+        self.g.finish_local(self.ctx, self.op, False)
+        self.denied("outcome_unknown", self.plan, request_id=uid())
+        self.g.revoke_local()
+        self.denied("outcome_unknown", self.g.arm_local, self.ctx)
+
+    def test_revoke_claimed_locks_same_gate(self):
+        self.arm()
+        self.approve()
+        self.g.claim(self.ctx, self.op)
+        self.g.revoke_local()
+        self.denied("outcome_unknown", self.g.arm_local, self.ctx)
+
+    def test_pending_view_expires_and_is_copy(self):
+        self.arm()
+        self.assertIsNone(self.g.pending_local(self.ctx))
+        self.plan()
+        view = self.g.pending_local(self.ctx)
+        view["preview"]["name"] = "other"
+        self.assertEqual(self.g.pending_local(self.ctx)["preview"]["name"], self.args["name"])
+        self.now += 60
+        self.assertIsNone(self.g.pending_local(self.ctx))
+
     def test_record_cap_retains_old_ids(self):
         self.arm()
         first = self.op

@@ -40,3 +40,11 @@ jobs:
           if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
           & $exe[0].FullName --background --factory-startup --python-exit-code 1 --python 05_Tests/k01_blender_smoke.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run real Blender TCP and lifecycle candidate smoke
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --python-exit-code 1 --python 05_Tests/k01_lifecycle_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

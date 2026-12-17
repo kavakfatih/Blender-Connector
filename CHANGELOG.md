@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## Yayımlanmadı — 2026-12-17 · FAZ 05K.02d
+
+- K01c pinned 234f18b594a4cd6f4f0b95594fa6df9cd0f3b109: Windows host run 50121387249 job 154544189902 PASS 101 source tests and real Blender 4.5.0 K01B_REAL_BLENDER_HOST_SMOKE_OK. Connector tests 50121387221 Windows/Ubuntu/macOS PASS; Windows K00 run 50121387202 PASS 101 source / 9 frozen. K01b Windows 96 source / 9 frozen PASS (50120980113); general regression all three OS PASS (50120980089). No GUI or 5.3.1 acceptance.
+- K01d candidate: explicitly registered separate local Blender panel; start new empty unsaved pilot, stop/revoke, local confirmation dialog captures session/operation/hash and exact preview; 60 s gate expiry; no remote approval or geometry. Lifecycle callbacks load/save/undo/redo pre, Window.scene message bus and per-tick context verification; unregister removes timer/handlers. Unknown outcome locks new plans and rearming the same gate; explicit fresh host/scene required for recovery. Three policy tests and separate real Blender loopback TCP/lifecycle smoke added; CI pending. Callback invocation in smoke is not proof of actual event delivery or GUI click; short-lived per-request TCP cannot detect tunnel disconnect, so dedicated session lease/adapter integration remains open. Current read-only entrypoint unchanged; no package or install. No pairing UI yet. Revert this commit to remove K01d candidate. K01 overall remains OPEN.
+
 ## Yayımlanmadı — 2026-12-17 · FAZ 05K.02c
 
 - K01b parser candidate commit 19d5552828c2feac93499a4fe5c849ff6864b430: Connector tests run 50120980089 Ubuntu job 154542747613 logs confirm 96/96 PASS including 7 new parser tests. Windows evidence for this commit was still pending when checked.

@@ -97,6 +97,9 @@ class PilotHost:
     def operation_status(self, operation_id):
         return self.gate.status(self._context(), operation_id)
 
+    def pending_local(self):
+        return self.gate.pending_local(self._context())
+
     def approve_local(self, operation_id, displayed_hash):
         return self.gate.approve_local(self._context(), operation_id, displayed_hash)
 

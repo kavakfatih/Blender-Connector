@@ -60,6 +60,7 @@ class WriteGate:
         self._session = None
         self._active = None
         self._records = {}
+        self._locked = False
 
     def _thread(self):
         if threading.current_thread() is not self._owner:
@@ -74,6 +75,8 @@ class WriteGate:
 
     def arm_local(self, context):
         self._thread()
+        if self._locked:
+            fail("outcome_unknown")
         if self._binding is not None:
             fail("already_enabled")
         if not self._valid_context(context):
@@ -88,6 +91,8 @@ class WriteGate:
         self._thread()
         if self._active is not None:
             record = self._records[self._active]
+            if record["state"] == "claimed":
+                self._locked = True
             record["state"] = "outcome_unknown" if record["state"] == "claimed" else "rejected"
         self._active = None
         self._binding = None
@@ -133,6 +138,8 @@ class WriteGate:
             if old["hash"] != fingerprint or old["revision"] != revision:
                 fail("conflict")
             return self._view(old)
+        if self._locked:
+            fail("outcome_unknown")
         if self._active is not None:
             fail("busy")
         if len(self._records) >= MAX_RECORDS:
@@ -154,6 +161,11 @@ class WriteGate:
     def status(self, context, operation_id):
         self._check(context)
         return self._view(self._record(operation_id))
+
+    def pending_local(self, context):
+        """Trusted UI view; expiry and context checks precede display."""
+        self._check(context)
+        return self._view(self._records[self._active]) if self._active is not None else None
 
     def approve_local(self, context, operation_id, displayed_hash):
         self._check(context)
@@ -189,5 +201,7 @@ class WriteGate:
         if self._active != operation_id or record["state"] != "claimed" or type(success) is not bool:
             fail("invalid_completion")
         record["state"] = "applied" if success else "outcome_unknown"
+        if not success:
+            self._locked = True
         self._active = None
         return self._view(record)
