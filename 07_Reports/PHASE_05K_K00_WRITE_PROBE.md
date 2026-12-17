@@ -7,9 +7,9 @@ Candidate v0.0.11-k00; previous v0.0.10 adapter and v0.0.7 Blender add-on untouc
 | Source subprocess suite + 05J regression | PASS — 78/78 Windows source tests |
 | Frozen Windows EXE K00 subprocess suite | PASS — 9/9 frozen Windows EXE tests |
 | PowerShell syntax and artifact digest | PASS — parser, package and artifact upload |
-| Normal Chat discovery including write classification | NOT RUN |
-| User authorization + real 0→1, read-back, replay stays 1 | NOT RUN |
-| Shutdown and local cleanup | NOT RUN |
+| Normal Chat discovery including write classification | PASS — both tools exposed; candidate annotation independently verified in CI |
+| User authorization + real 0→1, read-back, replay stays 1 | PASS — actual normal Chat MCP calls; separate platform approval UI not observed |
+| Shutdown and local cleanup | PENDING — user terminal evidence required |
 
 Commands: python -m unittest discover -s 05_Tests -v; set BC_TEST_WRITE_PROBE_EXE to built EXE and repeat test_write_probe.py. CI performs both, then launcher parser and packaging. Local instructions: [Windows K00](../06_Installers/Windows/K00_WRITE_PROBE.md).
 
@@ -23,3 +23,17 @@ Rollback: stop K00 foreground tunnel, verify process/health/variables, then rest
 - [Windows K00 run 50116431680](https://github.com/kavakfatih/Blender-Connector/actions/runs/50116431680), job 154526769298: completed success; logs confirm 78 source tests and 9 repeated frozen EXE tests, both OK; PowerShell parser and packaging success.
 - [Artifact 17144633863](https://github.com/kavakfatih/Blender-Connector/actions/runs/50116431680/artifacts/17144633863), outer artifact SHA-256: `d21db66330cb5cd459424f9ed318476ab1021d821ba1295105930fdc496d0f65`. Verify the downloaded outer archive against this independently recorded GitHub Actions digest before extraction, then the inner ZIP against the included .sha256 file. Inner digest not separately obtained by agent; local verification and launcher inspection pending.
 - General regression run 50116431594: Windows and Ubuntu jobs PASS when checked; macOS pending, no macOS product work. Live K00 remains NOT RUN. No local execution or write authorization inferred from CI. No main merge.
+
+## BC-TEST-011 — live K00 evidence, 2026-12-17
+
+Windows PowerShell 5.1, Tunnel Client v0.0.23 (previously established), private personal Plus normal Chat, probe v0.0.11-k00. User provided matching outer artifact digest and inner ZIP SHA-256 `8bd14b5c7bf0dda7367becc85012c4bfc8ef5b595261080df6df4a4a5d5b47a6`, extracted three files and displayed matching launcher source. Local readiness returned ready; control-plane polling with zero consecutive failures; stdio child running before discovery. After app tool refresh, both new tools were available in normal Chat. Initial actual read returned Windows, v0.0.11-k00, write_enabled=true, counter=0. User explicitly authorized the write and identical-ID replay sequence in chat. Actual MCP calls returned:
+
+| Call | Counter | before | after | replayed |
+|---|---:|---:|---:|---|
+| read | 0 | — | — | — |
+| increment | 1 | 0 | 1 | false |
+| read | 1 | — | — | — |
+| increment, same UUID | 1 | 0 | 1 | true |
+| read | 1 | — | — | — |
+
+All responses had status=ok and the same process session UUID; both writes returned the same request UUID. This is real process-memory mutation, not Blender mutation. Local opt-in evidenced by write_enabled=true; separate ChatGPT approval dialog not independently observed. No secrets, pairing, or scene data recorded. UUID values omitted from repository as unnecessary. Final shutdown, child exit, environment/clipboard cleanup and separate approval-dialog observation remain unverified. K00 write feasibility PASS; full BC-TEST-011 closeout PENDING. K01–K06 not started; no main merge.
