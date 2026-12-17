@@ -34,7 +34,7 @@ class LocalRuntime:
             self.transport.start()
             self.start_phase = "scene_subscription"
             bpy.msgbus.subscribe_rna(key=(bpy.types.Window, "scene"), owner=self.owner,
-                                     args=(), notify=self.stop)
+                                     args=(self,), notify=_scene_changed)
             self.start_phase = "timer"
             bpy.app.timers.register(_tick, first_interval=0.05, persistent=False)
         except Exception:
@@ -42,8 +42,10 @@ class LocalRuntime:
             raise
 
     def stop(self, *_):
-        bpy.msgbus.clear_by_owner(self.owner)
-        self.transport.stop()
+        try:
+            bpy.msgbus.clear_by_owner(self.owner)
+        finally:
+            self.transport.stop()
 
     def tick(self):
         if not self.transport.server:
@@ -71,6 +73,12 @@ class LocalRuntime:
 
 _runtime = None
 _registered = False
+
+
+def _scene_changed(runtime):
+    # Blender RNA message bus expects a Python function, not a bound method.
+    # Scope delayed notifications to their original runtime.
+    runtime.stop()
 
 
 def _tick():

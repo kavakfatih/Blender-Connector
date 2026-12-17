@@ -1,5 +1,7 @@
 # Değişiklik geçmişi
 
+- K01e 106/106 Windows source PASS (50122507512); real lifecycle smoke still FAIL (50122507251). Diagnostic commit edf397a, Windows run 50122724882 job 154548877584: 106 tests and baseline real Blender 4.5.0 host smoke PASS, lifecycle smoke FAIL with explicit scene_subscription: TypeError. Candidate repair: replace bound method notify=self.stop with module-level Python function and runtime argument; ensure transport stop even if msgbus cleanup fails; test stale notification and token across restart. TypeError location proven, exact API cause inferred until retest. No reduction in fail-closed behavior; per-tick context check retained. CI pending; K01 OPEN. Rollback: revert fix commit.
+
 - K01d Windows source 104/104 (job 154547034667), all 3 OS regression PASS (50122201408), K00 Windows workflow 50122201495 PASS. Dedicated Windows Blender 50122201541 FAIL: baseline host smoke passed but lifecycle smoke at bpy.ops.connector.k01_start() returned K01 start refused. Root cause not yet proven. Added bounded local-only start-phase/error-class diagnostics, no tracebacks or secrets, to distinguish scene binding, listener, subscription, timer. K01 remains OPEN; no GUI/local install.
 
 ## Yayımlanmadı — 2026-12-17 · FAZ 05K.02e

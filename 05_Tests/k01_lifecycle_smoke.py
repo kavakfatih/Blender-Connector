@@ -63,6 +63,7 @@ try:
     assert call(rt, "apply", {"operation_id":op}) == (409, {"error":"apply_not_available"})
     assert not len(bpy.context.scene.objects)
     assert [(o.as_pointer(), o.name) for o in original.objects] == objects
+    old_token = rt.transport.token
     # Direct handler invocation proves callback effect, not Blender event delivery.
     pilot_ui._revoke_on_event(None)
     assert rt.transport.server is None and rt.host.session is None
@@ -72,6 +73,10 @@ try:
     rt2 = pilot_ui._runtime
     assert rt2 is not rt and rt2.host.session != status["session_id"]
     assert call(rt2, "operation", {"operation_id":op}) == (409, {"error":"unknown_operation"})
+    # An old deferred notification cannot stop a fresh runtime.
+    pilot_ui._scene_changed(rt)
+    assert rt2.transport.server is not None
+    assert call(rt2, "status", {}, token=old_token) == (401, {"error":"unauthorized"})
     # Actual scene switch, verified by the runtime poll (not merely callback).
     bpy.context.window.scene = original
     rt2.tick()
