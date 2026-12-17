@@ -26,7 +26,7 @@ def response(status, data):
     body = json.dumps(data, ensure_ascii=True, allow_nan=False).encode("ascii")
     head = (f"HTTP/1.1 {status} {REASONS[status]}\r\n"
             f"Content-Length: {len(body)}\r\nContent-Type: application/json\r\n"
-            "Cache-Control: no-store\r\nConnection: close\r\n\r\n").encode("ascii")
+            "X-BC-Protocol: bc-write-v2\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n").encode("ascii")
     return memoryview(head + body)
 
 
