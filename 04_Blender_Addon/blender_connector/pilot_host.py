@@ -9,6 +9,9 @@ from .write_gate import WriteGate, GateError, fail
 
 
 class PilotHost:
+    SCENE_NAME = "BC_K01_Pilot"
+    COLLECTION_NAME = "BC_K01_Owned"
+
     def __init__(self, bpy):
         if threading.current_thread() is not threading.main_thread():
             fail("wrong_thread")
@@ -37,8 +40,8 @@ class PilotHost:
             fail("already_enabled")
         window = self._window()
         # No existing scene or object is edited. No automatic cleanup/deletion.
-        scene = self.bpy.data.scenes.new("BC_K01_Pilot")
-        collection = self.bpy.data.collections.new("BC_K01_Owned")
+        scene = self.bpy.data.scenes.new(self.SCENE_NAME)
+        collection = self.bpy.data.collections.new(self.COLLECTION_NAME)
         scene.collection.children.link(collection)
         scene.unit_settings.system = "METRIC"
         scene.unit_settings.scale_length = 1.0

@@ -184,11 +184,10 @@ jobs:
           & $script -BlenderExe $exe[0].FullName
           if (Test-Path Env:BC_TEST_K03_EXE) { throw 'Temporary environment leak' }
           Write-Host 'K03_REPEAT_LAUNCHER_OK'
-      - uses: actions/upload-artifact@v4
-        if: matrix.version == '5.3.1'
-        with:
-          name: BlenderConnector-K03-Windows-v0.0.13-k03-test
-          path: |
-            k03-dist/*.zip
-            k03-dist/*.sha256
-          if-no-files-found: error
+      - name: Run actual K04 lifecycle candidate (headless only)
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k04_lifecycle_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

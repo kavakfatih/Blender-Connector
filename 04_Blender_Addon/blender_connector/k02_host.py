@@ -61,8 +61,7 @@ def mesh_signature(obj):
 class K02Host(PilotHost):
     def __init__(self, bpy, clock=time.monotonic):
         super().__init__(bpy)
-        if not bpy.app.background:
-            fail("offline_only")
+        self._check_mode(bpy)
         self.clock = clock
         self.gate = WriteGate(clock)
         self._expires = None
@@ -73,8 +72,14 @@ class K02Host(PilotHost):
         self._failure = None
         self._revision = 0
 
+    @staticmethod
+    def _check_mode(bpy):
+        if not bpy.app.background:
+            fail("offline_only")
+
     def create_local(self):
         self._thread()
+        self._check_mode(self.bpy)
         if self._created:
             fail("fresh_host_required")
         self._created = True
