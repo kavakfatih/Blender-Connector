@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## Yayımlanmadı — 2026-12-17 · FAZ 05K.02a
+
+- K01 izole yetki politikası ve 11 ünite testi; varsayılan kapalı, tek işlem yerel onayı, bağlam/revizyon, süre, UUID/hash, tek kullanımlı claim, tekrar reddi. CI bekliyor; bpy, HTTP, UI veya MCP entegrasyonu henüz yok. Salt okunur ürün davranışı değişmedi.
+
 ## Yayımlanmadı — 2026-12-17 · FAZ 05K.01
 
 - K00 v0.0.11-k00 ayrı sentetik bellek probe: gerçek write annotation, varsayılan kapalı, UUID/session bağlı idempotent artış, sınırlı kayıt, Windows source/frozen CI ve foreground launcher. Sabit kaynak 87da244 üzerinde Windows CI 50116431680 PASS (78 kaynak, 9 frozen EXE tekrar testi, PowerShell parser ve paketleme), artifact 17144633863. BC-TEST-011 canlı kişisel Plus normal sohbet yazma fizibilitesi PASS (0→1, bağımsız read-back, aynı UUID replay, son sayaç 1). Kapanış: dört ortam değişkeni False ve /readyz erişilemez; çocuk süreç/pano geçmişi ve ayrı platform onay UI gözlemi açık; v0.0.10 ve Blender add-on değişmedi.
