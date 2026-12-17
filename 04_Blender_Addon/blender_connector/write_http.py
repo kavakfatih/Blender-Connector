@@ -45,7 +45,7 @@ def finite_float(value):
     return result
 
 
-def parse(raw, expected_host, token):
+def parse(raw, expected_host, token, prefix="/v2/write/"):
     if type(raw) is not bytes or len(raw) > MAX_HEADER + 4 + MAX_BODY:
         reject(413, "request_too_large")
     head, sep, body = raw.partition(b"\r\n\r\n")
@@ -72,6 +72,9 @@ def parse(raw, expected_host, token):
         reject(401, "unauthorized")
     if method != "POST":
         reject(405, "method_not_allowed")
+    if prefix not in ("/v2/write/", "/v4/write/") or not path.startswith(prefix):
+        reject(404, "unknown_endpoint")
+    path = "/v2/write/" + path[len(prefix):]
     if path not in ROUTES:
         reject(404, "unknown_endpoint")
     if "transfer-encoding" in headers or "expect" in headers:
@@ -95,10 +98,10 @@ def parse(raw, expected_host, token):
     return path, data
 
 
-def dispatch(raw, expected_host, token, host):
+def dispatch(raw, expected_host, token, host, prefix="/v2/write/"):
     """Only four typed routes; no local approval/revoke/arm methods."""
     try:
-        path, data = parse(raw, expected_host, token)
+        path, data = parse(raw, expected_host, token, prefix)
         if path == "/v2/write/status" and not data:
             result = host.status()
         elif path == "/v2/write/plan":

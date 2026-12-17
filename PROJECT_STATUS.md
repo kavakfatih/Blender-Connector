@@ -116,3 +116,5 @@
 - **K04a OPEN:** separate GUI-capable synthetic host and local panel, captured exact preview and lifecycle revocation, actual headless lifecycle smoke. No pairing/live adapter/registration yet. K03 package retained, no duplicate publication. CI pending; user GUI and normal Chat NOT RUN. [K04 report](07_Reports/PHASE_05K_K04_LIVE_MODELING.md). Revert candidate commit to roll back.
 
 - K04b UI review corrected undefined result in draw and removed unused approval helper; fixed local GUI preview harness prepared, no tunnel/pairing. Actual GUI NOT RUN; CI pending.
+
+- K04c separate stdio candidate, explicit opt-in and distinct v4 wire protocol; 6 source/frozen tests and real source/frozen Blender chain smoke, no live registration. CI pending, K04 OPEN.

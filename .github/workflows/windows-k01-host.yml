@@ -191,3 +191,22 @@ jobs:
           if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
           & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k04_lifecycle_smoke.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build independent K04 candidate EXE
+        run: python -m PyInstaller --noconfirm --onefile --console --name BlenderConnectorK04Candidate 03_MCP_Server/k04_adapter.py
+      - name: K04 frozen entrypoint regression
+        shell: pwsh
+        run: |
+          $env:BC_TEST_K04_EXE = (Resolve-Path dist/BlenderConnectorK04Candidate.exe).Path
+          python -m unittest discover -s 05_Tests -p test_k04_entrypoint.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run actual K04 source and frozen stdio v4 candidate
+        shell: pwsh
+        run: |
+          $env:BC_TEST_PYTHON = (Get-Command python).Source
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k04_stdio_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:BC_TEST_K04_EXE = (Resolve-Path dist/BlenderConnectorK04Candidate.exe).Path
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k04_stdio_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

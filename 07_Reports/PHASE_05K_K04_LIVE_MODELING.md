@@ -5,3 +5,7 @@
 ## K04b UI review / local GUI preview harness
 
 Source inspection found result_local accidentally assigned in approval invoke instead of panel draw (undefined result in panel). Corrected before human GUI use and removed unused less-specific trusted approval helper. Added source-only fixed local GUI preview harness: explicit factory launch, local start/plan/approval/apply, no pairing or live tunnel. Its existence is not GUI execution evidence. K04a CI still pending at authoring. K04b CI pending. Revert K04b for rollback.
+
+## K04c isolated stdio/protocol candidate
+
+Add explicit K04 opt-in environment and distinct v4 request path/response marker/pairing; K01/K03 v2 defaults unchanged, no downgrade. K04 adapter defaults disabled, refuses inherited legacy pairing/opt-in, strips API keys, reinit only with enabled client and explicit flag. New six source/frozen tests; actual headless K04 lifecycle + external source/frozen stdio smoke including legacy v2 rejection, unauthorized apply, local trusted preview approval, actual response-loss and replay. No GUI pairing/launcher/package or live plugin registration yet. CI pending. Rollback revert K04c.

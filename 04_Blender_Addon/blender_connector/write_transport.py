@@ -22,11 +22,11 @@ REASONS = {200: "OK", 400: "Bad Request", 401: "Unauthorized",
            413: "Content Too Large", 503: "Service Unavailable"}
 
 
-def response(status, data):
+def response(status, data, protocol="bc-write-v2"):
     body = json.dumps(data, ensure_ascii=True, allow_nan=False).encode("ascii")
     head = (f"HTTP/1.1 {status} {REASONS[status]}\r\n"
             f"Content-Length: {len(body)}\r\nContent-Type: application/json\r\n"
-            "X-BC-Protocol: bc-write-v2\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n").encode("ascii")
+            f"X-BC-Protocol: {protocol}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n").encode("ascii")
     return memoryview(head + body)
 
 
@@ -92,6 +92,12 @@ class CandidateTransport:
             self.stop()
             raise GateError("write_disabled") from None
 
+    def _dispatch(self, raw):
+        return dispatch(raw, self.endpoint, self.token, self.host)
+
+    def _response(self, status, data):
+        return response(status, data)
+
     def poll(self):
         self._thread()
         try:
@@ -122,11 +128,10 @@ class CandidateTransport:
                             self._drop(conn)
                         continue
                     # EOF proves there can be no further request bytes.
-                    status, data = dispatch(bytes(state["input"]), self.endpoint,
-                                            self.token, self.host)
+                    status, data = self._dispatch(bytes(state["input"]))
                     # Even successful requests cannot extend this local session.
                     state["input"].clear()
-                    state["output"] = response(status, data)
+                    state["output"] = self._response(status, data)
                 sent = conn.send(state["output"][:4096])
                 if not sent:
                     self._drop(conn)

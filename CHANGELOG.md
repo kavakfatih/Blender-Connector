@@ -139,3 +139,5 @@
 - K04a unreleased: dedicated GUI-capable pilot and exact local preview confirmation, lifecycle candidate; headless test pending, no live exposure.
 
 - K04b: correct panel result rendering and add fixed local GUI preview harness; no GUI/live acceptance yet.
+
+- K04c: separate v4 stdio adapter and legacy isolation; actual headless source/frozen test candidate, CI pending.

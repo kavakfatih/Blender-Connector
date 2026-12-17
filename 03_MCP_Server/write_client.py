@@ -54,12 +54,14 @@ class WriteClient:
     # K01 retains its exact three-route contract. Offline K02 tests subclass it.
     _routes = frozenset(("status", "plan", "operation"))
     _errors = frozenset(ERRORS)
+    _protocol = "bc-write-v2"
+    _path = "/v2/write/"
     def __init__(self, pairing):
         try:
             if type(pairing) is not str or len(pairing)>1024:
                 raise ValueError
             p=json.loads(pairing,object_pairs_hook=unique)
-            if type(p) is not dict or set(p)!={"protocol","endpoint","token"} or p["protocol"]!="bc-write-v2":
+            if type(p) is not dict or set(p)!={"protocol","endpoint","token"} or p["protocol"]!=self._protocol:
                 raise ValueError
             m=re.fullmatch(r"127[.]0[.]0[.]1:([1-9][0-9]{0,4})",p["endpoint"])
             if not m or int(m.group(1))>65535 or not re.fullmatch(r"[A-Za-z0-9_-]{43}",p["token"]):
@@ -74,7 +76,7 @@ class WriteClient:
         body=json.dumps(args,ensure_ascii=True,allow_nan=False,separators=(",",":")).encode("ascii")
         if len(body)>8192:
             raise ClientError("invalid_input")
-        frame=(f"POST /v2/write/{route} HTTP/1.1\r\nHost: 127.0.0.1:{self.port}\r\n"
+        frame=(f"POST {self._path}{route} HTTP/1.1\r\nHost: 127.0.0.1:{self.port}\r\n"
                f"Authorization: Bearer {self.token}\r\nContent-Type: application/json\r\n"
                f"Content-Length: {len(body)}\r\nConnection: close\r\n\r\n").encode("ascii")+body
         deadline=time.monotonic()+3
@@ -109,7 +111,7 @@ class WriteClient:
                 if k in headers:
                     raise ValueError
                 headers[k]=v.strip()
-            if headers.get("x-bc-protocol")!="bc-write-v2":
+            if headers.get("x-bc-protocol")!=self._protocol:
                 raise ClientError("incompatible_bridge")
             if ("transfer-encoding" in headers or headers.get("content-type")!="application/json"
                 or not re.fullmatch(r"0|[1-9][0-9]{0,4}",headers.get("content-length",""))

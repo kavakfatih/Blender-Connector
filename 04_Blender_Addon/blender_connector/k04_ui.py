@@ -3,13 +3,13 @@ import bpy
 from bpy.app.handlers import persistent
 from .k04_host import K04Host
 from .write_gate import GateError, digest
-from .write_transport import CandidateTransport
+from .k04_transport import K04Transport
 
 
 class LocalRuntime:
     def __init__(self):
         self.host = K04Host(bpy)
-        self.transport = CandidateTransport(self.host)
+        self.transport = K04Transport(self.host)
         self.owner = object()
         self.start_phase = "initial"
 
