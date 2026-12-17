@@ -129,3 +129,5 @@
 - K02e: bounded ownership checks, stable committed response, offline tool descriptions, explicit measured log and vertex tamper test. K02c actual TCP response-loss proof recorded; final CI pending.
 
 - 2026-12-17 K02 offline acceptance PASS at 684b33a: 129 source tests, real Windows Blender 4.5.0/5.3.1 cylinder and response-loss/negative tests, independent measured 100×100×20 mm, prior K00/K01 frozen regression PASS. No new release/EXE, no live apply. See K02 report for evidence and limitations. K03/K04 pending.
+
+- K03a unreleased: independent Windows headless verification bundle and stdio test executable, hash manifest and offline PowerShell launcher; CI pending, no live registration.

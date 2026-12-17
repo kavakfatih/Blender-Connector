@@ -8,6 +8,8 @@ on:
       - "03_MCP_Server/**"
       - "05_Tests/**"
       - "06_Installers/Windows/Start-K01Tunnel.ps1"
+      - "06_Installers/Windows/*K03*"
+      - "06_Installers/Windows/package_k03.py"
   workflow_dispatch:
 permissions:
   contents: read
@@ -128,3 +130,43 @@ jobs:
           if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
           & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k02_mcp_smoke.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build isolated K03 Windows test EXE
+        run: python -m PyInstaller --noconfirm --onefile --console --name BlenderConnectorK03Test 03_MCP_Server/k03_test_adapter.py
+      - name: K03 frozen entrypoint regression
+        shell: pwsh
+        run: |
+          $env:BC_TEST_K03_EXE = (Resolve-Path dist/BlenderConnectorK03Test.exe).Path
+          python -m unittest discover -s 05_Tests -p test_k03_entrypoint.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: K03 external source stdio with real Blender
+        shell: pwsh
+        run: |
+          $env:BC_TEST_PYTHON = (Get-Command python).Source
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k03_blender_stdio_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build and verify K03 headless-only bundle
+        shell: pwsh
+        run: |
+          python 06_Installers/Windows/package_k03.py --exe dist/BlenderConnectorK03Test.exe --out k03-dist --commit $env:GITHUB_SHA --extract k03-extracted
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Validate and execute extracted K03 launcher with Windows PowerShell
+        shell: powershell
+        run: |
+          $script = (Resolve-Path 'k03-extracted/Test-K03Package.ps1').Path
+          $tokens = $null
+          $errors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile($script,[ref]$tokens,[ref]$errors)
+          if ($errors.Count -ne 0) { throw 'Invalid K03 launcher syntax' }
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $script -BlenderExe $exe[0].FullName
+      - uses: actions/upload-artifact@v4
+        if: matrix.version == '5.3.1'
+        with:
+          name: BlenderConnector-K03-Windows-v0.0.13-k03-test
+          path: |
+            k03-dist/*.zip
+            k03-dist/*.sha256
+          if-no-files-found: error
