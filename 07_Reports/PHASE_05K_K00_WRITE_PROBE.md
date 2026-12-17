@@ -9,7 +9,7 @@ Candidate v0.0.11-k00; previous v0.0.10 adapter and v0.0.7 Blender add-on untouc
 | PowerShell syntax and artifact digest | PASS — parser, package and artifact upload |
 | Normal Chat discovery including write classification | PASS — both tools exposed; candidate annotation independently verified in CI |
 | User authorization + real 0→1, read-back, replay stays 1 | PASS — actual normal Chat MCP calls; separate platform approval UI not observed |
-| Shutdown and local cleanup | PENDING — user terminal evidence required |
+| Shutdown and local cleanup | PARTIAL PASS — /readyz unreachable; four environment checks False; child exit and clipboard history unconfirmed |
 
 Commands: python -m unittest discover -s 05_Tests -v; set BC_TEST_WRITE_PROBE_EXE to built EXE and repeat test_write_probe.py. CI performs both, then launcher parser and packaging. Local instructions: [Windows K00](../06_Installers/Windows/K00_WRITE_PROBE.md).
 
@@ -37,3 +37,7 @@ Windows PowerShell 5.1, Tunnel Client v0.0.23 (previously established), private 
 | read | 1 | — | — | — |
 
 All responses had status=ok and the same process session UUID; both writes returned the same request UUID. This is real process-memory mutation, not Blender mutation. Local opt-in evidenced by write_enabled=true; separate ChatGPT approval dialog not independently observed. No secrets, pairing, or scene data recorded. UUID values omitted from repository as unnecessary. Final shutdown, child exit, environment/clipboard cleanup and separate approval-dialog observation remain unverified. K00 write feasibility PASS; full BC-TEST-011 closeout PENDING. K01–K06 not started; no main merge.
+
+## Closeout evidence
+
+User provided PowerShell output from K00WriteProbe: CONTROL_PLANE_API_KEY, BLENDER_CONNECTOR_PAIRING, BLENDER_CONNECTOR_TUNNEL_REINIT and BLENDER_CONNECTOR_K00_WRITE all False; /readyz at 127.0.0.1:8080 failed with WebCmdletWebResponseException (connection unavailable). This proves local health endpoint unavailable at check time and absence of those variables in the checked shell, not independent child-exit proof or clipboard-history cleanup. Separate platform approval UI not reported. K00 feasibility gate PASS per design; closeout partial. Offline K01 development may proceed without any local install, new write session or Blender access. Before next local pilot verify child exit and clipboard cleanup. Main unchanged.
