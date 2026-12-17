@@ -43,7 +43,7 @@ def measure_vertices(vertices, payload):
     wanted = [payload["diameter_mm"], payload["diameter_mm"], payload["height_mm"]]
     if any(abs(a - b) > TOL_MM for a, b in zip(measured, wanted)):
         fail("geometry_invalid")
-    return [round(v, 6) for v in measured]
+    return [round(v, 4) for v in measured]
 
 
 def mesh_signature(obj):
@@ -124,6 +124,7 @@ class K02Host(PilotHost):
         return sid, cid, self._revision, True
 
     def plan(self, args):
+        self._context()
         if self._result is not None:
             fail("single_object_limit")
         return super().plan(args)

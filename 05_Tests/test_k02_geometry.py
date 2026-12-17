@@ -1,11 +1,16 @@
 """Source-level mathematical tests only; not Blender runtime evidence."""
+import importlib
 import math
+import types
 import sys
 import unittest
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "04_Blender_Addon"))
-from blender_connector.k02_host import cylinder_geometry, measure_vertices
-from blender_connector.write_gate import GateError
+pkg = types.ModuleType("k02_geometry_candidate")
+pkg.__path__ = [str(Path(__file__).resolve().parents[1] / "04_Blender_Addon/blender_connector")]
+sys.modules[pkg.__name__] = pkg
+geometry = importlib.import_module(pkg.__name__ + ".k02_host")
+GateError = importlib.import_module(pkg.__name__ + ".write_gate").GateError
+cylinder_geometry, measure_vertices = geometry.cylinder_geometry, geometry.measure_vertices
 
 P = {"name": "Cylinder", "diameter_mm": 100, "height_mm": 20}
 

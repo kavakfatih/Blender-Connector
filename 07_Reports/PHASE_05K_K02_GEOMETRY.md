@@ -14,3 +14,7 @@
 - Real factory headless: approval refusal, geometry and dimensions, UUID and replay, old scene preservation, collision, scale invalidation, expiration, post-link failure cleanup and injected execution timeout. NOT RUN at commit.
 - Remaining: independent CI log evidence on both versions; deeper rollback-failure/ownership and context-change cases; typed offline MCP apply client/adapter and response-loss integration, no live exposure; local GUI/normal chat acceptance explicitly deferred to K04.
 - No user machine, production scene, secrets, main merge or new package touched. Rollback via revert of candidate commit; historical R2 artifact unchanged. Clipboard and final prior Blender GUI closure remain unverified.
+
+## K02a first CI failure / K02b correction
+
+K02a ef091144: Windows host run 50142332355, jobs 154617703993 (5.3.1) and 154617704389 (4.5.0) failed at source unittest; target job log confirms ModuleNotFoundError: bpy while importing test_k02_geometry, 120 discovered / one import error. No headless or frozen step ran. K02b loads pure candidate modules through a test-only package namespace, following existing K01 transport tests; rounds reported measurements to 0.0001 mm (acceptance tolerance remains 0.01 mm) to avoid float32 display noise and revalidates before plan rejection. No assertion of repair until new CI. Revert K02b to roll back.
