@@ -14,7 +14,7 @@ K04 shutdown was rechecked locally: all 11 requested environment names absent; t
 |---|---|---|
 | K06a | Typed immutable operation registry and bounded schemas; offline only | Exact allowlist, finite mm inputs, complexity budgets, negative tests, no runtime registration |
 | K06b | Deterministic box, cone, sphere generators; cylinder parity | Analytic dimension/topology validation on 4.5.0 and 5.3.1, negative geometry, rollback |
-| K06c | Translation, rotation and bounded scaling of owned objects | Ownership, units/axes, world-space dimensions, replay and revision checks |
+| K06c | Typed transform planning for connector-owned objects: absolute world position, XYZ Euler rotation, positive bounded local scale | Ownership snapshot contract, mm/degree units, world-AABB validation, object ID/revision checks and deterministic plan hashes; offline first |
 | K06d | Owned collections and bounded multi-operation plans | One-shot approval per operation, explicit partial/unknown state, resource cap |
 | K06e | Materials and typed modifiers | Owned data only, bounded parameters, no external textures or arbitrary nodes/scripts |
 | K06f | Recovery and compensating operations | No remote global undo; failure, response-loss, stop, save/load and restart tests |
@@ -26,3 +26,10 @@ K06a implementation details: see PHASE_05K_K06A_OPERATION_REGISTRY.md.
 
 No general Python, shell, arbitrary bpy operator, arbitrary file access, network access, external assets, render, save, delete, or production-scene mutation. Every new operation remains offline until its schema, ownership model, geometric validation, failure semantics and CI pass. K04 R2 and all previous verified artifacts remain immutable. No K06 code is exposed through the live MCP adapter in K06a.
 \n\n## K06a source and embedded-runtime evidence\n\nHead K06a commit c25df28: PR general Windows and Ubuntu each passed 162/162 source tests; Windows host CI passed actual embedded registry smoke in Blender 4.5.0 and 5.3.1 (`K06A_REGISTRY_BLENDER_OK`), with both host jobs successful. The macOS PR job remained queued at the last status check; no macOS-specific runtime claim. K06a schema registry remains offline and unregistered.\n\n## K06b implementation candidate\n\nK06b pure mesh generator and Blender Mesh datablock smoke are added in this commit. Acceptance is pending fresh CI on both Blender versions and all general test platforms. See PHASE_05K_K06B_GEOMETRY.md.\n
+## K06b final acceptance — PASS
+
+Pinned commit 03f56a4. General source run 50171922998 passed Windows, Ubuntu and macOS with 172/172 tests on each platform. Dual-Blender host run 50171923057 passed both Windows jobs for Blender 4.5.0 and 5.3.1; logs contain K06B_BLENDER_MESH_OK for all four primitives, with exact topology and dimensions recorded in PHASE_05K_K06B_GEOMETRY.md. The full host workflow also passed the existing K00–K04 regressions. K06b remains offline and is not exposed through MCP.
+
+## K06c implementation boundary
+
+K06c will first implement a pure typed transform planner and a trusted-host ownership snapshot contract. Translation is absolute world position in mm; rotation is absolute XYZ Euler degrees; scale is absolute positive local-axis factors. The planner will reject stale revisions, wrong object IDs, non-connector-owned or shared/linked/parented/modified/animated objects, and world AABBs over 1000 mm. It will not itself mutate Blender or register tools. Actual transactional host integration, approval, replay ledger and rollback remain a later gated stage.
