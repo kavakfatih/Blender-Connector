@@ -30,3 +30,29 @@ K02b b4d3b626: Windows host 50142587036 jobs 154618595077 (4.5.0), 154618595489 
 ## K02c actual response-loss proof / K02e final hardening candidate
 
 K02c df14f11a: Windows run 50143067316 jobs 154620294240 (4.5.0), 154620294278 (5.3.1) SUCCESS. Both logs confirm 129 source + 6 frozen K01 repeats, all K01 markers, K02A_REAL_BLENDER_CYLINDER_OK and K02C_REAL_BLENDER_TCP_MCP_RESPONSE_LOSS_OK. K00 job 154620293232 129 source + 9 frozen PASS. This proves actual bpy creation and real TCP response-loss/reconciliation with in-process JSON-RPC on both versions, not a new stdio EXE or live Chat. K02d matrix pending when checked. K02e bounds signature enumeration by exact vertex/edge/face/loop counts, fails closed on context exceptions, returns the already-settled commit view rather than rechecking and misreporting an expired session after commit, corrects offline tool descriptions, adds actual mesh-coordinate tamper test and explicit sanitized dimension/topology evidence in logs. New CI pending. Revert K02e for rollback.
+
+## Final K02 offline acceptance — PASS (2026-12-17)
+
+Pinned executable source: `684b33a21d70f3bd9e422ddbe4db32686197630a`. Windows host workflow [50143855337](https://github.com/kavakfatih/Blender-Connector/actions/runs/50143855337) completed successfully for both checksum-verified Blender versions. Jobs [154623087967 (4.5.0)](https://github.com/kavakfatih/Blender-Connector/actions/runs/50143855337/job/154623087967) and [154623087536 (5.3.1)](https://github.com/kavakfatih/Blender-Connector/actions/runs/50143855337/job/154623087536). Each log confirms 129 source tests, 6 frozen K01 regression repeats and real K01 host/TCP/MCP/save-load/undo-redo regressions, followed by all three K02 headless markers. K02d prior run 50143471183 also completed successfully on both versions. The final K00 regression run 50143855330 (job 154623087961) confirms 129 source and 9 frozen K00 repeats. General Connector tests run 50143855381 Windows and Ubuntu PASS; macOS queued at final check; no macOS Blender claim.
+
+| Measurement from actual bpy log | Blender 4.5.0 | Blender 5.3.1 |
+|---|---:|---:|
+| X diameter (mm) | 100.0 | 100.0 |
+| Y diameter (mm) | 100.0 | 100.0 |
+| Z height (mm) | 20.0 | 20.0 |
+| Vertices / edges / faces | 128 / 192 / 66 | 128 / 192 / 66 |
+| Committed revision | 1 | 1 |
+
+Both logs emit `K02_MEASUREMENT` with independent bpy dimensions and world vertex extents, each [100.0,100.0,20.0] mm (display precision 0.0001 mm, acceptance tolerance 0.01 mm). `K02A_REAL_BLENDER_CYLINDER_OK`, `K02D_REAL_BLENDER_NEGATIVE_CASES_OK`, `K02C_REAL_BLENDER_TCP_MCP_RESPONSE_LOSS_OK` all present. The fixed 64-sided mesh is faceted, not exact analytic CAD geometry. Tests use separate factory-startup headless processes.
+
+| Acceptance scope | Result |
+|---|---|
+| Pure source and mocked adapter (10 new tests, 119 previous) | PASS 129/129 |
+| Actual Blender geometry, origin/identity transform, units, revision, original-scene preservation | PASS both versions |
+| Local trusted approval entrypoint, 60 s expiry and 900 s session bound; UUID, repeat, conflict, names, ownership, scene/scale/mesh tamper | PASS both versions |
+| Post-link fault and cooperative deadline rollback; injected unconfirmed rollback revokes | PASS both versions (injections, not observed OS/Blender API failures) |
+| Actual authenticated loopback and in-process MCP JSON-RPC, denied unauthorized apply, deliberately dropped post-commit response, status reconciliation, one object on explicit replay | PASS both versions |
+| Existing K01 frozen adapter and K00 frozen probe regressions | PASS; not new K02 frozen tests |
+| K02 packaged EXE, actual GUI approval/cancel and normal ChatGPT Secure MCP Tunnel apply | NOT RUN; K03/K04 gated |
+
+K02 offline acceptance is complete, not production acceptance. Deliberate pilot constraints: one successful cylinder per fresh synthetic scene/session; only approved fixed parameter geometry; no mutation of prior objects, no arbitrary Python/shell, no save/render, no automatic retry, no global undo. Execution budget is cooperative, not preemptive. If outcome cannot be confirmed, lock/revoke; the injected unconfirmed rollback may leave a partial object in the disposable pilot and requires local inspection. Operation and result ledgers are session-memory only; no crash-persistent exactly-once guarantee. K02 host is background-only and offline adapter has no standalone entrypoint, environment binding, plugin registration or live exposure. K01 actual GUI approval evidence is not K02 GUI approval evidence. Existing R2 artifact 17154482139 verified still available, not expired, digest sha256:a1c6a87ec3e5255b1b1de1fa2cfd560669ed35edd1a56595056f5764a03b48c3; no replacement under same version. Previous clipboard and GUI closeout items remain open. No main merge, production scene, user-machine command, installation or secret change. Next K03: distinct opt-in package, source/frozen and lifecycle/launcher security review; K04 live apply only with explicit local user acceptance. Revert K02 commits in reverse order to restore plan-only development source; existing R2 remains untouched. ONAY 01–03 remain open.
