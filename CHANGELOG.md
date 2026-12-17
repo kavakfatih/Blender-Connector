@@ -2,7 +2,7 @@
 
 ## Yayımlanmadı — 2026-12-17 · v0.0.10 FAZ 05J
 
-- BC-TEST-010 v0.0.9 gerçek Windows ping PASS; araç yenileme başarısız, ikinci ping `Already initialized`. Yerel launcher ile sınırlı yeniden initialize uyumluluğu, readiness reset ve dört stdio regresyon testi eklendi. Salt okunur kapsam ve pairing değişmedi. Yeni Windows CI/paket ve canlı doğrulama bekliyor.
+- BC-TEST-010 v0.0.9 gerçek Windows ping PASS; araç yenileme başarısız, ikinci ping `Already initialized`. Yerel launcher ile sınırlı yeniden initialize uyumluluğu, readiness reset ve dört stdio regresyon testi eklendi. Salt okunur kapsam ve pairing değişmedi. Windows CI 50105752760 PASS (69 kaynak, 21 frozen EXE tekrar testi); iki Connector tests workflow da PASS. BC-TEST-010 v0.0.10 canlı salt okunur pilot J01–J08 PASS: üç araç, gerçek sentetik sahne, erişim iptali, tünel ve ortam temizliği doğrulandı. İlk 401 polling denemesi ve düzeltme kanıtı, güvenlik sınırlamaları raporda. Üretim sürümü değil; PR taslak, main değişmedi.
 
 ## Yayımlanmadı — 2026-12-17 · FAZ 05J
 

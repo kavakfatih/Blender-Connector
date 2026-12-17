@@ -11,7 +11,7 @@
 - [Artifact 17049543932](https://github.com/kavakfatih/Blender-Connector/actions/runs/49910713389/artifacts/17049543932): BlenderConnector-ReadOnly-Windows-v0.0.9; 8,349,279 byte; expired=false. GitHub dış artifact ZIP digest: `4af6475fd29a2181a072769365a46f8eb1582ac05ab466420efef6fe9dfe86ec`. Bu dış ZIP digest'idir; iç pilot ZIP için ayrı .sha256 dosyası vardır. ZIP baytları bu oturumda bağımsız doğrulanmadı; Windows'ta iki hash de çalıştırmadan önce doğrulanmalıdır.
 - Sentetik bridge ile araç listesi, salt okunur şema, yanlış token, stale snapshot, bridge stop, hatalı parametre ve gizli veri canary kontrolleri geçti. Bu sonuç gerçek Blender GUI, Tunnel Client ve ChatGPT ile birleşik canlı test değildir.
 
-## 2. BC-TEST-010 — canlı normal sohbet kabul kapısı (BEKLİYOR)
+## 2. BC-TEST-010 — ilk canlı normal sohbet kabul planı (v0.0.9; tarihsel)
 
 Önkoşul: Windows x64, mevcut v0.0.23 Tunnel Client ve daha önce doğrulanan v0.0.7 Blender add-on; mevcut kısıtlı anahtar ve özel tünel; yeni, kaydedilmemiş, hassas veri içermeyen Blender varsayılan sahnesi. Kullanıcı yerel çalıştırmayı ve sentetik sahne verisinin ChatGPT'ye aktarılmasını açıkça onaylamalı. Eski tünel durdurulmuş olmalı. Yeni tünel, ücretli hizmet, kalıcı servis, güvenlik politikası bypass'ı yok.
 
@@ -40,4 +40,43 @@ J01 PASS: dış artifact digest ve iç ZIP hash eşleşti; kullanıcı launcher 
 
 ## 5. v0.0.10 düzeltme adayı
 
-Varsayılan strict initialize korunur. Yalnızca yerel pilot launcher BLENDER_CONNECTOR_TUNNEL_REINIT=1 verir. Aynı stdio child üzerinde yeni geçerli initialize önce readiness'i sıfırlar; yeni notifications/initialized olmadan araç çağrısı yapılamaz. Geçersiz initialize hazır oturumu değiştirmez. Pairing, yetkiler, araçlar ve revocation unchanged; genel multiplexing garantisi yok. Launcher finally bloğunda opt-in değişkeni de silinir. Dört regresyon testi: aynı child tekrar handshake/list/read/ping, geçersiz initialize, eşleştirme/yazma yetkisi verilmemesi, iptal edilmiş bridge. Windows CI komutları: python -m unittest discover -s 05_Tests -v ve frozen EXE ile test_mcp_adapter.py; PowerShell parse ve paket hash. CI henüz doğrulanmadı; v0.0.9 CI kanıtı v0.0.10 için geçerli değil. J03–J08 yeniden canlı doğrulanacak; eski paket geri dönüş referansı olarak korunur, bilinen refresh hatasıyla kabul edilmez. Main değişmez, PR taslak, macOS yok.
+Varsayılan strict initialize korunur. Yalnızca yerel pilot launcher BLENDER_CONNECTOR_TUNNEL_REINIT=1 verir. Aynı stdio child üzerinde yeni geçerli initialize önce readiness'i sıfırlar; yeni notifications/initialized olmadan araç çağrısı yapılamaz. Geçersiz initialize hazır oturumu değiştirmez. Pairing, yetkiler, araçlar ve revocation unchanged; genel multiplexing garantisi yok. Launcher finally bloğunda opt-in değişkeni de silinir. Dört regresyon testi: aynı child tekrar handshake/list/read/ping, geçersiz initialize, eşleştirme/yazma yetkisi verilmemesi, iptal edilmiş bridge. Windows CI komutları: python -m unittest discover -s 05_Tests -v ve frozen EXE ile test_mcp_adapter.py; PowerShell parse ve paket hash. Bu tasarım kaydı oluşturulduğunda CI henüz doğrulanmamıştı; v0.0.9 CI kanıtı v0.0.10 için geçerli değil. Güncel sonuç aşağıdadır. J03–J08 yeniden canlı doğrulanacak; eski paket geri dönüş referansı olarak korunur, bilinen refresh hatasıyla kabul edilmez. Main değişmez, PR taslak, macOS yok.
+
+## 6. v0.0.10 canlı kabul sonucu — PASS
+
+17 Aralık 2026, Türkiye yerel tarihi. Kanıt: bu normal ChatGPT sohbetindeki gerçek MCP araç çağrıları ve kullanıcının Windows PowerShell/Blender UI çıktıları. Adam, Codex veya Work kullanılmadı. Canlı pilot kabulü yalnızca sentetik, salt okunur kapsam içindir; üretim güvenliği veya genel Windows ürün kabulü değildir.
+
+### CI ve paket
+
+- Sabit kaynak commit: `11706d994b03c4b516624c795d82aaa8587ae1fc`. [Windows CI 50105752760](https://github.com/kavakfatih/Blender-Connector/actions/runs/50105752760), job 154489099150, completed/success; ham log 69 kaynak testi OK (13.227 s), 21 frozen EXE tekrar testi OK (28.341 s). Dört yeni reinitialize testi iki çalıştırmada geçti. PowerShell parse ve paketleme PASS. Connector tests 50105762028 ve 50105752612 completed/success (yalnız workflow sonucu doğrulandı).
+- [Artifact 17140477685](https://github.com/kavakfatih/Blender-Connector/actions/runs/50105752760/artifacts/17140477685), 8,351,203 byte, dış ZIP SHA256 `b2c1c8c13096f9e3146e931544bfec7532da74f3bcc371206106b48d3bf98da0`. Kullanıcı dış hash eşleşmesini ve iç ZIP PASS çıktısını sundu. Ayrı pilot dizininde EXE 8,528,399 byte, README ve launcher listelendi. v0.0.9 geri dönüş için korundu. Launcher önceki sürümde kullanıcı tarafından incelendi, v0.0.10 değişiklikleri repo üzerinden incelendi; yeni launcher'ın yerel bağımsız incelemesi ayrıca kanıtlanmadı.
+
+### Canlı kabul matrisi (v0.0.10)
+
+| ID | Sonuç | Kanıt |
+|---|---|---|
+| J01 | PASS (paket) | Dış ve iç ZIP hash eşleşti; ayrı klasör; launcher inceleme sınırı yukarıda. |
+| J02 | PASS | Kullanıcı sentetik sahne onayı, yerel gizli giriş, /readyz=ready. İlk denemede /health/control-plane degraded/backoff HTTP 401, 40 ardışık hata; MCP epoch=0, not_observed. API key Read/Use, Owner Read/Manage/Use, üyelik ve tünel kapsamı UI'da kontrol edildi. Anahtar yeniden girildikten sonra polling, 0 ardışık hata; gerçek ping başarıyla döndü. Eksik giriş şüphesi desteklenir, kesin 401 nedeni bilinmiyor. |
+| J03 | PASS | Araçları yenile sonrası mevcut özel uygulamada tam üç araç keşfedildi. |
+| J04 | PASS | BC-010-V0010-AUTH-RETEST ve BC-010-V0010-REFRESH-RETEST; ikisi de status=ok, runtime_os=Windows, adapter_version=0.0.10, challenge aynı. |
+| J05 | PASS | status=ok, bridge_version=0.0.7, snapshot_ready=true. |
+| J06 | PASS | Scene; object_count=3; objects_truncated=false; METRIC, scale_length=1.0; Cube MESH [2,2,2] BU, Light LIGHT [0,0,0], Camera CAMERA [0,0,0]. Yalnız sentetik veri, token/dosya yolu yok. |
+| J07 | PASS | Kullanıcı Stop bridge yaptı; gerçek status ve scene çağrıları unavailable hata içeriği verdi; ping BC-010-J07-REVOKED ok. |
+| J08 | PASS | Ctrl+C sonrası /readyz bağlantı hatası; aynı launcher PowerShell'de CONTROL_PLANE_API_KEY=False, BLENDER_CONNECTOR_PAIRING=False, BLENDER_CONNECTOR_TUNNEL_REINIT=False. |
+
+### Ham araç verisi (gizli veri içermez)
+
+```json
+{"status":"ok","challenge":"BC-010-V0010-AUTH-RETEST","runtime_os":"Windows","adapter_version":"0.0.10"}
+{"status":"ok","challenge":"BC-010-V0010-REFRESH-RETEST","runtime_os":"Windows","adapter_version":"0.0.10"}
+{"status":"ok","bridge_version":"0.0.7","snapshot_ready":true}
+{"status":"ok","data":{"scene":"Scene","object_count":3,"objects_truncated":false,"units":{"system":"METRIC","scale_length":1.0},"objects":[{"name":"Cube","type":"MESH","dimensions_bu":[2.0,2.0,2.0]},{"name":"Light","type":"LIGHT","dimensions_bu":[0.0,0.0,0.0]},{"name":"Camera","type":"CAMERA","dimensions_bu":[0.0,0.0,0.0]}]}}
+{"status":"unavailable","message":"Local bridge unavailable or snapshot invalid."}
+{"status":"ok","challenge":"BC-010-J07-REVOKED","runtime_os":"Windows","adapter_version":"0.0.10"}
+```
+
+J07 unavailable içeriği iki ayrı gerçek çağrı için ChatGPT'nin INVALID_ARGUMENT / RuntimeException hata sarmalayıcısı içinde döndü. J08 varlık kontrollerinde bir yanlışlıkla birleştirilmiş PowerShell komutu ParameterBindingException verdi; ayrı komutlarla üç False sonucu doğrulandı. Oturum yenileme işlevsel olarak başarılı; genel çoklu oturum izolasyonu kanıtlanmadı.
+
+### Kapanış ve açık konular
+
+FAZ 05J canlı salt okunur pilot kabulü 8/8 PASS. Clipboard otomatik temizleme uyarısı önceki denemelerde görüldü; manuel pano/geçmiş temizliği doğrulanmadı, ayrıca yapılmalı. Ctrl+C v0.0.9'da Python KeyboardInterrupt traceback üretti; düzgün kapanış mesajı iyileştirmesi açık. Üretim verisi, yazma, render, kayıt, otomatik çalışma, kurulum imzası, genel multiplexing, kalıcı credential vault kapsam dışı. T01-01 yeniden eşleştirme, tam T02-01, TP-01 ve ONAY 01–03 açık. Yeni geliştirme 05K için kontrollü yazma tasarımı ve açık kullanıcı yetki kapısı; canlı yazma yapılmadı. PR #14 taslak ve birleştirilmemiş; main değişmedi. Bu kapanış yalnız belge commit'idir; yeni workflow'ların sonucu önceki sabit CI kanıtıyla karıştırılmamalı.
