@@ -2,6 +2,7 @@
 import bpy
 import json
 import sys
+sys.dont_write_bytecode = True
 import uuid
 from pathlib import Path
 assert bpy.app.background and not bpy.data.filepath

@@ -161,7 +161,29 @@ jobs:
           if ($errors.Count -ne 0) { throw 'Invalid K03 launcher syntax' }
           $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
           if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          # Negative checks run against the extracted package, before Blender.
+          $tamper = Join-Path (Split-Path $script) 'unexpected.txt'
+          Set-Content -LiteralPath $tamper -Value 'synthetic'
+          $rejected = $false
+          try { & $script -BlenderExe $exe[0].FullName } catch {
+            if ($_.Exception.Message -ne 'Unexpected package file.') { throw }
+            $rejected = $true
+          } finally { Remove-Item -LiteralPath $tamper }
+          if (-not $rejected) { throw 'Unexpected file accepted' }
+          $env:CONTROL_PLANE_API_KEY = 'synthetic-not-a-key'
+          $rejected = $false
+          try { & $script -BlenderExe $exe[0].FullName } catch {
+            if ($_.Exception.Message -ne 'Use a fresh PowerShell session without connector or runtime credentials.') { throw }
+            $rejected = $true
+          } finally { Remove-Item Env:CONTROL_PLANE_API_KEY }
+          if (-not $rejected) { throw 'Inherited credential accepted' }
+          Write-Host 'K03_LAUNCHER_NEGATIVES_OK'
           & $script -BlenderExe $exe[0].FullName
+          if (Test-Path Env:BC_TEST_K03_EXE) { throw 'Temporary environment leak' }
+          # The extracted package must be unchanged after running both smokes.
+          & $script -BlenderExe $exe[0].FullName
+          if (Test-Path Env:BC_TEST_K03_EXE) { throw 'Temporary environment leak' }
+          Write-Host 'K03_REPEAT_LAUNCHER_OK'
       - uses: actions/upload-artifact@v4
         if: matrix.version == '5.3.1'
         with:

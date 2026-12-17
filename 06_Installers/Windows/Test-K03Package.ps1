@@ -4,7 +4,6 @@ param([Parameter(Mandatory=$true)][string]$BlenderExe)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $blender = (Get-Command $BlenderExe -CommandType Application -ErrorAction Stop).Source
-$manifest = Get-Content -LiteralPath (Join-Path $root 'manifest.json') -Raw | ConvertFrom-Json
 $expected = @('BlenderConnectorK03Test.exe','Test-K03Package.ps1','K03_PACKAGE.md',
     '04_Blender_Addon/blender_connector/__init__.py','04_Blender_Addon/blender_connector/bridge.py',
     '04_Blender_Addon/blender_connector/snapshot.py','04_Blender_Addon/blender_connector/pilot_host.py',
@@ -15,6 +14,7 @@ $rootItem = Get-Item -LiteralPath $root -Force
 if ($rootItem.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Reparse point refused.' }
 $manifestFile = Get-Item -LiteralPath (Join-Path $root 'manifest.json') -Force
 if ($manifestFile.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Reparse point refused.' }
+$manifest = Get-Content -LiteralPath $manifestFile.FullName -Raw | ConvertFrom-Json
 if ($manifest.version -cne '0.0.13-k03-test' -or $manifest.mode -cne 'headless-test-only' -or
     $manifest.source_commit -cnotmatch '^[0-9a-f]{40}$' -or
     @($manifest.files.PSObject.Properties.Name).Count -ne $expected.Count) { throw 'Invalid manifest.' }
