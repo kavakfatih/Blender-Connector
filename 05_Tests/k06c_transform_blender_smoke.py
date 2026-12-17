@@ -136,6 +136,7 @@ try:
         ("set_translation", {"x_mm": 120, "y_mm": -80, "z_mm": 25}),
         ("set_rotation", {"x_deg": 0, "y_deg": 0, "z_deg": 90}),
         ("set_scale", {"scale_x": 1.5, "scale_y": 0.75, "scale_z": 1.0}),
+        ("set_rotation", {"x_deg": 25, "y_deg": -30, "z_deg": 45}),
     )
     results = []
     revision = 1
@@ -157,7 +158,10 @@ try:
         bpy.context.view_layer.update()
 
         actual = snapshot(revision, object_id, collection_id)
-        assert planner.verify_applied_snapshot(plan, actual)
+        assert planner.verify_applied_snapshot(plan, actual), (
+            operation, actual.rotation_deg, plan.target_rotation_deg,
+            actual.location_mm, plan.target_location_mm,
+            actual.scale, plan.target_scale)
         measured = world_extents()
         assert all(abs(a - b) <= planner.LOCATION_TOL_MM
                    for a, b in zip(measured, plan.world_dimensions_mm)), (

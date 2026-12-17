@@ -173,7 +173,7 @@ class TransformPlannerTests(unittest.TestCase):
             state, "set_rotation", x_deg=0, y_deg=0, z_deg=90), state)
         applied = replace(
             state, revision=plan.next_revision,
-            rotation_deg=plan.target_rotation_deg)
+            rotation_deg=(0.0, 0.0, 90.00001))
         self.assertTrue(planner.verify_applied_snapshot(plan, applied))
         with self.assertRaisesRegex(gate.GateError, "commit_mismatch"):
             planner.verify_applied_snapshot(plan, replace(

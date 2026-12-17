@@ -20,7 +20,7 @@ MAX_ABS_LOCATION_MM = 10000.0
 MAX_REVISION = 2147483647
 MESH_HASH_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 LOCATION_TOL_MM = 0.01
-ROTATION_TOL_DEG = 1e-6
+ROTATION_TOL_DEG = 1e-4  # Blender stores object Euler channels at float precision.
 SCALE_TOL = 1e-6
 
 

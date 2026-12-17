@@ -23,10 +23,14 @@ The trusted local host must verify object and owned-collection tags, revision ta
 
 ## Geometry checks
 
-The planner computes the world-axis-aligned bounding-box extents from local dimensions, positive scale and Blender XYZ Euler rotation (Rz × Ry × Rx). It rejects any target world extent above 1000 mm. Translation does not change extents. Post-apply verification checks object/collection identity, mesh signature, next revision, exact target transform within tolerance and independently recomputed world dimensions.
+The planner computes the world-axis-aligned bounding-box extents from local dimensions, positive scale and Blender XYZ Euler rotation (Rz × Ry × Rx). It rejects any target world extent above 1000 mm. Translation does not change extents. Post-apply verification checks object/collection identity, mesh signature, next revision, exact target transform within 0.01 mm position/extent, 0.0001 degree rotation and 0.000001 scale tolerance and independently recomputed world dimensions.
 
 ## Acceptance boundary
 
 Source tests and a Blender embedded-Python parity smoke are required on both 4.5.0 and 5.3.1. The smoke uses only a temporary factory-startup object and removes it, checking the original scene is restored. This proves transform mathematics and snapshot contract only; it is not approval, transactional rollback, live MCP or GUI acceptance.
 
 A one-shot approval ledger, response-loss reconciliation, stop/revoke semantics and transactional Blender host remain a separate future gate before any transform tool is exposed. No production scene or existing object may be transformed.
+
+## Initial Blender smoke finding and correction
+
+The first K06c host run failed at post-apply Euler readback on Blender 4.5.0. The planner required 1e-6 degree equality, tighter than Blender's stored object Euler channel precision. This was a test/verification tolerance defect, not a transform or geometry failure. The comparison tolerance is now 1e-4 degrees, still substantially below practical modeling resolution. The smoke also adds a compound XYZ rotation (25, -30, 45 degrees) after translation, 90-degree rotation and scale, to verify Blender's Euler composition order against the planner. The corrected commit must pass fresh source and dual-Blender CI before acceptance.
