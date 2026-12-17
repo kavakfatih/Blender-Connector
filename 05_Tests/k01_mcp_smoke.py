@@ -43,14 +43,15 @@ def run(endpoint,token,poll,*calls,enabled=True):
     def child():
         try:
             inbox.append(subprocess.run(
+                [os.environ["BC_TEST_K01_EXE"]] if os.environ.get("BC_TEST_K01_EXE") else
                 [os.environ["BC_TEST_PYTHON"],str(root/"03_MCP_Server/write_adapter.py")],
                 input="".join(json.dumps(m)+"\n" for m in messages),
-                text=True,capture_output=True,env=env,timeout=12,check=False))
+                text=True,capture_output=True,env=env,timeout=30,check=False))
         except Exception:
             inbox.append(None)
     worker=threading.Thread(target=child)
     worker.start()
-    deadline=time.monotonic()+14
+    deadline=time.monotonic()+32
     while worker.is_alive() and time.monotonic()<deadline:
         poll()
         time.sleep(0.005)

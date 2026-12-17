@@ -25,9 +25,10 @@ def run(*messages,enabled=False,raw=None):
     if raw:
         env["BLENDER_CONNECTOR_K01_PAIRING"]=raw
     prefix=[req("initialize",{"protocolVersion":"2025-11-25"}),{"jsonrpc":"2.0","method":"notifications/initialized"}]
-    p=subprocess.run([sys.executable,str(ROOT/"03_MCP_Server/write_adapter.py")],
+    exe=env.get("BC_TEST_K01_EXE")
+    p=subprocess.run([exe] if exe else [sys.executable,str(ROOT/"03_MCP_Server/write_adapter.py")],
         input="".join(json.dumps(m)+"\n" for m in prefix+list(messages)),text=True,capture_output=True,
-        env=env,timeout=15,check=True)
+        env=env,timeout=30,check=True)
     assert not p.stderr,p.stderr
     return [json.loads(l) for l in p.stdout.splitlines()][1:]
 
