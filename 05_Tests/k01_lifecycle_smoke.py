@@ -67,6 +67,16 @@ try:
     pilot_ui._revoke_on_event(None)
     assert rt.transport.server is None and rt.host.session is None
     assert bpy.ops.connector.k01_stop() == {"FINISHED"}
+    # Immediate restart after stop must create a distinct session and timer.
+    assert bpy.ops.connector.k01_start() == {"FINISHED"}
+    rt2 = pilot_ui._runtime
+    assert rt2 is not rt and rt2.host.session != status["session_id"]
+    assert call(rt2, "operation", {"operation_id":op}) == (409, {"error":"unknown_operation"})
+    # Actual scene switch, verified by the runtime poll (not merely callback).
+    bpy.context.window.scene = original
+    rt2.tick()
+    assert rt2.transport.server is None and rt2.host.session is None
+    assert [(o.as_pointer(), o.name) for o in original.objects] == objects
     print("K01D_REAL_BLENDER_TCP_LIFECYCLE_OK", bpy.app.version_string)
 finally:
     pilot_ui.unregister_candidate()

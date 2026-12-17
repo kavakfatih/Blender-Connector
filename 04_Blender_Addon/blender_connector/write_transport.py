@@ -15,6 +15,7 @@ from .write_gate import GateError
 
 MAX_CLIENTS = 8
 DEADLINE = 2.0
+SESSION_IDLE_TTL = 60.0
 MAX_FRAME = MAX_HEADER + 4 + MAX_BODY
 REASONS = {200: "OK", 400: "Bad Request", 401: "Unauthorized",
            404: "Not Found", 405: "Method Not Allowed", 409: "Conflict",
@@ -30,10 +31,12 @@ def response(status, data):
 
 
 class CandidateTransport:
-    def __init__(self, host):
+    def __init__(self, host, clock=time.monotonic):
         if threading.current_thread() is not threading.main_thread():
             raise RuntimeError("wrong_thread")
         self.host = host
+        self.clock = clock
+        self.lease_deadline = None
         self.server = self.token = None
         self.clients = {}
 
@@ -58,6 +61,7 @@ class CandidateTransport:
             sock.close()
             raise
         self.server, self.token = sock, secrets.token_urlsafe(32)
+        self.lease_deadline = self.clock() + SESSION_IDLE_TTL
 
     def _drop(self, conn):
         self.clients.pop(conn, None)
@@ -70,11 +74,16 @@ class CandidateTransport:
         if self.server:
             self.server.close()
         self.server = self.token = None
+        self.lease_deadline = None
         self.host.revoke_local()
 
     def poll(self):
         self._thread()
         if not self.server:
+            return
+        now = self.clock()
+        if self.lease_deadline is None or now >= self.lease_deadline:
+            self.stop()
             return
         # Observe context on every tick, not just authenticated requests.
         if self.host.binding is not None:
@@ -83,7 +92,6 @@ class CandidateTransport:
             except Exception:
                 self.stop()
                 return
-        now = time.monotonic()
         for conn, state in list(self.clients.items()):
             if now >= state["deadline"]:
                 self._drop(conn)
@@ -109,6 +117,10 @@ class CandidateTransport:
                     # EOF proves there can be no further request bytes.
                     status, data = dispatch(bytes(state["input"]), self.endpoint,
                                             self.token, self.host)
+                    # Only an authenticated, successfully dispatched request
+                    # can renew the bounded local inactivity lease.
+                    if status == 200:
+                        self.lease_deadline = self.clock() + SESSION_IDLE_TTL
                     state["input"].clear()
                     state["output"] = response(status, data)
                 sent = conn.send(state["output"][:4096])

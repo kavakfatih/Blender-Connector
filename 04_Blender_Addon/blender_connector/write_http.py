@@ -5,6 +5,7 @@ bounded socket receiver must enforce framing/deadline before calling this.
 """
 import hmac
 import json
+import math
 import re
 from .write_gate import GateError
 
@@ -35,6 +36,13 @@ def pairs(items):
 
 def invalid_constant(_):
     raise ValueError("nonfinite")
+
+
+def finite_float(value):
+    result = float(value)
+    if not math.isfinite(result):
+        raise ValueError("nonfinite")
+    return result
 
 
 def parse(raw, expected_host, token):
@@ -79,7 +87,7 @@ def parse(raw, expected_host, token):
         reject(400, "invalid_content_type")
     try:
         data = json.loads(body.decode("utf-8"), object_pairs_hook=pairs,
-                          parse_constant=invalid_constant)
+                          parse_constant=invalid_constant, parse_float=finite_float)
         if type(data) is not dict:
             raise ValueError
     except (UnicodeError, ValueError, RecursionError):

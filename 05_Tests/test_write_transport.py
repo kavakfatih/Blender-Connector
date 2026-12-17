@@ -94,6 +94,28 @@ class TransportTests(unittest.TestCase):
         self.assertIsNone(self.server.endpoint)
         self.assertEqual(self.host.calls, 0)
 
+    def test_idle_lease_expiry_revokes_without_request(self):
+        sock = self.client()
+        sock.sendall(self.frame())
+        self.pump()
+        self.server.lease_deadline = self.server.clock() - 1
+        self.server.poll()
+        self.assertTrue(self.host.revoked)
+        self.assertIsNone(self.server.endpoint)
+        self.assertEqual(self.host.calls, 0)
+
+    def test_only_authenticated_success_renews_lease(self):
+        old = self.server.clock() + 10
+        self.server.lease_deadline = old
+        sock = self.client()
+        sock.sendall(self.frame("wrong"))
+        self.assertIn(b"401 Unauthorized", self.finish(sock))
+        self.assertEqual(self.server.lease_deadline, old)
+        sock = self.client()
+        sock.sendall(self.frame())
+        self.assertIn(b"200 OK", self.finish(sock))
+        self.assertGreater(self.server.lease_deadline, old)
+
     def test_deadline_drops_unfinished_frame(self):
         sock = self.client()
         sock.sendall(self.frame()[:10])

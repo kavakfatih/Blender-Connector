@@ -76,7 +76,7 @@ class HttpTests(unittest.TestCase):
         self.assertFalse(self.host.calls)
 
     def test_json_rejections(self):
-        for body in (b"{", b"[]", b'{"x":1,"x":2}', b'{"x":NaN}', b'{"x":Infinity}',
+        for body in (b"{", b"[]", b'{"x":1,"x":2}', b'{"x":NaN}', b'{"x":Infinity}', b'{"x":1e999}', b'{"x":-1e999}',
                      b'{"x":"\xff"}', b"{}{}"):
             self.assertEqual(self.send(body=body)[0], 400)
         self.assertFalse(self.host.calls)

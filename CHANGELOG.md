@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## Yayımlanmadı — 2026-12-17 · FAZ 05K.02e
+
+- K01d pinned cdd2eba95983d815d93c6c61b55cf4d25d1c1155: Ubuntu Connector tests run 50122201408 job 154547034383 logs confirm 104/104 PASS including three new gate tests. Windows and real Blender evidence pending when checked.
+- K01e hardening: fix immediate timer restart after stop; reject exponent-overflow nonfinite JSON; add 60 s local inactivity lease (only authenticated successful v2 request renews; expiry closes listener, pending sockets and revokes). This bounds loss-of-contact risk but is not proof of immediate tunnel disconnect; future adapter must support heartbeat and explicit revoke on shutdown. New tests for lease expiry and unauthorized renewal, expanded real Blender smoke for fresh session/old operation rejection and actual scene switch via poll. Test results pending. Same isolated candidate, no geometry, no installation or main merge. Rollback: revert this commit.
+
 ## Yayımlanmadı — 2026-12-17 · FAZ 05K.02d
 
 - K01c pinned 234f18b594a4cd6f4f0b95594fa6df9cd0f3b109: Windows host run 50121387249 job 154544189902 PASS 101 source tests and real Blender 4.5.0 K01B_REAL_BLENDER_HOST_SMOKE_OK. Connector tests 50121387221 Windows/Ubuntu/macOS PASS; Windows K00 run 50121387202 PASS 101 source / 9 frozen. K01b Windows 96 source / 9 frozen PASS (50120980113); general regression all three OS PASS (50120980089). No GUI or 5.3.1 acceptance.

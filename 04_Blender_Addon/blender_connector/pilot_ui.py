@@ -23,6 +23,10 @@ class LocalRuntime:
         if _bridge.running:
             raise RuntimeError("stop_read_only_first")
         try:
+            # A stopped runtime may still have a scheduled timer until its
+            # next tick. Remove it before registering the new session.
+            if bpy.app.timers.is_registered(_tick):
+                bpy.app.timers.unregister(_tick)
             self.host.create_local()
             self.transport.start()
             bpy.msgbus.subscribe_rna(key=(bpy.types.Window, "scene"), owner=self.owner,
@@ -106,6 +110,8 @@ class BC_K01_OT_stop(bpy.types.Operator):
 
     def execute(self, context):
         _revoke_on_event()
+        if bpy.app.timers.is_registered(_tick):
+            bpy.app.timers.unregister(_tick)
         return {"FINISHED"}
 
 
