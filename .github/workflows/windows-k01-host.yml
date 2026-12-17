@@ -14,6 +14,14 @@ jobs:
   blender-host:
     runs-on: windows-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: '4.5.0'
+            series: '4.5'
+          - version: '5.3.1'
+            series: '5.3'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,25 +29,30 @@ jobs:
           python-version: '3.11'
           architecture: x64
       - run: python -m unittest discover -s 05_Tests -v
-      - name: Download pinned Blender 4.5.0 Windows baseline and check official checksum
+      - name: Download pinned Blender Windows release and check official checksum
         shell: pwsh
         run: |
-          $base = 'https://download.blender.org/release/Blender4.5'
-          $file = 'blender-4.5.0-windows-x64.zip'
+          $version = '${{ matrix.version }}'
+          $base = 'https://download.blender.org/release/Blender${{ matrix.series }}'
+          $file = "blender-$version-windows-x64.zip"
           Invoke-WebRequest "$base/$file" -OutFile $file
-          Invoke-WebRequest "$base/blender-4.5.0.sha256" -OutFile checksums
+          Invoke-WebRequest "$base/blender-$version.sha256" -OutFile checksums
           $pattern = '^([0-9a-fA-F]{64})\s+\*?' + [regex]::Escape($file) + '$'
           $lines = @(Get-Content checksums | Where-Object { $_ -match $pattern })
           if ($lines.Count -ne 1 -or $lines[0] -notmatch $pattern) { throw 'Missing unique official checksum' }
           $expected = $Matches[1]
           if ((Get-FileHash $file -Algorithm SHA256).Hash -ne $expected) { throw 'Checksum mismatch' }
           Expand-Archive $file -DestinationPath blender-runtime
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          $actual = & $exe[0].FullName --version
+          if ($LASTEXITCODE -ne 0 -or $actual[0] -notmatch ('^Blender ' + [regex]::Escape($version) + '(\s|$)')) { throw 'Unexpected Blender version' }
       - name: Run real headless Blender host smoke (no geometry)
         shell: pwsh
         run: |
           $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
           if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
-          & $exe[0].FullName --background --factory-startup --python-exit-code 1 --python 05_Tests/k01_blender_smoke.py
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k01_blender_smoke.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Run real Blender TCP and lifecycle candidate smoke
@@ -47,7 +60,7 @@ jobs:
         run: |
           $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
           if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
-          & $exe[0].FullName --background --factory-startup --python-exit-code 1 --python 05_Tests/k01_lifecycle_smoke.py
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k01_lifecycle_smoke.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Run real Blender stdio MCP v2 chain and legacy rejection
@@ -56,5 +69,5 @@ jobs:
           $env:BC_TEST_PYTHON = (Get-Command python).Source
           $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
           if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
-          & $exe[0].FullName --background --factory-startup --python-exit-code 1 --python 05_Tests/k01_mcp_smoke.py
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k01_mcp_smoke.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
