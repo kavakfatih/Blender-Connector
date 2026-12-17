@@ -60,3 +60,9 @@ K01g security review: listener now requires valid locally bound host at start an
 K01g 3086e97: Windows run 50123670186 job 154552198283 SUCCESS, 109 tests and both real Blender 4.5.0 smoke markers PASS; general 50123670080 all three OS PASS; Windows K00 50123670230 SUCCESS.
 
 K01h v0.0.12-k01 candidate: separate opt-in stdio adapter and typed v2 client; explicit local pairing/protocol, half-close, bounded response/time, no redirect/fallback/retry; exact response schema; local hash omitted from MCP. Only status/plan/operation; apply and approve absent; plan write annotation with conservative idempotent=false. Five source tests; CI pending. Existing read-only runtime unchanged. Real stdio-to-Blender and legacy bridge rejection next. No geometry or install; K01 OPEN. Rollback revert commit.
+
+## K01h unavailable CI diagnostics / K01i real MCP smoke
+
+K01h pinned 85f75726614c9421d8bbaa6d2c67834ee013f9d5: Windows host 50124747992 failed twice; K00 50124748066 failed; general 50124748038 Windows/Ubuntu jobs failed when checked. GitHub returned steps=null and log retrieval HTTP 404 BlobNotFound, including rerun job 154556462434. Failure cause not established; not classed as test/code failure or PASS without evidence.
+
+K01i candidate: real Windows headless Blender + external Python stdio MCP child + actual loopback v2, no geometry. Smoke covers disabled opt-in, status, plan, identical replay, conflict, wrong scene, local-only approval/status, absent remote apply/approve, stopped listener, actual old v0.0.7 bridge rejection and unchanged factory objects. Child secrets not printed. Added adapter path CI trigger and private client route/body guard plus unit test. New CI pending. No user installation, tunnel or GUI validation, 5.3.1 not tested. K01 remains OPEN. Revert commit for rollback.

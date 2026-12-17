@@ -66,3 +66,8 @@ class CandidateTests(unittest.TestCase):
     def test_invalid_plan_before_network(self):
         a,=run(call("blender_plan_create_cylinder",{"name":"bad"}),enabled=True,raw=pairing())
         self.assertEqual(data(a),{"error":"invalid_input"})
+
+    def test_private_transport_disallows_other_routes(self):
+        c=WriteClient(pairing())
+        with self.assertRaisesRegex(ClientError,"invalid_input"):
+            c._request("apply",{})

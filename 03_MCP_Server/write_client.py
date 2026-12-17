@@ -66,7 +66,11 @@ class WriteClient:
             raise ClientError("invalid_pairing") from None
 
     def _request(self,route,args):
+        if route not in ("status","plan","operation"):
+            raise ClientError("invalid_input")
         body=json.dumps(args,ensure_ascii=True,allow_nan=False,separators=(",",":")).encode("ascii")
+        if len(body)>8192:
+            raise ClientError("invalid_input")
         frame=(f"POST /v2/write/{route} HTTP/1.1\r\nHost: 127.0.0.1:{self.port}\r\n"
                f"Authorization: Bearer {self.token}\r\nContent-Type: application/json\r\n"
                f"Content-Length: {len(body)}\r\nConnection: close\r\n\r\n").encode("ascii")+body

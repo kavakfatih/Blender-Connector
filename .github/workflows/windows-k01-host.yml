@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/windows-k01-host.yml"
       - "04_Blender_Addon/**"
+      - "03_MCP_Server/**"
       - "05_Tests/**"
   workflow_dispatch:
 permissions:
@@ -47,4 +48,13 @@ jobs:
           $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
           if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
           & $exe[0].FullName --background --factory-startup --python-exit-code 1 --python 05_Tests/k01_lifecycle_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run real Blender stdio MCP v2 chain and legacy rejection
+        shell: pwsh
+        run: |
+          $env:BC_TEST_PYTHON = (Get-Command python).Source
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --python-exit-code 1 --python 05_Tests/k01_mcp_smoke.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
