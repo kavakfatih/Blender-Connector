@@ -122,3 +122,5 @@
 - K04a actual headless lifecycle PASS on both Blender versions (50147265411); K04b draw fix and K04c v4 candidate pending final CI. K04d separate v0.0.14-k04-candidate package, GUI/preview and explicit tunnel launchers, 6 new package tests and extracted frozen test pipeline. No GUI/live/tunnel executed or registration. K04 OPEN.
 
 - K04c real headless source/frozen stdio v4 PASS on both Windows Blender versions (50147748090, 146 source + 6 K04 frozen each). K04d 152 source Windows/Ubuntu PASS, K00 152/9 PASS; final extracted-package matrix 50148157214 pending, macOS queued. K04 OPEN for actual GUI and normal Chat. No package installation or live registration.
+
+- K04d Windows automated candidate verification PASS at a57990ec96d09878b4f8aec0ec1602ca17dcf6dd (50148157214, both Blender versions, 152 source and 6 K04 frozen each, extracted package and PowerShell parser PASS). Artifact 17159946700 and independent outer/inner hashes recorded in K04 report. K04 remains OPEN; BC-TEST-014 local GUI preview first, then separately authorized live test. macOS queued. No merge.

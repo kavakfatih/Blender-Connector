@@ -145,3 +145,5 @@
 - K04d unreleased: distinct candidate package, exact file hashes, explicit local GUI and foreground tunnel launchers; six package tests and extracted verification. K04a headless lifecycle PASS recorded; full CI/human acceptance pending.
 
 - K04c dual-version headless source/frozen v4 PASS; K04d 152 source Windows/Ubuntu PASS, extracted package validation pending. No live acceptance.
+
+- K04d Windows candidate automated verification PASS at a57990ec; verified artifact 17159946700. Local human GUI and normal Chat tests NOT RUN.
