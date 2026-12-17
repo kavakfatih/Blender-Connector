@@ -14,7 +14,7 @@ K04 shutdown was rechecked locally: all 11 requested environment names absent; t
 |---|---|---|
 | K06a | Typed immutable operation registry and bounded schemas; offline only | Exact allowlist, finite mm inputs, complexity budgets, negative tests, no runtime registration |
 | K06b | Deterministic box, cone, sphere generators; cylinder parity | Analytic dimension/topology validation on 4.5.0 and 5.3.1, negative geometry, rollback |
-| K06c | Typed transform planning for connector-owned objects: absolute world position, XYZ Euler rotation, positive bounded local scale | Ownership snapshot contract, mm/degree units, world-AABB validation, object ID/revision checks and deterministic plan hashes; offline first |
+| K06c | Typed offline transform planner for connector-owned objects: absolute world position, XYZ Euler rotation, positive bounded local scale | Ownership snapshot contract, mm/degree units, world-AABB validation, object ID/revision checks, deterministic plan hashes and Blender math parity |
 | K06d | Owned collections and bounded multi-operation plans | One-shot approval per operation, explicit partial/unknown state, resource cap |
 | K06e | Materials and typed modifiers | Owned data only, bounded parameters, no external textures or arbitrary nodes/scripts |
 | K06f | Recovery and compensating operations | No remote global undo; failure, response-loss, stop, save/load and restart tests |
@@ -33,3 +33,4 @@ Pinned commit 03f56a4. General source run 50171922998 passed Windows, Ubuntu and
 ## K06c implementation boundary
 
 K06c will first implement a pure typed transform planner and a trusted-host ownership snapshot contract. Translation is absolute world position in mm; rotation is absolute XYZ Euler degrees; scale is absolute positive local-axis factors. The planner will reject stale revisions, wrong object IDs, non-connector-owned or shared/linked/parented/modified/animated objects, and world AABBs over 1000 mm. It will not itself mutate Blender or register tools. Actual transactional host integration, approval, replay ledger and rollback remain a later gated stage.
+\n\n## K06c implementation candidate\n\nAdded transform_planner.py, source tests and a temporary-object Blender parity smoke. It is offline planning only; no runtime mutation or MCP exposure. Acceptance is pending the fresh source and dual-Blender CI runs. See PHASE_05K_K06C_TRANSFORMS.md.\n

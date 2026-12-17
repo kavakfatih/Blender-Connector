@@ -125,6 +125,14 @@ jobs:
           if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
           & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k02_blender_smoke.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Validate K06c transform planner against Blender XYZ transforms
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k06c_transform_blender_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Validate K06b primitive meshes in Blender Python
         shell: pwsh
         run: |
