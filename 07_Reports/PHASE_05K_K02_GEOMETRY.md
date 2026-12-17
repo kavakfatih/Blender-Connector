@@ -1,0 +1,16 @@
+# K02a — offline cylinder candidate
+
+2026-12-17. Baseline e6140445bab614b0f5561b6894c1afa9156e7842; PR #15 draft; K01 R2 accepted. This is NOT K02 acceptance or a release.
+
+## Design
+- Separate headless-only K02Host, inheriting K01 scene creation and approval policy without changing the registered K01 runtime. No MCP registration, no GUI, no transport wiring or installation. A future separately versioned adapter must implement the typed blender_apply_operation contract and remain unavailable to live Chat until K04.
+- One successful object per fresh synthetic pilot/session; original scenes untouched. 64 segments, two caps, 128 vertices, 192 edges, 66 faces. METRIC scale 1, centered at origin, identity transform, axial Z, millimetres converted to metres. Check topology and all world-space vertices, tolerance 0.01 mm. This is a faceted Blender mesh, not analytic CAD B-rep.
+- Separate local 900 s absolute lifetime and existing 60 s plan/approval windows. Gate claims before mutation. Object and operation UUID, committed revision 1, terminal replay returns the same measured result. No name suffixes; reject object/mesh names already present globally. Unexpected context changes revoke; no arbitrary execution.
+- Bounded synchronous operation with cooperative 1 s checkpoints, not a hard preemptive Blender timeout. Failure removes only references created by this transaction; failure/uncertainty locks the gate even after rollback, never automatically retries. Rollback uncertainty revokes. No global undo.
+- Keep the existing verified R2 artifact; stop republishing under its old version name while candidate code is on this branch. Retain K01 source/frozen regressions and add K02 headless smoke to both Windows version matrix jobs.
+
+## Evidence
+- Source mathematics: four tests for dimensions, manifold winding, invalid vertices, input bounds. NOT RUN at commit.
+- Real factory headless: approval refusal, geometry and dimensions, UUID and replay, old scene preservation, collision, scale invalidation, expiration, post-link failure cleanup and injected execution timeout. NOT RUN at commit.
+- Remaining: independent CI log evidence on both versions; deeper rollback-failure/ownership and context-change cases; typed offline MCP apply client/adapter and response-loss integration, no live exposure; local GUI/normal chat acceptance explicitly deferred to K04.
+- No user machine, production scene, secrets, main merge or new package touched. Rollback via revert of candidate commit; historical R2 artifact unchanged. Clipboard and final prior Blender GUI closure remain unverified.

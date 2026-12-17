@@ -117,3 +117,5 @@
 - MCP Probe; real call blocked.
 ## 0.0.1
 - Project baseline.
+
+- 2026-12-17 K02a (unreleased): isolated offline headless geometry candidate and Windows dual-version smoke; existing K01 plan-only tools unchanged. No K02 acceptance, package or live execution. CI pending. See K02 report.
