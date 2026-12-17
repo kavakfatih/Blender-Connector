@@ -86,3 +86,7 @@ K01j 12d2092: Windows matrix run 50127607726 SUCCESS both jobs (4.5.0:1545659930
 ## K01l local GUI acceptance harness
 
 K01l adds source-only GUI acceptance harness (05_Tests/k01_gui_acceptance.py and 06_Installers/Windows/K01_GUI_ACCEPTANCE.md). Explicit fresh factory GUI launch only, no auto arm, no install, no clipboard or tunnel/keys. Local fixed plan and status requests use verified v2 client on worker; bpy/approval remain on main thread; results discarded on old/stopped runtime. Actual GUI button confirmation and cancel require user observation. Harness not executed yet; no GUI PASS. K01k save/load CI pending at authoring. No geometry or K02 transition. Revert commit for rollback.
+
+## K01m direct operator refusal and undo/redo
+
+K01k actual event CI verified: run 50128081520 jobs 154567658643 and 154567659784 success, 115 source and K01K_REAL_BLENDER_SAVE_LOAD_EVENTS_OK on 4.5.0 and 5.3.1. K01l regression run 50128376582 both Windows Blender versions success, K00 50128376629 success. K01m adds headless test of direct approval operator EXEC with valid hidden values but no captured dialog preview (must cancel; pending unchanged), plus actual undo/redo operator smoke where supported, with explicit NOT_AVAILABLE markers rather than false pass if headless poll unavailable. No geometry, user file or external service. GUI cancellation is required, not optional. CI pending; K01 open for GUI and live tunnel. Revert commit for rollback.

@@ -79,3 +79,11 @@ jobs:
           if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
           & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k01_event_smoke.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Exercise actual undo and redo operators where headless context supports them
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k01_undo_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

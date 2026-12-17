@@ -55,6 +55,11 @@ try:
     code, view = call(rt, "plan", plan)
     assert code == 200 and view["state"] == "pending"
     assert rt.pending() == view
+    # Direct operator execution with forged hidden fields cannot substitute
+    # for the local dialog invocation and preview capture.
+    assert bpy.ops.connector.k01_approve(session=status["session_id"], operation=op,
+        fingerprint=view["payload_hash"]) == {"CANCELLED"}
+    assert rt.pending()["state"] == "pending"
     assert call(rt, "approve", {"operation_id":op})[0] == 404
     assert call(rt, "apply", {"operation_id":op}) == (409, {"error":"apply_not_available"})
     # Trusted local approval entrypoint only; no claim of actual GUI click.
