@@ -149,3 +149,5 @@
 - K04d Windows candidate automated verification PASS at a57990ec; verified artifact 17159946700. Local human GUI and normal Chat tests NOT RUN.
 
 - K04 R2 candidate: correct Windows PowerShell 5.1 clipboard clearance, verify actual empty state, explicit STA and OpenGL GUI default; separate bundle revision, no adapter version change. CI pending.
+
+- K04 R2 Windows automated verification PASS, including real synthetic clipboard tests, separate artifact 17160624742. Local clipboard and live acceptance pending.

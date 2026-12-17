@@ -128,3 +128,5 @@
 - BC-TEST-014 local package hashes/manifest verified by user transcript; Windows Blender 5.3.1 local GUI preview shows cancellation end-state and applied cylinder 100.0×100.0×20.0 mm. Functional preview PASS, final stop/close and live consent/test pending. OpenGL launch workaround for reported Vulkan incompatibility; verified package unchanged. K04 OPEN.
 
 - BC-TEST-014 live launch blocked before tunnel: Windows PowerShell 5.1 empty-string Set-Clipboard ArgumentNullException reproduced. R2 bundle candidate uses actual STA clipboard Clear + verification, fail closed, OpenGL default, new CI clipboard test. CI pending; previous package retained, no live test yet.
+
+- K04 R2 automated PASS both Windows Blender versions (50152547179), actual synthetic clipboard clear/recheck PASS; artifact 17160624742 and hashes recorded. Local Forms ContainsText error reported, sync disabled, exact R2 helper local verification and live test pending. K04 OPEN.
