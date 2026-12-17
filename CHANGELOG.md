@@ -133,3 +133,5 @@
 - K03a unreleased: independent Windows headless verification bundle and stdio test executable, hash manifest and offline PowerShell launcher; CI pending, no live registration.
 
 - K03b: negative archive/launcher tests and repeatability safeguards, CI pending.
+
+- K03 Windows headless package PASS at 376d2bc, verified artifact and hashes recorded; test-only macOS loopback timing correction pending CI. K04 live acceptance NOT RUN.

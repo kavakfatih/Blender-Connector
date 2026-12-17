@@ -53,14 +53,23 @@ class TransportTests(unittest.TestCase):
 
     def finish(self, sock):
         sock.shutdown(socket.SHUT_WR)
-        self.pump()
+        # Poll until the actual FIN/reply reaches the receiver. Fixed back-to-back
+        # polls can outrun kernel TCP delivery on loaded runners (macOS observed).
+        # The production receiver and its deadlines are unchanged.
+        sock.setblocking(False)
         result = bytearray()
-        while True:
-            chunk = sock.recv(4096)
+        deadline = time.monotonic() + 1.5
+        while time.monotonic() < deadline:
+            self.server.poll()
+            try:
+                chunk = sock.recv(4096)
+            except BlockingIOError:
+                time.sleep(0.002)
+                continue
             if not chunk:
-                break
+                return bytes(result)
             result.extend(chunk)
-        return bytes(result)
+        self.fail("bounded loopback response timeout")
 
     def test_half_close_required_and_fragmented_frame(self):
         sock = self.client()

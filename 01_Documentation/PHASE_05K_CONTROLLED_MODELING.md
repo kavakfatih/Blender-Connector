@@ -63,3 +63,7 @@ K01 / BC-TEST-013 R2 technical acceptance PASS, 2026-12-17. Final user PowerShel
 ## 8. K02 gerçekleşen sonuç — offline PASS
 
 [Detailed K02 evidence](../07_Reports/PHASE_05K_K02_GEOMETRY.md). Source 684b33a, Windows CI 50143855337: actual Blender 4.5.0 and 5.3.1 headless dimensions 100.0×100.0×20.0 mm; 64 segments, 128 vertices, 192 edges, 66 faces. Original scenes preserved and actual authenticated TCP response loss reconciled by operation status; repeat creates no extra object. 129 source tests, prior K01 frozen 6 and K00 frozen 9 regression repeats PASS. K02 offline implementation restricts one successful cylinder per fresh pilot, uses session-memory UUID records, cooperative timeout and terminal unknown/revoke for uncertainty. No crash-persistent guarantee or analytic CAD surface. No live adapter/GUI/tunnel apply, no new package. K03/K04/K05/K06 remain gated; K00/K01/K02 acceptance does not substitute for ONAY 01–03. Retain R2 and draft PR #15, no main merge.
+
+## 9. K03 Windows headless paket sonucu — PASS
+
+[Detailed K03 report](../07_Reports/PHASE_05K_K03_WINDOWS_PACKAGE.md). Pinned 376d2bc, both Windows Blender versions verified, 140 source / 5 new frozen K03 / 6 prior frozen K01 tests each, actual extracted package and launcher repeated. Windows/Ubuntu general pass, macOS source test timeout under investigation. Headless-only bundle, not live adapter; K04 requires explicit local GUI and normal Chat acceptance. Previous packages retained, draft PR and ONAY 01–03 unchanged.
