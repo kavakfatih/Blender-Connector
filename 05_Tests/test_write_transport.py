@@ -97,7 +97,7 @@ class TransportTests(unittest.TestCase):
         self.assertIsNone(self.server.endpoint)
         self.assertEqual(self.host.calls, 0)
 
-    def test_idle_lease_expiry_revokes_without_request(self):
+    def test_session_expiry_revokes_without_request(self):
         sock = self.client()
         sock.sendall(self.frame())
         self.pump()
@@ -107,7 +107,7 @@ class TransportTests(unittest.TestCase):
         self.assertIsNone(self.server.endpoint)
         self.assertEqual(self.host.calls, 0)
 
-    def test_only_authenticated_success_renews_lease(self):
+    def test_no_remote_request_extends_session(self):
         old = self.server.clock() + 10
         self.server.lease_deadline = old
         sock = self.client()
@@ -117,7 +117,23 @@ class TransportTests(unittest.TestCase):
         sock = self.client()
         sock.sendall(self.frame())
         self.assertIn(b"200 OK", self.finish(sock))
-        self.assertGreater(self.server.lease_deadline, old)
+        self.assertEqual(self.server.lease_deadline, old)
+
+    def test_fixed_fifteen_minute_boundary(self):
+        now = [100.0]
+        host = Host()
+        server = transport.CandidateTransport(host, clock=lambda: now[0])
+        server.start()
+        self.addCleanup(server.stop)
+        self.assertEqual(server.lease_deadline, 1000.0)
+        now[0] = 999.999
+        server.require_active()
+        self.assertFalse(host.revoked)
+        now[0] = 1000.0
+        server.poll()
+        self.assertTrue(host.revoked)
+        self.assertIsNone(server.token)
+        self.assertIsNone(server.server)
 
     def test_revoked_host_closes_listener_and_pending_socket(self):
         sock = self.client()

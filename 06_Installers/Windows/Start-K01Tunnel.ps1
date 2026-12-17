@@ -8,7 +8,7 @@ if (-not (Test-Path -LiteralPath $client -PathType Leaf) -or -not (Test-Path -Li
 # Restrict the pilot path to a simple command token (no shell quoting).
 $command = $adapter.Replace('\','/')
 if ($command -cnotmatch '^[A-Za-z]:/[A-Za-z0-9_./-]+\.exe$') {
-    throw 'Extract the pilot to C:\BlenderConnector\K01Tunnel (no spaces).'
+    throw 'Extract the pilot to C:\BlenderConnector\K01TunnelR2 (no spaces).'
 }
 if (Test-Path Env:CONTROL_PLANE_API_KEY) { throw 'Use a fresh PowerShell session.' }
 foreach ($name in @('BLENDER_CONNECTOR_PAIRING','BLENDER_CONNECTOR_K00_WRITE','BLENDER_CONNECTOR_K01_PLAN','BLENDER_CONNECTOR_K01_PAIRING')) {

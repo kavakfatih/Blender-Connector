@@ -125,13 +125,13 @@ jobs:
           Copy-Item 04_Blender_Addon pilot/ -Recurse
           New-Item -ItemType Directory -Path pilot/05_Tests | Out-Null
           Copy-Item 05_Tests/k01_tunnel_gui.py pilot/05_Tests/
-          Compress-Archive -Path pilot/* -DestinationPath BlenderConnector_K01_Windows_v0.0.12.zip
-          (Get-FileHash BlenderConnector_K01_Windows_v0.0.12.zip -Algorithm SHA256).Hash.ToLowerInvariant() | Set-Content -Encoding ascii BlenderConnector_K01_Windows_v0.0.12.sha256
+          Compress-Archive -Path pilot/* -DestinationPath BlenderConnector_K01_Windows_v0.0.12-r2.zip
+          (Get-FileHash BlenderConnector_K01_Windows_v0.0.12-r2.zip -Algorithm SHA256).Hash.ToLowerInvariant() | Set-Content -Encoding ascii BlenderConnector_K01_Windows_v0.0.12-r2.sha256
       - uses: actions/upload-artifact@v4
         if: matrix.version == '5.3.1'
         with:
-          name: BlenderConnector-K01-Windows-v0.0.12
+          name: BlenderConnector-K01-Windows-v0.0.12-r2
           path: |
-            BlenderConnector_K01_Windows_v0.0.12.zip
-            BlenderConnector_K01_Windows_v0.0.12.sha256
+            BlenderConnector_K01_Windows_v0.0.12-r2.zip
+            BlenderConnector_K01_Windows_v0.0.12-r2.sha256
           if-no-files-found: error

@@ -193,6 +193,7 @@ class BC_K01_PT_panel(bpy.types.Panel):
             layout.operator("connector.k01_start")
             return
         layout.operator("connector.k01_stop")
+        layout.label(text="Session: max 15 min | approval: 60 sec")
         try:
             plan = _runtime.pending()
         except Exception:

@@ -66,6 +66,13 @@ try:
     rt.approve(status["session_id"], op, view["payload_hash"])
     assert call(rt, "operation", {"operation_id":op})[1]["state"] == "approved"
     assert call(rt, "apply", {"operation_id":op}) == (409, {"error":"apply_not_available"})
+    # Connection remains available after the independent 60-second approval expires.
+    # Advance only the gate clock: this exercises actual TCP without sleeping.
+    approved_clock = rt.host.gate._clock
+    rt.host.gate._clock = lambda: approved_clock() + 61
+    assert call(rt, "operation", {"operation_id":op})[1]["state"] == "expired"
+    assert call(rt, "status", {})[0] == 200
+    assert rt.transport.server is not None
     assert not len(bpy.context.scene.objects)
     assert [(o.as_pointer(), o.name) for o in original.objects] == objects
     old_token = rt.transport.token

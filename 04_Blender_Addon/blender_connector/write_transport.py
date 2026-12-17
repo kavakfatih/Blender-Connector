@@ -15,7 +15,7 @@ from .write_gate import GateError
 
 MAX_CLIENTS = 8
 DEADLINE = 2.0
-SESSION_IDLE_TTL = 60.0
+SESSION_TTL = 15 * 60.0  # Absolute local session lifetime; never extended remotely.
 MAX_FRAME = MAX_HEADER + 4 + MAX_BODY
 REASONS = {200: "OK", 400: "Bad Request", 401: "Unauthorized",
            404: "Not Found", 405: "Method Not Allowed", 409: "Conflict",
@@ -62,7 +62,7 @@ class CandidateTransport:
             sock.close()
             raise
         self.server, self.token = sock, secrets.token_urlsafe(32)
-        self.lease_deadline = self.clock() + SESSION_IDLE_TTL
+        self.lease_deadline = self.clock() + SESSION_TTL
 
     def _drop(self, conn):
         self.clients.pop(conn, None)
@@ -124,10 +124,7 @@ class CandidateTransport:
                     # EOF proves there can be no further request bytes.
                     status, data = dispatch(bytes(state["input"]), self.endpoint,
                                             self.token, self.host)
-                    # Only an authenticated, successfully dispatched request
-                    # can renew the bounded local inactivity lease.
-                    if status == 200:
-                        self.lease_deadline = self.clock() + SESSION_IDLE_TTL
+                    # Even successful requests cannot extend this local session.
                     state["input"].clear()
                     state["output"] = response(status, data)
                 sent = conn.send(state["output"][:4096])
