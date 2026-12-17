@@ -99,6 +99,7 @@ class K02Host(PilotHost):
                     and len(children) == 1 and children[0].as_pointer() == cp
                     and not len(scene.collection.objects) and not len(children[0].children)
                     and children[0].users == 1
+                    and scene.library is None and children[0].library is None
                     and scene.unit_settings.system == "METRIC"
                     and scene.unit_settings.scale_length == 1.0)
             if safe:
@@ -110,6 +111,7 @@ class K02Host(PilotHost):
                     safe = (len(objects) == len(scene.objects) == 1
                             and objects[0].as_pointer() == obj.as_pointer()
                             and obj.type == "MESH" and obj.mode == "OBJECT"
+                            and obj.library is None and obj.data.library is None
                             and len(obj.users_collection) == 1 and obj.data.users == 1
                             and obj.parent is None and not len(obj.modifiers)
                             and not len(obj.constraints) and obj.animation_data is None
@@ -160,11 +162,19 @@ class K02Host(PilotHost):
         b = self.bpy
         try:
             if obj is not None:
+                name, ptr = obj.name, obj.as_pointer()
                 b.data.objects.remove(obj, do_unlink=True)
+                remaining = b.data.objects.get(name)
+                if remaining is not None and remaining.as_pointer() == ptr:
+                    return False
             if mesh is not None:
                 if mesh.users:
                     return False
+                name, ptr = mesh.name, mesh.as_pointer()
                 b.data.meshes.remove(mesh)
+                remaining = b.data.meshes.get(name)
+                if remaining is not None and remaining.as_pointer() == ptr:
+                    return False
             return True
         except Exception:
             return False

@@ -123,3 +123,5 @@
 - K02b: fix pure test imports and normalize measured reporting precision; CI pending, no live change.
 
 - K02c unreleased: offline typed apply candidate with strict result validation, loss-of-response reconciliation, conservative annotations; K01 three-tool runtime unchanged. New CI pending.
+
+- K02d unreleased: preserve rollback ownership and verify removal; expanded actual headless negative cases. K02b dual-version actual geometry proof recorded; K02d CI pending.

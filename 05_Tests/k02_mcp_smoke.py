@@ -34,12 +34,12 @@ def value(reply, failed=False):
     assert reply["result"]["isError"] is failed, reply
     return json.loads(reply["result"]["content"][0]["text"])
 
-def run(*requests):
+def run(*requests, selected_pairing=None):
     results = []
     failures = []
     def work():
         try:
-            a = K02Adapter(K02Client(pairing))
+            a = K02Adapter(K02Client(selected_pairing or pairing))
             a.response(req("initialize", {"protocolVersion":"2025-11-25"}))
             a.response({"jsonrpc":"2.0","method":"notifications/initialized"})
             results.extend(a.response(q) for q in requests)
@@ -68,6 +68,10 @@ try:
     assert value(denied, True) == {"error":"approval_required"}
     assert not len(bpy.context.scene.objects)
     host.approve_local(op, host.pending_local()["payload_hash"])
+    forged = json.dumps({"protocol":"bc-write-v2","endpoint":transport.endpoint,"token":"x"*43})
+    unauthorized, = run(call("blender_apply_operation", {"operation_id":op}), selected_pairing=forged)
+    assert value(unauthorized, True) == {"error":"unauthorized"}
+    assert not len(bpy.context.scene.objects)
     # Deliberately drop the committed response before writing it to the socket.
     dropped = []
     def lose(status, data):

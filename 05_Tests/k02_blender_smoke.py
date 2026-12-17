@@ -63,6 +63,7 @@ assert host.apply(op) == result == host.operation_status(op)
 assert len(bpy.context.scene.objects) == 1
 error("single_object_limit", lambda: plan(host, "Other"))
 assert snapshot(original) == baseline
+first_id = obj["bc_object_id"]
 obj.location.x = 0.01
 error("wrong_scene", host.status)
 error("write_disabled", lambda: host.apply(op))
@@ -120,5 +121,74 @@ assert not len(bpy.context.scene.objects)
 assert bpy.data.objects.get("BC_K02_Timeout") is None
 assert bpy.data.meshes.get("BC_K02_Timeout_Mesh") is None
 assert host.apply(op)["state"] == "outcome_unknown"
+# A second explicitly created synthetic session has a new UUID and does not
+# adopt or re-execute the first operation.
+old_op = obj["bc_operation_id"]
+host = start()
+error("unknown_operation", lambda: host.apply(old_op))
+context = host.status()
+op = str(uuid.uuid4())
+p = dict(context, request_id=op, name="BC_K02_Second", diameter_mm=100, height_mm=20)
+error("wrong_scene", lambda: host.plan(dict(p, session_id=str(uuid.uuid4()))))
+error("stale_revision", lambda: host.plan(dict(p, revision=1)))
+preview = host.plan(p)
+error("conflict", lambda: host.approve_local(op, "0"*64))
+error("conflict", lambda: host.plan(dict(p, height_mm=21)))
+assert host.plan(p) == preview
+approve(host, op, preview)
+second = host.apply(op)
+assert second["result"]["object_id"] != first_id
+assert obj["bc_object_id"] == first_id and obj.location.x > 0
+assert len(bpy.context.scene.objects) == 1
+
+# Object and mesh name namespaces are both guarded; preserve a preexisting mesh.
+host = start()
+existing = bpy.data.meshes.new("BC_K02_MeshCollision_Mesh")
+op, p = plan(host, "BC_K02_MeshCollision")
+approve(host, op, p)
+error("name_collision", lambda: host.apply(op))
+assert bpy.data.meshes.get(existing.name) == existing
+assert not len(bpy.context.scene.objects)
+
+# No mutation on an invalidated scene or injected unowned root object.
+host = start()
+op, p = plan(host, "BC_K02_WrongScene")
+approve(host, op, p)
+bpy.context.window.scene = original
+error("wrong_scene", lambda: host.apply(op))
+assert snapshot(original) == baseline
+
+host = start()
+op, p = plan(host, "BC_K02_Unexpected")
+approve(host, op, p)
+intruder = bpy.data.objects.new("BC_K02_Unexpected_Root", None)
+bpy.context.scene.collection.objects.link(intruder)
+error("wrong_scene", lambda: host.apply(op))
+assert list(bpy.context.scene.objects) == [intruder]
+
+clock = Clock()
+host = start(clock=clock)
+op, p = plan(host, "BC_K02_ExpiredPlan")
+clock.now = 60
+error("approval_required", lambda: approve(host, op, p))
+error("approval_expired", lambda: host.apply(op))
+assert not len(bpy.context.scene.objects)
+
+# Inject an unconfirmed rollback, not an actual Blender remove API failure.
+# The partial object remains isolated in this disposable factory process,
+# while all further operations are denied, without any global undo.
+class Unconfirmed(Broken):
+    def _rollback(self, obj, mesh):
+        return False
+
+host = start(Unconfirmed)
+op, p = plan(host, "BC_K02_RollbackUnconfirmed")
+approve(host, op, p)
+error("outcome_unknown", lambda: host.apply(op))
+assert len(bpy.context.scene.objects) == 1
+error("write_disabled", host.status)
+error("write_disabled", lambda: host.apply(op))
+error("fresh_host_required", host.create_local)
 assert snapshot(original) == baseline
 print("K02A_REAL_BLENDER_CYLINDER_OK", bpy.app.version_string)
+print("K02D_REAL_BLENDER_NEGATIVE_CASES_OK", bpy.app.version_string)
