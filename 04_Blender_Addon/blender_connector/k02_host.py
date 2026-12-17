@@ -208,7 +208,9 @@ class K02Host(PilotHost):
             self._revision = 1
             result = {"operation_id": operation_id, "object_id": obj["bc_object_id"],
                       "name": name, "measured_mm": measured, "revision": 1}
-            self.gate.finish_local(self._context(), operation_id, True)
+            context = self._context()
+            self._budget(deadline)
+            self.gate.finish_local(context, operation_id, True)
             self._result = result
         except Exception as exc:
             self._owned = self._signature = None

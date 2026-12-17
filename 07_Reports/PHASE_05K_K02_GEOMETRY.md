@@ -18,3 +18,7 @@
 ## K02a first CI failure / K02b correction
 
 K02a ef091144: Windows host run 50142332355, jobs 154617703993 (5.3.1) and 154617704389 (4.5.0) failed at source unittest; target job log confirms ModuleNotFoundError: bpy while importing test_k02_geometry, 120 discovered / one import error. No headless or frozen step ran. K02b loads pure candidate modules through a test-only package namespace, following existing K01 transport tests; rounds reported measurements to 0.0001 mm (acceptance tolerance remains 0.01 mm) to avoid float32 display noise and revalidates before plan rejection. No assertion of repair until new CI. Revert K02b to roll back.
+
+## K02c — typed offline MCP contract
+
+K02b Windows general regression job 154618595738 (run 50142587082) log: 123/123 source tests PASS including all four new geometry mathematics cases. Ubuntu job succeeded, remaining Blender matrix/frozen and macOS pending at this check. K02c adds an explicitly injected, non-entrypoint K02Client/K02Adapter with strict apply response validation and conservative write annotations. K01's exact three-route whitelist remains default; no environment binding, package or live plugin changes. No auto retry; missing/malformed apply reply becomes outcome_unknown; status read reconciles. Six source tests, real headless loopback TCP + in-process MCP JSON-RPC smoke with deliberate post-commit response loss; new CI NOT RUN at authoring. Not an external stdio/frozen/GUI/live acceptance. Revert K02c for rollback.

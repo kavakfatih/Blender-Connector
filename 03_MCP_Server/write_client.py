@@ -51,6 +51,9 @@ def plan_ok(p):
 
 
 class WriteClient:
+    # K01 retains its exact three-route contract. Offline K02 tests subclass it.
+    _routes = frozenset(("status", "plan", "operation"))
+    _errors = frozenset(ERRORS)
     def __init__(self, pairing):
         try:
             if type(pairing) is not str or len(pairing)>1024:
@@ -66,7 +69,7 @@ class WriteClient:
             raise ClientError("invalid_pairing") from None
 
     def _request(self,route,args):
-        if route not in ("status","plan","operation"):
+        if route not in self._routes:
             raise ClientError("invalid_input")
         body=json.dumps(args,ensure_ascii=True,allow_nan=False,separators=(",",":")).encode("ascii")
         if len(body)>8192:
@@ -117,7 +120,7 @@ class WriteClient:
                 raise ValueError
             if code!="200":
                 e=p.get("error")
-                raise ClientError(e if type(e) is str and e in ERRORS else "unavailable")
+                raise ClientError(e if type(e) is str and e in self._errors else "unavailable")
             return p
         except (OSError,ValueError,RecursionError):
             raise ClientError("unavailable") from None

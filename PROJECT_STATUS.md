@@ -98,3 +98,5 @@
 - **K02a — offline geometry candidate (OPEN):** separate headless-only single-cylinder host, measured geometry, local gate, UUID/replay, collision/scale/rollback/timeout checks; four source tests and real Blender smoke on Windows 4.5.0/5.3.1. CI NOT RUN at authoring. Existing K01 runtime unchanged, no live apply, no new R2 artifact published, no main merge. Typed offline MCP apply chain and further negative tests pending. [Design and evidence](07_Reports/PHASE_05K_K02_GEOMETRY.md). Rollback: revert candidate commit.
 
 - K02a CI FAIL (50142332355): source import requires bpy outside Blender, headless/frozen skipped. K02b isolated test imports and measurement precision correction; CI pending. K02 OPEN.
+
+- K02b Windows source 123/123 PASS, including four K02 math tests (50142587082 job 154618595738); Blender/frozen pending when checked. K02c adds isolated typed apply MCP contract, response validation, no-retry handling and six source tests plus actual loopback/Blender response-loss smoke; no standalone entrypoint or live exposure. CI pending, K02 OPEN.
