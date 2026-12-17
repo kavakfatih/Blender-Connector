@@ -1,5 +1,7 @@
 # Değişiklik geçmişi
 
+- K01d Windows source 104/104 (job 154547034667), all 3 OS regression PASS (50122201408), K00 Windows workflow 50122201495 PASS. Dedicated Windows Blender 50122201541 FAIL: baseline host smoke passed but lifecycle smoke at bpy.ops.connector.k01_start() returned K01 start refused. Root cause not yet proven. Added bounded local-only start-phase/error-class diagnostics, no tracebacks or secrets, to distinguish scene binding, listener, subscription, timer. K01 remains OPEN; no GUI/local install.
+
 ## Yayımlanmadı — 2026-12-17 · FAZ 05K.02e
 
 - K01d pinned cdd2eba95983d815d93c6c61b55cf4d25d1c1155: Ubuntu Connector tests run 50122201408 job 154547034383 logs confirm 104/104 PASS including three new gate tests. Windows and real Blender evidence pending when checked.

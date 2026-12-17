@@ -15,6 +15,7 @@ class LocalRuntime:
         self.host = PilotHost(bpy)
         self.transport = CandidateTransport(self.host)
         self.owner = object()
+        self.start_phase = "initial"
 
     def start(self):
         if self.transport.server is not None:
@@ -27,10 +28,14 @@ class LocalRuntime:
             # next tick. Remove it before registering the new session.
             if bpy.app.timers.is_registered(_tick):
                 bpy.app.timers.unregister(_tick)
+            self.start_phase = "scene_binding"
             self.host.create_local()
+            self.start_phase = "listener"
             self.transport.start()
+            self.start_phase = "scene_subscription"
             bpy.msgbus.subscribe_rna(key=(bpy.types.Window, "scene"), owner=self.owner,
                                      args=(), notify=self.stop)
+            self.start_phase = "timer"
             bpy.app.timers.register(_tick, first_interval=0.05, persistent=False)
         except Exception:
             self.stop()
@@ -98,8 +103,10 @@ class BC_K01_OT_start(bpy.types.Operator):
                 raise RuntimeError("already_running")
             _runtime = LocalRuntime()
             _runtime.start()
-        except Exception:
-            self.report({"ERROR"}, "K01 start refused")
+        except Exception as exc:
+            phase = _runtime.start_phase if _runtime else "initial"
+            code = str(exc) if isinstance(exc, GateError) else type(exc).__name__
+            self.report({"ERROR"}, f"K01 start refused ({phase}: {code})")
             return {"CANCELLED"}
         return {"FINISHED"}
 
