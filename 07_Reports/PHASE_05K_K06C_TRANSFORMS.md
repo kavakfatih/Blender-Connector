@@ -1,6 +1,6 @@
 # K06c — Typed transform planner and ownership contract
 
-Status: implementation candidate; CI pending. Date: 18 December 2026 (TR).
+Status: ACCEPTED (offline planner and box transform parity). Date: 18 December 2026 (TR).
 Target: Blender 5.3.1 primary; Blender 4.5.0 compatibility required.
 
 ## Scope and security boundary
@@ -34,3 +34,7 @@ A one-shot approval ledger, response-loss reconciliation, stop/revoke semantics 
 ## Initial Blender smoke finding and correction
 
 The first K06c host run failed at post-apply Euler readback on Blender 4.5.0. The planner required 1e-6 degree equality, tighter than Blender's stored object Euler channel precision. This was a test/verification tolerance defect, not a transform or geometry failure. The comparison tolerance is now 1e-4 degrees, still substantially below practical modeling resolution. The smoke also adds a compound XYZ rotation (25, -30, 45 degrees) after translation, 90-degree rotation and scale, to verify Blender's Euler composition order against the planner. The corrected commit must pass fresh source and dual-Blender CI before acceptance.
+
+## K06c final offline acceptance — PASS
+
+Pinned source 2ea3c73. PR run 50173240643 Windows/Ubuntu/macOS jobs all SUCCESS; macOS log 154726581595 confirms 184 tests OK, Windows/Ubuntu push logs also 184 OK. Dual Windows Blender host run 50173229561 both jobs SUCCESS; raw logs 154726542494 and 154726543053 emit K06C_BLENDER_TRANSFORM_OK for both versions. Compound rotation measured world extents 37.016 × 54.1991 × 54.6304 mm on the test box; corrected Euler tolerance passed. The original run failed on both versions, at the rotation comparison; no initial failure is treated as PASS. Local bounding-box extents are exact for the tested box, conservative bounds for non-box meshes under rotation, not exact vertex extents for every primitive. Actual mesh-specific transform verification remains a future host requirement. No runtime MCP exposure.
