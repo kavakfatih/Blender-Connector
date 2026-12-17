@@ -126,3 +126,5 @@
 - K04d Windows automated candidate verification PASS at a57990ec96d09878b4f8aec0ec1602ca17dcf6dd (50148157214, both Blender versions, 152 source and 6 K04 frozen each, extracted package and PowerShell parser PASS). Artifact 17159946700 and independent outer/inner hashes recorded in K04 report. K04 remains OPEN; BC-TEST-014 local GUI preview first, then separately authorized live test. macOS queued. No merge.
 
 - BC-TEST-014 local package hashes/manifest verified by user transcript; Windows Blender 5.3.1 local GUI preview shows cancellation end-state and applied cylinder 100.0×100.0×20.0 mm. Functional preview PASS, final stop/close and live consent/test pending. OpenGL launch workaround for reported Vulkan incompatibility; verified package unchanged. K04 OPEN.
+
+- BC-TEST-014 live launch blocked before tunnel: Windows PowerShell 5.1 empty-string Set-Clipboard ArgumentNullException reproduced. R2 bundle candidate uses actual STA clipboard Clear + verification, fail closed, OpenGL default, new CI clipboard test. CI pending; previous package retained, no live test yet.

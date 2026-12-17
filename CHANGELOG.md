@@ -147,3 +147,5 @@
 - K04c dual-version headless source/frozen v4 PASS; K04d 152 source Windows/Ubuntu PASS, extracted package validation pending. No live acceptance.
 
 - K04d Windows candidate automated verification PASS at a57990ec; verified artifact 17159946700. Local human GUI and normal Chat tests NOT RUN.
+
+- K04 R2 candidate: correct Windows PowerShell 5.1 clipboard clearance, verify actual empty state, explicit STA and OpenGL GUI default; separate bundle revision, no adapter version change. CI pending.

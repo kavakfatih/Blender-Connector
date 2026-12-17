@@ -7,6 +7,7 @@ $expected = @(
     'Test-K04Package.ps1',
     'Start-K04GUI.ps1',
     'Start-K04Tunnel.ps1',
+    'Clear-K04Clipboard.ps1',
     'K04_TUNNEL_TEST.md',
     '04_Blender_Addon/blender_connector/__init__.py',
     '04_Blender_Addon/blender_connector/bridge.py',
@@ -30,7 +31,7 @@ if ($rootItem.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Repar
 $manifestFile = Get-Item -LiteralPath (Join-Path $root 'manifest.json') -Force
 if ($manifestFile.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Reparse point refused.' }
 $manifest = Get-Content -LiteralPath $manifestFile.FullName -Raw | ConvertFrom-Json
-if ($manifest.version -cne '0.0.14-k04-candidate' -or $manifest.mode -cne 'synthetic-live-acceptance-candidate' -or
+if ($manifest.version -cne '0.0.14-k04-candidate-r2' -or $manifest.mode -cne 'synthetic-live-acceptance-candidate' -or
     $manifest.source_commit -cnotmatch '^[0-9a-f]{40}$' -or
     @($manifest.files.PSObject.Properties.Name).Count -ne $expected.Count) { throw 'Invalid manifest.' }
 $items = @(Get-ChildItem -LiteralPath $root -Recurse -Force)

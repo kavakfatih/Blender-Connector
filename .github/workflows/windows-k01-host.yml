@@ -221,7 +221,7 @@ jobs:
         shell: powershell
         run: |
           $root = (Resolve-Path k04-extracted).Path
-          foreach ($name in @('Verify-K04Package.ps1','Test-K04Package.ps1','Start-K04GUI.ps1','Start-K04Tunnel.ps1')) {
+          foreach ($name in @('Verify-K04Package.ps1','Test-K04Package.ps1','Start-K04GUI.ps1','Start-K04Tunnel.ps1','Clear-K04Clipboard.ps1')) {
             $tokens = $null
             $errors = $null
             [void][System.Management.Automation.Language.Parser]::ParseFile((Join-Path $root $name),[ref]$tokens,[ref]$errors)
@@ -233,10 +233,16 @@ jobs:
           if (Test-Path Env:BC_TEST_K04_EXE) { throw 'K04 temporary env leak' }
           & (Join-Path $root 'Verify-K04Package.ps1')
           Write-Host 'K04_LAUNCHER_PARSER_AND_PACKAGE_OK'
+      - name: Exercise actual clipboard clear on isolated Windows runner
+        shell: powershell
+        run: |
+          $helper = (Resolve-Path 'k04-extracted/Clear-K04Clipboard.ps1').Path
+          powershell.exe -NoProfile -STA -File 05_Tests/test_k04_clipboard.ps1 -Helper $helper
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         if: matrix.version == '5.3.1'
         with:
-          name: BlenderConnector-K04-Windows-v0.0.14-k04-candidate
+          name: BlenderConnector-K04-Windows-v0.0.14-k04-candidate-r2
           path: |
             k04-dist/*.zip
             k04-dist/*.sha256

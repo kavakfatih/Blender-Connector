@@ -7,7 +7,7 @@ import re
 import shutil
 import zipfile
 
-VERSION = "0.0.14-k04-candidate"
+VERSION = "0.0.14-k04-candidate-r2"
 ROOT = Path(__file__).resolve().parents[2]
 NAME = "BlenderConnector_K04_Windows_v" + VERSION
 ADDON = "04_Blender_Addon/blender_connector/"
@@ -17,6 +17,7 @@ FILES = (
     "Test-K04Package.ps1",
     "Start-K04GUI.ps1",
     "Start-K04Tunnel.ps1",
+    "Clear-K04Clipboard.ps1",
     "K04_TUNNEL_TEST.md",
     "04_Blender_Addon/blender_connector/__init__.py",
     "04_Blender_Addon/blender_connector/bridge.py",

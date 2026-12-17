@@ -1,5 +1,6 @@
 # BC-TEST-014 candidate. Explicit local opt-in only. No install/autostart.
 $ErrorActionPreference = 'Stop'
+if ([Threading.Thread]::CurrentThread.GetApartmentState() -ne [Threading.ApartmentState]::STA) { throw 'Use Windows PowerShell -STA.' }
 & (Join-Path $PSScriptRoot 'Verify-K04Package.ps1')
 $client = 'C:\BlenderConnector\TunnelClient\tunnel-client.exe'
 $adapter = Join-Path $PSScriptRoot 'BlenderConnectorK04Candidate.exe'
@@ -9,7 +10,7 @@ if (-not (Test-Path -LiteralPath $client -PathType Leaf) -or -not (Test-Path -Li
 # Restrict the pilot path to a simple command token (no shell quoting).
 $command = $adapter.Replace('\','/')
 if ($command -cnotmatch '^[A-Za-z]:/[A-Za-z0-9_./-]+\.exe$') {
-    throw 'Extract the pilot to C:\BlenderConnector\K04Candidate (no spaces).'
+    throw 'Extract the pilot to C:\BlenderConnector\K04CandidateR2 (no spaces).'
 }
 if (Test-Path Env:CONTROL_PLANE_API_KEY) { throw 'Use a fresh PowerShell session.' }
 foreach ($name in @('CONTROL_PLANE_API_KEY','OPENAI_API_KEY','BLENDER_CONNECTOR_PAIRING','BLENDER_CONNECTOR_K00_WRITE','BLENDER_CONNECTOR_K01_PLAN','BLENDER_CONNECTOR_K01_PAIRING','BC_K03_TEST_PAIRING','BLENDER_CONNECTOR_K04_PAIRING','BLENDER_CONNECTOR_K04_APPLY','BLENDER_CONNECTOR_TUNNEL_REINIT','BC_TEST_K04_EXE')) {
@@ -50,7 +51,7 @@ try {
             $p.token -cnotmatch '^[A-Za-z0-9_-]{43}$') { throw 'Invalid pairing.' }
     } catch { throw 'Invalid local pairing. Copy it again in Blender; do not share it in chat.' }
     finally { Remove-Variable p,names -ErrorAction SilentlyContinue }
-    try { Set-Clipboard -Value '' -ErrorAction Stop } catch { throw 'Clipboard clearance failed. Clear it and history locally, then restart the pilot.' }
+    & (Join-Path $PSScriptRoot 'Clear-K04Clipboard.ps1')
     Write-Host 'Starting foreground tunnel. Ctrl+C stops the test. Stop and revoke K04 in Blender before stopping the tunnel. Clear clipboard history.'
     $env:BLENDER_CONNECTOR_K04_APPLY = '1'
     $env:BLENDER_CONNECTOR_TUNNEL_REINIT = '1'

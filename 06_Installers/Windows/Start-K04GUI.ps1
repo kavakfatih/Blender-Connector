@@ -11,5 +11,5 @@ $version = & $blender --version
 if ($LASTEXITCODE -ne 0 -or $version[0] -notmatch '^Blender (4\.5\.0|5\.3\.1)(\s|$)') { throw 'Unsupported candidate version.' }
 $script = if ($LocalPreview) { 'k04_gui_preview.py' } else { 'k04_tunnel_gui.py' }
 Write-Host 'Dedicated factory Blender only. No user file will be opened. Start pilot and approve only locally.'
-& $blender --factory-startup --disable-autoexec --python-exit-code 1 --python (Join-Path $PSScriptRoot "05_Tests/$script")
+& $blender --factory-startup --gpu-backend opengl --disable-autoexec --python-exit-code 1 --python (Join-Path $PSScriptRoot "05_Tests/$script")
 if ($LASTEXITCODE -ne 0) { throw 'Dedicated Blender GUI exited with an error.' }
