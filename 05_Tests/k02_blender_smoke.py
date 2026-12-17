@@ -1,5 +1,6 @@
 """Actual factory headless Blender only; no tunnel, GUI, files or registration."""
 import bpy
+import json
 import sys
 import uuid
 from pathlib import Path
@@ -59,6 +60,11 @@ assert uuid.UUID(obj["bc_object_id"]).version == 4
 assert obj.get("bc_operation_id") == op
 assert len(obj.data.vertices) == 128 and len(obj.data.polygons) == 66
 assert all(abs(a*1000-b) < 0.01 for a,b in zip(obj.dimensions, [100,100,20]))
+print("K02_MEASUREMENT", json.dumps({"version":bpy.app.version_string,
+    "target_mm":[100,100,20], "world_vertex_extents_mm":result["result"]["measured_mm"],
+    "bpy_dimensions_mm":[round(a*1000,4) for a in obj.dimensions],
+    "vertices":len(obj.data.vertices),"edges":len(obj.data.edges),"faces":len(obj.data.polygons),
+    "revision":host.status()["revision"]}, sort_keys=True))
 assert host.apply(op) == result == host.operation_status(op)
 assert len(bpy.context.scene.objects) == 1
 error("single_object_limit", lambda: plan(host, "Other"))
@@ -140,6 +146,10 @@ second = host.apply(op)
 assert second["result"]["object_id"] != first_id
 assert obj["bc_object_id"] == first_id and obj.location.x > 0
 assert len(bpy.context.scene.objects) == 1
+second_obj = bpy.context.scene.objects[0]
+second_obj.data.vertices[0].co.x += 0.01
+error("wrong_scene", host.status)
+error("write_disabled", lambda: host.apply(op))
 
 # Object and mesh name namespaces are both guarded; preserve a preexisting mesh.
 host = start()

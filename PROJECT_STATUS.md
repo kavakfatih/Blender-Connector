@@ -102,3 +102,5 @@
 - K02b Windows source 123/123 PASS, including four K02 math tests (50142587082 job 154618595738); Blender/frozen pending when checked. K02c adds isolated typed apply MCP contract, response validation, no-retry handling and six source tests plus actual loopback/Blender response-loss smoke; no standalone entrypoint or live exposure. CI pending, K02 OPEN.
 
 - K02b real Windows Blender 4.5.0 and 5.3.1 PASS (50142587036 both jobs), 123 source + 6 frozen K01 tests each and actual K02A geometry marker. K00 123 source/9 frozen PASS. K02d expanded headless ownership, collision, expiry, rollback uncertainty and unauthorized TCP tests, CI pending. K02 overall OPEN; no live exposure or K03 package.
+
+- K02c dual-version real headless geometry and TCP response-loss PASS (50143067316, both jobs; 129 source/6 frozen K01 each), K00 129/9 PASS. K02e final hardening candidate: bounded signature checks, committed reply consistency, corrected tool descriptions, explicit measurement log and mesh-tamper regression. K02d/e evidence pending. No live tool or package; K02 remains OPEN.

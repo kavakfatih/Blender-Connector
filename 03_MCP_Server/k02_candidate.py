@@ -3,6 +3,7 @@
 Only an explicitly injected K02Client can enable this candidate in test code.
 The existing K01 entrypoint never imports this module.
 """
+import copy
 import math
 from write_client import WriteClient, ClientError, uid, rev
 from write_adapter import Adapter, tool, ID
@@ -108,5 +109,14 @@ class K02Adapter(Adapter):
             if req.get("method") == "initialize":
                 out["result"]["serverInfo"] = {"name": "blender-connector-k02-offline", "version": "0.0.13-k02-dev"}
             elif req.get("method") == "tools/list" and self.client is not None:
-                out["result"]["tools"].append(APPLY)
+                items = copy.deepcopy(out["result"]["tools"] + [APPLY])
+                descriptions = {
+                    "blender_write_status": "Read the isolated synthetic K02 context and revision.",
+                    "blender_plan_create_cylinder": "Create a pending cylinder plan; no geometry until separate locally approved apply.",
+                    "blender_operation_status": "Read operation state and measured result if applied; reconcile uncertain replies.",
+                }
+                for item in items:
+                    if item["name"] in descriptions:
+                        item["description"] = descriptions[item["name"]]
+                out["result"]["tools"] = items
         return out

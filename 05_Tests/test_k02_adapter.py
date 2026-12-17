@@ -50,6 +50,8 @@ class K02AdapterTests(unittest.TestCase):
         a = self.adapter(Fake())
         tools = {t["name"]:t for t in a.response(req("tools/list"))["result"]["tools"]}
         self.assertEqual(len(tools), 4)
+        self.assertNotIn("geometry disabled", tools["blender_write_status"]["description"])
+        self.assertIn("measured result", tools["blender_operation_status"]["description"])
         self.assertNotIn("blender_approve", tools)
         self.assertFalse(tools["blender_apply_operation"]["annotations"]["readOnlyHint"])
         self.assertFalse(tools["blender_apply_operation"]["annotations"]["idempotentHint"])

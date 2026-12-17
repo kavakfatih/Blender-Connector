@@ -125,3 +125,5 @@
 - K02c unreleased: offline typed apply candidate with strict result validation, loss-of-response reconciliation, conservative annotations; K01 three-tool runtime unchanged. New CI pending.
 
 - K02d unreleased: preserve rollback ownership and verify removal; expanded actual headless negative cases. K02b dual-version actual geometry proof recorded; K02d CI pending.
+
+- K02e: bounded ownership checks, stable committed response, offline tool descriptions, explicit measured log and vertex tamper test. K02c actual TCP response-loss proof recorded; final CI pending.

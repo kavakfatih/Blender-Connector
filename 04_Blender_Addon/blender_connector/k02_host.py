@@ -93,7 +93,7 @@ class K02Host(PilotHost):
         try:
             window = self._window()
             scene = window.scene
-            children = list(scene.collection.children)
+            children = scene.collection.children
             safe = (window.as_pointer() == wp and scene.as_pointer() == sp
                     and self.bpy.context.scene.as_pointer() == sp
                     and len(children) == 1 and children[0].as_pointer() == cp
@@ -103,7 +103,7 @@ class K02Host(PilotHost):
                     and scene.unit_settings.system == "METRIC"
                     and scene.unit_settings.scale_length == 1.0)
             if safe:
-                objects = list(children[0].objects)
+                objects = children[0].objects
                 if self._owned is None:
                     safe = not objects and not len(scene.objects)
                 else:
@@ -117,8 +117,12 @@ class K02Host(PilotHost):
                             and not len(obj.constraints) and obj.animation_data is None
                             and obj.data.animation_data is None and obj.data.shape_keys is None
                             and not len(obj.data.materials)
+                            and len(obj.data.vertices) == 2 * SEGMENTS
+                            and len(obj.data.edges) == 3 * SEGMENTS
+                            and len(obj.data.polygons) == SEGMENTS + 2
+                            and len(obj.data.loops) == 6 * SEGMENTS
                             and mesh_signature(obj) == self._signature)
-        except (GateError, AttributeError, ReferenceError, RuntimeError):
+        except Exception:
             safe = False
         if not safe:
             self.revoke_local()
@@ -152,7 +156,7 @@ class K02Host(PilotHost):
                        for i in range(4) for j in range(4))):
             fail("geometry_invalid")
         mesh = obj.data
-        if (len(mesh.edges) != 3 * SEGMENTS
+        if (len(mesh.edges) != 3 * SEGMENTS or len(mesh.loops) != 6 * SEGMENTS
                 or [tuple(p.vertices) for p in mesh.polygons] != faces):
             fail("geometry_invalid")
         return measure_vertices([tuple(obj.matrix_world @ v.co) for v in mesh.vertices], payload)
@@ -218,9 +222,10 @@ class K02Host(PilotHost):
             self._revision = 1
             result = {"operation_id": operation_id, "object_id": obj["bc_object_id"],
                       "name": name, "measured_mm": measured, "revision": 1}
+            view_result = dict(result, measured_mm=list(measured))
             context = self._context()
             self._budget(deadline)
-            self.gate.finish_local(context, operation_id, True)
+            settled = self.gate.finish_local(context, operation_id, True)
             self._result = result
         except Exception as exc:
             self._owned = self._signature = None
@@ -239,4 +244,7 @@ class K02Host(PilotHost):
                 self.revoke_local()
             # All failed claimed operations remain terminal/locked; never retry.
             fail(code if rolled_back else "outcome_unknown")
-        return self.operation_status(operation_id)
+        # The transaction is already settled. Do not perform a new context
+        # check that could misreport a just-committed operation as disabled.
+        settled["result"] = view_result
+        return settled
