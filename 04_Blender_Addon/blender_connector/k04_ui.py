@@ -64,12 +64,6 @@ class LocalRuntime:
         self.transport.require_active()
         return self.host.pending_local()
 
-    def approve(self, session, operation, fingerprint):
-        self.transport.require_active()
-        if session != self.host.session:
-            raise GateError("wrong_scene")
-        return self.host.approve_local(operation, fingerprint)
-
     def approve_preview(self, session, operation, fingerprint, preview):
         self.transport.require_active()
         current = self.host.pending_local()
@@ -166,8 +160,7 @@ class BC_K04_OT_approve(bpy.types.Operator):
 
     def invoke(self, context, event):
         try:
-            plan = _runtime.pending()
-            result = _runtime.host.result_local() if _runtime else None
+            plan = _runtime.pending() if _runtime else None
             if not plan or plan["state"] != "pending":
                 return {"CANCELLED"}
             self.session = _runtime.host.session
@@ -248,6 +241,7 @@ class BC_K04_PT_panel(bpy.types.Panel):
         layout.label(text="Session: max 15 min | approval: 60 sec")
         try:
             plan = _runtime.pending()
+            result = _runtime.host.result_local()
         except Exception:
             layout.label(text="Context invalid; revoking", icon="ERROR")
             return

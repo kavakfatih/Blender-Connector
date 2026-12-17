@@ -137,3 +137,5 @@
 - K03 Windows headless package PASS at 376d2bc, verified artifact and hashes recorded; test-only macOS loopback timing correction pending CI. K04 live acceptance NOT RUN.
 
 - K04a unreleased: dedicated GUI-capable pilot and exact local preview confirmation, lifecycle candidate; headless test pending, no live exposure.
+
+- K04b: correct panel result rendering and add fixed local GUI preview harness; no GUI/live acceptance yet.
