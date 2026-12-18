@@ -25,3 +25,21 @@ The real Blender smoke constructs eight pristine objects using the accepted offl
 ## Acceptance
 
 Source tests and dual Blender host smoke candidate added. Await CI on pinned source. Required markers K06E_BLENDER_APPEARANCE_OK and K06E_BLENDER_CLEANUP_OK on both versions. Next K06e2: extend owned-state digest and bounded aggregate evaluated complexity, explicit per-operation preview approval, claim/settlement and decorated-object eligibility without weakening K06d. K06f recovery and K06g package/live gates remain separate. No main merge.
+
+
+## K06e1 offline validation — PASS
+
+Pinned source 47d2b2179c79dd8dbdb05241441d2218e5cbaff0. General push run 50382760762 completed all three platforms: Windows job 155439674174, Ubuntu job 155439674379, macOS job 155439674455 each raw log confirms 210/210 OK. K00 run 50382760739 SUCCESS. Full dual Windows host run 50382760889 both jobs SUCCESS, Blender 4.5.0 job 155439675265 and 5.3.1 job 155439674697; all prior host regressions passed. Both raw logs report K06E_BLENDER_APPEARANCE_OK and K06E_BLENDER_CLEANUP_OK. Eight fixture metric records are exactly equal between versions (dimensions, vertices, faces and signed volume). No new operation executed on the user's computer. PR source run Windows/Ubuntu passed; its separate macOS job was queued, while push macOS source acceptance is complete.
+
+| Operation | Base solid / parameters | Evaluated vertices | Evaluated faces | Local extents (mm) | Volume (mm³) |
+|---|---|---:|---:|---|---:|
+| Material | Box | 8 | 6 | 20 × 30 × 40 | 23999.9984 |
+| Bevel | Box / 1 mm / 1 segment | 24 | 26 | 20 × 30 × 40 | 23825.3317 |
+| Bevel | Box / 1.5 mm / 2 segments | 56 | 54 | 20 × 30 × 40 | 23770.5016 |
+| Bevel | Box / 2 mm / 4 segments | 152 | 150 | 20 × 30 × 40 | 23674.3837 |
+| Triangulate | Box | 8 | 12 | 20 × 30 × 40 | 23999.9984 |
+| Triangulate | Cylinder | 128 | 252 | 100 × 100 × 20 | 156827.4226 |
+| Triangulate | UV sphere | 482 | 960 | 35 × 35 × 35 | 22091.0319 |
+| Triangulate | Cone | 65 | 126 | 50 × 50 × 40 | 26137.9038 |
+
+Volume is measured on the tessellated Blender mesh, not the theoretical continuous cylinder/sphere/cone. Bevel width and segment values were varied together, not an isolated experiment controlling one variable. Signed volume, fixed properties and immutable base mesh were verified by the fixture. This is K06e1 parity acceptance only, not K06e2 approved execution or overall K06e gate completion. K06d prior macOS source job 155434333348 also completed 198/198 SUCCESS after its initial queue.

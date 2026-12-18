@@ -47,3 +47,5 @@ K06d pure ledger source gate PASS at 877858f (198 source tests; all prior host r
 
 
 K06e1 candidate: offline typed assign_material, add_bevel and add_triangulate planner, pristine K06b mesh proof, evaluated geometry verification and real dual-version Blender fixture. No new operation ledger/executor integration; K06e2 required. See PHASE_05K_K06E_APPEARANCE.md.
+
+- K06e1 offline planner and Blender parity PASS at 47d2b21: 210/210 Windows/Ubuntu/macOS source; dual host 50382760889 all prior regressions and eight appearance metrics identical in 4.5.0/5.3.1. K06d macOS 198/198 confirmed after queue. K06e2 approval/ledger/executor integration pending, no MCP, no main merge.
