@@ -42,3 +42,5 @@ K06d offline sequential ledger candidate added; tests pending. One-shot local ap
 
 
 K06d pure ledger source gate PASS at 877858f (198 source tests; all prior host regressions green). New private real-Blender isolated batch host candidate now derives owned geometry and context, binds creation UUIDs and verifies actual transformed vertices; dual-version smoke pending. K06f recovery and K06g live package remain gated. No MCP exposure.
+
+- K06d Windows offline host PASS at ab369a3; run 50381251166 both Blender versions and all prior host regressions success, three K06d markers each. 198 Windows/Ubuntu source tests, fresh macOS source queued. See PHASE_05K_K06D_BATCH_LEDGER.md for measured geometry, failure semantics and limitations. No runtime MCP, no main merge.

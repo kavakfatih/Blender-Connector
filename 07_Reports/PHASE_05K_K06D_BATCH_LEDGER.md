@@ -1,6 +1,6 @@
 # K06d — Offline bounded multi-operation ledger
 
-Status: offline ledger source PASS at 877858f; isolated real-Blender host candidate pending dual-version CI. 18 December 2026 (TR).
+Status: offline ledger source PASS at 877858f; isolated real-Blender host Windows offline PASS at ab369a3; fresh macOS source check queued. 18 December 2026 (TR).
 
 The ledger coordinates one batch per local session, with at most eight sequential steps, eight total owned objects, 2048 total vertices and 2048 total faces. These are deliberately conservative pilot limits, not production limits. It accepts only the K06a primitive and K06c transform schemas. Transform object revision is distinct from the scene/collection revision. In the ledger alone no creation-to-transform reference resolution is implemented; the isolated host below binds a created object's UUID to its creation operation UUID.
 
@@ -25,3 +25,21 @@ New offline_batch_host.py is deliberately unregistered, unsaved background-only,
 Before approval, the host predicts canonical float32 Blender coordinates and channels, binds modeled state and geometric preview to one-shot approval, re-reads context before claim, and reads actual mesh topology and transforms after apply. The preview measures mesh-vertex world extents, not the conservative rotated bounding box for non-box solids; every resulting world vertex is checked at 0.01 mm tolerance. Exact state digest covers modeled geometry/topology/names/revisions/transforms, not every Blender property. Unexpected float storage boundary failures are rejected. No-op transforms still increment revisions. Context drift before claim blocks subsequent writes; failed or ambiguous apply locks process-local host creation/execution, preserves unknown evidence and skips subsequent steps. The five-second apply budget is detected after the synchronous operation, not a hard interrupt. No automatic compensation, persistent crash recovery, live approval UI or actual transport response-loss handling; K06f remains required. Test-only fault injection simulates write followed by missing completion, not an actual network failure. Cleanup is explicitly test harness only.
 
 Headless CI candidate exercises eight ordered operations covering four primitives and translation/rotation/scale, exact replay rejection, name collision, stale pre-claim state, foreign members, synthetic post-write failure and no rearm; compares factory objects and cleanup. Evidence markers K06D_BLENDER_BATCH_OK, K06D_BLENDER_FAULT_LOCK_OK, K06D_BLENDER_CLEANUP_OK must be seen in both pinned Blender versions before offline acceptance.
+
+
+## K06d Windows offline host acceptance — PASS
+
+Pinned source ab369a31d42180e3455a7c5b225d1b27bb94a0a1. Dual Windows host run 50381251166 completed SUCCESS for both Blender 4.5.0 (job 155434291940) and 5.3.1 (job 155434292473), including all prior host regressions. Both raw logs confirm K06D_BLENDER_BATCH_OK, K06D_BLENDER_FAULT_LOCK_OK and K06D_BLENDER_CLEANUP_OK. Windows and Ubuntu general push jobs 155434292358 and 155434292971 each report 198/198 tests OK; K00 run 50381251256 successful. PR run 50381262680 Windows/Ubuntu successful; macOS job 155434333348 queued at evidence capture: fresh macOS source run not yet accepted. No live MCP or local user-machine execution.
+
+| Operation | Measured world dimensions in mm, both versions |
+|---|---|
+| Box | 20.0000 × 30.0000 × 40.0000 |
+| Cylinder | 100.0000 × 100.0000 × 20.0000 |
+| Cone | 50.0000 × 50.0000 × 40.0000 |
+| UV sphere | 35.0000 × 35.0000 × 35.0000 |
+| Translated box | 20.0000 × 30.0000 × 40.0000 |
+| Rotated cylinder | 100.3694 × 90.8988 × 77.6050 |
+| Scaled box | 30.0000 × 22.5000 × 40.0000 |
+| Rotated UV sphere | 34.9057 × 34.8046 × 34.8791 |
+
+Fault fixture: post-write failure leaves the attempted operation outcome_unknown and next step skipped; replay and new host are refused. Cleanup markers prove only test-harness cleanup, not a host rollback implementation. Exact float32 boundary inputs may be conservatively rejected (e.g. Euler ±360 degree storage rounding); harden this at the next offline gate. The 5-second deadline is not a hard interrupt. K06e remains offline; K06f recovery and K06g package/live authorization required. No main merge.

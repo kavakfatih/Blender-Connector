@@ -175,3 +175,5 @@ Pinned source 2ea3c73. PR run 50173240643 Windows/Ubuntu/macOS jobs all SUCCESS;
 K06d offline sequential ledger candidate added; tests pending. One-shot local approval per step, bounded collection-state contract, terminal partial/unknown semantics, no actual mutation or MCP exposure. See PHASE_05K_K06D_BATCH_LEDGER.md.
 
 - K06d isolated Blender batch host candidate: stable creation UUID, exact modeled-state pre/post digest, per-step approval, actual world-vertex readback, exclusive collection ownership and fail-closed unknown outcome. Ledger CI at 877858f all green; new smoke pending. No transport or recovery exposure.
+
+- K06d Windows offline host PASS at ab369a3; run 50381251166 both Blender versions and all prior host regressions success, three K06d markers each. 198 Windows/Ubuntu source tests, fresh macOS source queued. See PHASE_05K_K06D_BATCH_LEDGER.md for measured geometry, failure semantics and limitations. No runtime MCP, no main merge.
