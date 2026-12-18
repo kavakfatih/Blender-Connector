@@ -1,0 +1,307 @@
+name: Windows K01 Blender host
+on:
+  push:
+    branches: [phase-05k-controlled-modeling]
+    paths:
+      - ".github/workflows/windows-k01-host.yml"
+      - "04_Blender_Addon/**"
+      - "03_MCP_Server/**"
+      - "05_Tests/**"
+      - "06_Installers/Windows/Start-K01Tunnel.ps1"
+      - "06_Installers/Windows/*K03*"
+      - "06_Installers/Windows/package_k03.py"
+      - "06_Installers/Windows/*K04*"
+      - "06_Installers/Windows/package_k04.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  blender-host:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: '4.5.0'
+            series: '4.5'
+          - version: '5.3.1'
+            series: '5.3'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - run: python -m unittest discover -s 05_Tests -v
+      - run: python -m pip install pyinstaller==6.16.0
+      - run: python -m PyInstaller --noconfirm --onefile --console --name BlenderConnectorK01 03_MCP_Server/write_adapter.py
+      - name: Frozen adapter regression
+        shell: pwsh
+        run: |
+          $env:BC_TEST_K01_EXE = (Resolve-Path dist/BlenderConnectorK01.exe).Path
+          python -m unittest discover -s 05_Tests -p test_k01_adapter.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Validate launcher syntax
+        shell: powershell
+        run: |
+          $tokens = $null
+          $errors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path '06_Installers/Windows/Start-K01Tunnel.ps1').Path,
+            [ref]$tokens, [ref]$errors)
+          if ($errors.Count -ne 0) { throw 'Invalid launcher syntax' }
+      - name: Download pinned Blender Windows release and check official checksum
+        shell: pwsh
+        run: |
+          $version = '${{ matrix.version }}'
+          $base = 'https://download.blender.org/release/Blender${{ matrix.series }}'
+          $file = "blender-$version-windows-x64.zip"
+          Invoke-WebRequest "$base/$file" -OutFile $file
+          Invoke-WebRequest "$base/blender-$version.sha256" -OutFile checksums
+          $pattern = '^([0-9a-fA-F]{64})\s+\*?' + [regex]::Escape($file) + '$'
+          $lines = @(Get-Content checksums | Where-Object { $_ -match $pattern })
+          if ($lines.Count -ne 1 -or $lines[0] -notmatch $pattern) { throw 'Missing unique official checksum' }
+          $expected = $Matches[1]
+          if ((Get-FileHash $file -Algorithm SHA256).Hash -ne $expected) { throw 'Checksum mismatch' }
+          Expand-Archive $file -DestinationPath blender-runtime
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          $actual = & $exe[0].FullName --version
+          if ($LASTEXITCODE -ne 0 -or $actual[0] -notmatch ('^Blender ' + [regex]::Escape($version) + '(\s|$)')) { throw 'Unexpected Blender version' }
+      - name: Run real headless Blender host smoke (no geometry)
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k01_blender_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run real Blender TCP and lifecycle candidate smoke
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k01_lifecycle_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run real Blender stdio MCP v2 chain and legacy rejection
+        shell: pwsh
+        run: |
+          $env:BC_TEST_PYTHON = (Get-Command python).Source
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k01_mcp_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify actual Blender save and load events (temporary synthetic file)
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k01_event_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Exercise actual undo and redo operators where headless context supports them
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k01_undo_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run frozen adapter against real Blender
+        shell: pwsh
+        run: |
+          $env:BC_TEST_K01_EXE = (Resolve-Path dist/BlenderConnectorK01.exe).Path
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k01_mcp_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run offline K02 real Blender geometry smoke
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k02_blender_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Validate K06c transform planner against Blender XYZ transforms
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k06c_transform_blender_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Validate K06f1 verified recovery and local replay
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k06f_recovery_blender_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k06f_recovery_blender_smoke.py -- inverse_failure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Validate K06e2 approved mixed appearance batch
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k06e2_appearance_batch_blender_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Validate K06e1 offline appearance and evaluated meshes
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k06e_appearance_blender_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Validate K06d offline owned batch in real Blender
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k06d_batch_blender_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Validate K06b primitive meshes in Blender Python
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k06b_geometry_blender_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Validate K06a typed registry under Blender Python
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k06a_registry_blender_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run offline K02 typed MCP and real TCP response-loss smoke
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k02_mcp_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build isolated K03 Windows test EXE
+        run: python -m PyInstaller --noconfirm --onefile --console --name BlenderConnectorK03Test 03_MCP_Server/k03_test_adapter.py
+      - name: K03 frozen entrypoint regression
+        shell: pwsh
+        run: |
+          $env:BC_TEST_K03_EXE = (Resolve-Path dist/BlenderConnectorK03Test.exe).Path
+          python -m unittest discover -s 05_Tests -p test_k03_entrypoint.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: K03 external source stdio with real Blender
+        shell: pwsh
+        run: |
+          $env:BC_TEST_PYTHON = (Get-Command python).Source
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k03_blender_stdio_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build and verify K03 headless-only bundle
+        shell: pwsh
+        run: |
+          python 06_Installers/Windows/package_k03.py --exe dist/BlenderConnectorK03Test.exe --out k03-dist --commit $env:GITHUB_SHA --extract k03-extracted
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Validate and execute extracted K03 launcher with Windows PowerShell
+        shell: powershell
+        run: |
+          $script = (Resolve-Path 'k03-extracted/Test-K03Package.ps1').Path
+          $tokens = $null
+          $errors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile($script,[ref]$tokens,[ref]$errors)
+          if ($errors.Count -ne 0) { throw 'Invalid K03 launcher syntax' }
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          # Negative checks run against the extracted package, before Blender.
+          $tamper = Join-Path (Split-Path $script) 'unexpected.txt'
+          Set-Content -LiteralPath $tamper -Value 'synthetic'
+          $rejected = $false
+          try { & $script -BlenderExe $exe[0].FullName } catch {
+            if ($_.Exception.Message -ne 'Unexpected package file.') { throw }
+            $rejected = $true
+          } finally { Remove-Item -LiteralPath $tamper }
+          if (-not $rejected) { throw 'Unexpected file accepted' }
+          $env:CONTROL_PLANE_API_KEY = 'synthetic-not-a-key'
+          $rejected = $false
+          try { & $script -BlenderExe $exe[0].FullName } catch {
+            if ($_.Exception.Message -ne 'Use a fresh PowerShell session without connector or runtime credentials.') { throw }
+            $rejected = $true
+          } finally { Remove-Item Env:CONTROL_PLANE_API_KEY }
+          if (-not $rejected) { throw 'Inherited credential accepted' }
+          Write-Host 'K03_LAUNCHER_NEGATIVES_OK'
+          & $script -BlenderExe $exe[0].FullName
+          if (Test-Path Env:BC_TEST_K03_EXE) { throw 'Temporary environment leak' }
+          # The extracted package must be unchanged after running both smokes.
+          & $script -BlenderExe $exe[0].FullName
+          if (Test-Path Env:BC_TEST_K03_EXE) { throw 'Temporary environment leak' }
+          Write-Host 'K03_REPEAT_LAUNCHER_OK'
+      - name: Run actual K04 lifecycle candidate (headless only)
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k04_lifecycle_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build independent K04 candidate EXE
+        run: python -m PyInstaller --noconfirm --onefile --console --name BlenderConnectorK04Candidate 03_MCP_Server/k04_adapter.py
+      - name: K04 frozen entrypoint regression
+        shell: pwsh
+        run: |
+          $env:BC_TEST_K04_EXE = (Resolve-Path dist/BlenderConnectorK04Candidate.exe).Path
+          python -m unittest discover -s 05_Tests -p test_k04_entrypoint.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run actual K04 source and frozen stdio v4 candidate
+        shell: pwsh
+        run: |
+          $env:BC_TEST_PYTHON = (Get-Command python).Source
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k04_stdio_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:BC_TEST_K04_EXE = (Resolve-Path dist/BlenderConnectorK04Candidate.exe).Path
+          & $exe[0].FullName --background --factory-startup --disable-autoexec --python-exit-code 1 --python 05_Tests/k04_stdio_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build and verify distinct K04 candidate bundle
+        shell: pwsh
+        run: |
+          python 06_Installers/Windows/package_k04.py --exe dist/BlenderConnectorK04Candidate.exe --out k04-dist --commit $env:GITHUB_SHA --extract k04-extracted
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify K04 PowerShell syntax and extracted package without tunnel
+        shell: powershell
+        run: |
+          $root = (Resolve-Path k04-extracted).Path
+          foreach ($name in @('Verify-K04Package.ps1','Test-K04Package.ps1','Start-K04GUI.ps1','Start-K04Tunnel.ps1','Clear-K04Clipboard.ps1')) {
+            $tokens = $null
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile((Join-Path $root $name),[ref]$tokens,[ref]$errors)
+            if ($errors.Count -ne 0) { throw 'K04 PowerShell syntax invalid' }
+          }
+          $exe = @(Get-ChildItem blender-runtime -Filter blender.exe -Recurse)
+          if ($exe.Count -ne 1) { throw 'Expected exactly one Blender executable' }
+          & (Join-Path $root 'Test-K04Package.ps1') -BlenderExe $exe[0].FullName
+          if (Test-Path Env:BC_TEST_K04_EXE) { throw 'K04 temporary env leak' }
+          & (Join-Path $root 'Verify-K04Package.ps1')
+          Write-Host 'K04_LAUNCHER_PARSER_AND_PACKAGE_OK'
+      - name: Exercise actual clipboard clear on isolated Windows runner
+        shell: powershell
+        run: |
+          $helper = (Resolve-Path 'k04-extracted/Clear-K04Clipboard.ps1').Path
+          powershell.exe -NoProfile -STA -File 05_Tests/test_k04_clipboard.ps1 -Helper $helper
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: matrix.version == '5.3.1'
+        with:
+          name: BlenderConnector-K04-Windows-v0.0.14-k04-candidate-r2
+          path: |
+            k04-dist/*.zip
+            k04-dist/*.sha256
+          if-no-files-found: error

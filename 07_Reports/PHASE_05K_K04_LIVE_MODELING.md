@@ -1,0 +1,57 @@
+# K04a — GUI-capable synthetic candidate (OPEN)
+
+2026-12-17. K03 Windows headless package accepted at 376d2bc. Separate K04Host and local UI, explicit factory-startup/no-autoexec flags, unsaved dedicated scene, no auto registration/start. K02 remains background-only; K01 names and entrypoints unchanged. Local dialog captures exact preview/session/hash and rejects direct EXEC; cancel revokes session; local frame button only. Lifecycle includes stop, context validation, save/undo/redo pre, scene subscription, and permanent disarm on load until fresh process. No live pairing, adapter, launcher, plugin registration or GUI test yet. Actual headless lifecycle test exercises registration, direct operator refusal, preview tamper, geometry/replay, old bridge refusal, stop/switch and real temporary save/load events. New CI pending; headless test is not genuine GUI approval evidence. K03 artifact retained; same version no longer republished in this workflow. Rollback revert K04a commit. No main merge.
+
+## K04b UI review / local GUI preview harness
+
+Source inspection found result_local accidentally assigned in approval invoke instead of panel draw (undefined result in panel). Corrected before human GUI use and removed unused less-specific trusted approval helper. Added source-only fixed local GUI preview harness: explicit factory launch, local start/plan/approval/apply, no pairing or live tunnel. Its existence is not GUI execution evidence. K04a CI still pending at authoring. K04b CI pending. Revert K04b for rollback.
+
+## K04c isolated stdio/protocol candidate
+
+Add explicit K04 opt-in environment and distinct v4 request path/response marker/pairing; K01/K03 v2 defaults unchanged, no downgrade. K04 adapter defaults disabled, refuses inherited legacy pairing/opt-in, strips API keys, reinit only with enabled client and explicit flag. New six source/frozen tests; actual headless K04 lifecycle + external source/frozen stdio smoke including legacy v2 rejection, unauthorized apply, local trusted preview approval, actual response-loss and replay. No GUI pairing/launcher/package or live plugin registration yet. CI pending. Rollback revert K04c.
+
+## K04a evidence / K04d package candidate
+
+K04a 2db8de8: Windows matrix 50147265411 jobs 154635156886 (4.5.0) and 154635156564 (5.3.1) both SUCCESS; 140 source tests, 6 K01/5 K03 frozen repeats, K03 extracted verification and actual K04A_REAL_BLENDER_LIFECYCLE_OK both versions. K04a panel draw defect corrected in K04b; this headless evidence is not actual GUI rendering. K04d adds separately versioned K04 candidate ZIP, exact allowlist and hashes, 6 dummy package tests, local GUI/preview and explicit candidate tunnel launcher, syntax checks and actual extracted frozen/headless CI. Live tunnel and GUI launcher NOT executed by CI; only explicit human authorization can run them. Prior R2/K03 artifacts untouched. No plugin registration or secret changes, no main merge. K04c/d CI pending. Revert K04d for rollback.
+
+## K04c verification, K04d interim results
+
+K04c 84bff626: Windows run 50147748090 jobs 154636855392 (4.5.0) and 154636857036 (5.3.1) both SUCCESS. Both logs show 146 source tests, 6 K01 / 5 K03 / 6 new K04 frozen entrypoint tests and actual K04A lifecycle marker; K04C_REAL_BLENDER_STDIO_V4_OK twice on each version (source and frozen). Thus actual headless legacy protocol rejection, local trusted preview approval, unauthorized apply rejection, response loss and replay passed on both. This is not actual human GUI or live tunnel evidence. K04d a57990ec general Windows/Ubuntu jobs successful; Windows job 154638288438 confirms 152 source tests; K00 50148157155 job 154638288014 152 source/9 frozen PASS. K04d dual-version package/launcher workflow 50148157214 pending at this check; do not use the candidate before package verification and explicit local acceptance. macOS general queued. No main merge.
+
+## K04d Windows candidate verification — PASS (automated only)
+
+Pinned executable source a57990ec96d09878b4f8aec0ec1602ca17dcf6dd. Windows matrix [50148157214](https://github.com/kavakfatih/Blender-Connector/actions/runs/50148157214), jobs 154638287587 (4.5.0) and 154638287942 (5.3.1) completed SUCCESS. Both logs confirm 152 source tests, 6 K01 / 5 K03 / 6 K04 frozen tests, real Blender lifecycle and source/frozen v4 markers, extracted package frozen verification, manifest recheck and PowerShell parser success. K00 152 source/9 frozen PASS; general Windows/Ubuntu PASS; macOS queued at check. No actual GUI or live tunnel was launched by CI.
+
+Artifact [17159946700](https://github.com/kavakfatih/Blender-Connector/actions/runs/50148157214/artifacts/17159946700), BlenderConnector-K04-Windows-v0.0.14-k04-candidate, 8,005,845 bytes, not expired. Outer SHA-256 f8ba39359730d5e6688c6b05f5b4a9e7cb88612b3377e7a78576cae0bac621f5; inner ZIP SHA-256 cc889d116e4c7c17b7c97b33c520f5bc68cdaea0323e6de939c7213998a4ae49 from the published 5.3.1 job. Local download, hash check, GUI cancel/approve/apply and live acceptance remain NOT RUN. Next BC-TEST-014 local preview gate first, no live tunnel before local GUI PASS and explicit permission. Do not send keys or pairing. Keep R2 and K03; no merge or registration change. K04 remains OPEN.
+
+## BC-TEST-014 local GUI preview — functional evidence (2026-12-17)
+
+User PowerShell transcript confirms outer/inner ZIP hash checks and local manifest `K04_PACKAGE_FILES_OK a57990ec96d09878b4f8aec0ec1602ca17dcf6dd`. GUI on Windows Blender 5.3.1 initially reported unavailable Vulkan device; user reports manual OpenGL resolves it. Use explicit `--gpu-backend opengl` for dedicated GUI invocation, without modifying the verified package. Screenshots show loaded Connector panel in original factory scene, empty `BC_K04_Pilot` with start button restored after requested cancellation flow, and fresh `BC_K04_Pilot.001` with visible cylinder, `Applied: BC_K04_GUI_Cylinder`, `Measured mm: 100.0 x 100.0 x 20.0`, and `Local synthetic test applied`. Functional local preview positive and cancellation end-state PASS based on user-provided evidence; exact cancellation click, original scene preservation and final stop/close not independently observed. No tunnel or remote apply proven yet. Stop/revoke and close unsaved before a fresh dedicated live GUI. Live gate still requires explicit user consent; no secret collection, no package modification or merge.
+
+## K04 R2 — Windows PowerShell 5.1 clipboard defect (2026-12-17)
+
+Actual BC-TEST-014 live start stopped before tunnel launch after valid pairing format and explicit local consent. User reproduced `Set-Clipboard -Value '' -ErrorAction Stop` raising ArgumentNullException (text). This is an empty-string API issue on this PowerShell host, not evidence of failed authentication. Current clipboard may still contain pairing until cleared; revoke the pilot and clear clipboard/history. R2 replaces empty-string Set-Clipboard with STA Windows Forms Clipboard.Clear(), verifies empty format list, bounded three attempts, fails closed before tunnel launch. Adds synthetic real clipboard CI test, package allowlist/manifest update, distinct R2 artifact name, GUI OpenGL default. Adapter/protocol and prior artifacts unchanged. CI and local R2 acceptance pending. No main merge; rollback by retaining original verified package for offline use only (original launcher defect remains).
+
+## K04 R2 automated verification PASS (2026-12-17)
+
+Pinned ba471aa697ca85564accfbd9bdd32cc67d900c18, run 50152547179 jobs 154653783564 (4.5.0) and 154653784167 (5.3.1) SUCCESS. Actual logs show 152 source tests, 6/5/6 frozen K01/K03/K04 tests, real headless lifecycle/source/frozen/extracted v4, launcher parser/manifest recheck, and two actual clipboard clear calls plus K04_CLIPBOARD_SYNTHETIC_TEST_OK on each Windows runner. K00 152/9 PASS, general Windows/Ubuntu PASS, macOS queued. Artifact 17160624742 (8,006,552 bytes, not expired), outer SHA-256 0fc3073bea1a22ab680c8905214e90314bf6a66cf5f206a5914d08c72aa21359, published inner ZIP SHA-256 b936dd0d50e83828267353f827ca66a9e6877ef005d9c2f72a56e02a6a767659. User reported Forms Clear returned without error but ContainsText separately threw ExternalException; sync disabled by user. Local R2 exact helper and package verification remain pending, as does live acceptance. CI evidence does not prove user's clipboard works. Keep original package untouched; fresh R2 directory, run helper before reentering credentials. No merge.
+
+## BC-TEST-014 / K04 Windows live technical acceptance — PASS
+
+2026-12-17, Windows Blender 5.3.1, R2 bundle pinned ba471aa697ca85564accfbd9bdd32cc67d900c18. User transcript confirms outer/inner hashes, exact manifest source, and local K04_CLIPBOARD_CLEARED. User disabled clipboard sync and explicitly consented to synthetic live pilot. Tunnel Client 0.0.23 reported process started; normal Chat actual MCP status independently confirmed connection. Catalog initially cached K01 three tools; user refreshed it and all four K04 tools were discovered. No Adam, Codex, Work or simulated calls used for live geometry.
+
+| Gate | Actual evidence | Result |
+|---|---|---|
+| Local GUI | Earlier cancellation end-state and local synthetic cylinder screenshot | PASS (functional evidence) |
+| Remote status | Fresh synthetic revision 0 | PASS |
+| Remote plan | BC_K04_LIVE_Cylinder, diameter 100 mm, height 20 mm, pending | PASS |
+| Unapproved apply | Actual MCP error approval_required | PASS |
+| Local approval | User confirmed; actual operation status approved | PASS |
+| Remote apply | Actual applied response, measured [100.0,100.0,20.0] mm, result revision 1 | PASS |
+| Readback | Separate operation status applied with same result; scene revision 1 | PASS |
+| Visual | User screenshot shows cylinder and matching measured mm in K04 tunnel acceptance GUI | PASS |
+| Replay | Same operation returned same object ID and measurement, scene revision remained 1 | PASS |
+| Revocation | Actual status and operation read unavailable, apply outcome_unknown; no successful remote mutation response | PASS (functional denial) |
+| Shutdown | User PowerShell: all four credential/opt-in variables False, named tunnel and adapter processes absent, loopback /readyz connection refused/unreachable | PASS (reported technical evidence) |
+
+No raw session/scene/operation/object IDs, secrets, tunnel ID or screenshots committed. Replay evidence is actual same ID/revision and host ownership checks, not an independent remote object enumeration. Outcome_unknown after revoked apply is conservative uncertainty, not proof of a new mutation or a settled response. Earlier headless regressions independently verified exact single-object count and preservation. Local clipboard clearance verified by R2 helper; post-test clipboard history, final unsaved GUI closure and separate platform approval dialog not independently observed. macOS general job 154653783180 cancelled; no Mac acceptance. Windows K04 technical live gate PASS; no production write capability, broader product release or ONAY 01–03. K05 technical shutdown subset passed; K05 still OPEN for explicit 05J rollback/read-only compatibility and remaining hygiene checks. Preserve all packages and draft PR #15. Do not restart live pilot without consent; clear clipboard history and close dedicated GUI unsaved. Next K05 rollback acceptance, then K06 separately designed typed extensions only after appropriate gate. Documentation only.
