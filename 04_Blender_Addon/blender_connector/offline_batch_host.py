@@ -130,6 +130,10 @@ class OfflineBatchHost:
             fail("ownership_violation")
         return {}
 
+    def _preview_metadata(self):
+        # Optional trusted local host policy included in the approval hash.
+        return {}
+
     def _validate_proposed(self, records):
         # Extended local host may enforce additional evaluated-mesh budgets.
         pass
@@ -271,6 +275,7 @@ class OfflineBatchHost:
                    "scale": row["scale"], "world_dimensions_mm": _world_extents(row),
                    "target_state_hash": target.state_hash,
                    "planner_hash": plan.plan_hash if plan else None}
+        preview.update(self._preview_metadata())
         preview_hash = digest(preview)
         approval_hash = self._ledger.prepare_local(operation_id, before, target, preview_hash)
         self._preview = (operation_id, row, plan, preview_hash, target)
@@ -306,6 +311,25 @@ class OfflineBatchHost:
         bpy.context.view_layer.update()
         return obj
 
+    def _verify_base_write(self, obj, row, plan, records):
+        applied = records[row["id"]]
+        if plan is not None:
+            verify_applied_snapshot(plan, _snapshot(applied, self._collection_id))
+        points = [tuple(obj.matrix_world @ v.co) for v in obj.data.vertices]
+        matrix = rotation_matrix_xyz(tuple(math.degrees(x) for x in row["rotation"]))
+        for point, co in zip(points, row["vertices"]):
+            expected = tuple(row["location"][i] + sum(
+                matrix[i][j] * co[j] * row["scale"][j] for j in range(3))
+                for i in range(3))
+            if any(abs(a - b) * 1000 > LOCATION_TOL_MM
+                   for a, b in zip(point, expected)):
+                fail("commit_mismatch")
+        measured = _extents(points)
+        predicted = _world_extents(row)
+        if any(abs(a - b) > LOCATION_TOL_MM for a, b in zip(measured, predicted)):
+            fail("commit_mismatch")
+        return measured
+
     def execute_local(self, operation_id):
         global _LOCKED
         before, _ = self._check()
@@ -331,22 +355,7 @@ class OfflineBatchHost:
             actual, records = self._read()
             if actual != target:
                 fail("commit_mismatch")
-            applied = records[row["id"]]
-            if plan is not None:
-                verify_applied_snapshot(plan, _snapshot(applied, self._collection_id))
-            points = [tuple(obj.matrix_world @ v.co) for v in obj.data.vertices]
-            matrix = rotation_matrix_xyz(tuple(math.degrees(x) for x in row["rotation"]))
-            for point, co in zip(points, row["vertices"]):
-                expected = tuple(row["location"][i] + sum(
-                    matrix[i][j] * co[j] * row["scale"][j] for j in range(3))
-                    for i in range(3))
-                if any(abs(a - b) * 1000 > LOCATION_TOL_MM
-                       for a, b in zip(point, expected)):
-                    fail("commit_mismatch")
-            measured = _extents(points)
-            predicted = _world_extents(row)
-            if any(abs(a - b) > LOCATION_TOL_MM for a, b in zip(measured, predicted)):
-                fail("commit_mismatch")
+            measured = self._verify_base_write(obj, row, plan, records)
             if time.monotonic() - start >= _APPLY_LIMIT_SECONDS:
                 fail("execution_timeout")
             status = self._ledger.settle_local(operation_id, actual)

@@ -164,3 +164,5 @@ K06d offline sequential ledger candidate added; tests pending. One-shot local ap
 - K06e2 private opt-in approved mixed appearance batch candidate added; prior default host remains pristine-only; dual Blender and source CI pending. No new MCP exposure.
 
 - K06e2 offline integration PASS at d229d06; 216/216 Windows/Ubuntu/macOS, full Windows Blender 4.5.0/5.3.1 host run 50384479733 with identical eight-step metrics and fault/cleanup markers. K06e offline gate accepted. K06f recovery/compensation next; no runtime or local launch, no main merge. See PHASE_05K_K06E2_BATCH.md.
+
+- K06f1 offline exact current-step compensation and local receipt reconciliation candidate added; source and dual Blender tests pending. No runtime or live launch. K06f2 transport/lifecycle/persistence pending.

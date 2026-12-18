@@ -276,6 +276,7 @@ class OfflineAppearanceBatchHost(base.OfflineBatchHost):
                    "evaluated_reservation": self._reservation(row),
                    "aggregate_evaluated_reservation": totals,
                    "target_state_hash": target.state_hash, "planner_hash": plan.plan_hash}
+        preview.update(self._preview_metadata())
         preview_hash = digest(preview)
         approval_hash = self._ledger.prepare_local(operation_id, before, target, preview_hash)
         self._preview = (operation_id, row, plan, preview_hash, target)

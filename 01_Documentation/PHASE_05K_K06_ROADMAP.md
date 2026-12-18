@@ -54,3 +54,6 @@ K06e1 candidate: offline typed assign_material, add_bevel and add_triangulate pl
 K06e2 private mixed batch host candidate: creation, pristine transform, material and modifier one-shot approval, aggregate evaluated bounds, owned readback and fault lock. See PHASE_05K_K06E2_BATCH.md; CI pending. K06f recovery and K06g live gate remain separate.
 
 - K06e2 offline integration PASS at d229d06; 216/216 Windows/Ubuntu/macOS, full Windows Blender 4.5.0/5.3.1 host run 50384479733 with identical eight-step metrics and fault/cleanup markers. K06e offline gate accepted. K06f recovery/compensation next; no runtime or local launch, no main merge. See PHASE_05K_K06E2_BATCH.md.
+
+
+K06f1 candidate: verified current-claim compensation only on exact pre/target evidence plus bounded ID inventory, pure recovery policy, isolated host and two real Blender fixture modes; CI pending. K06f2 actual transport/lifecycle/restart/persistence evidence remains gated. See PHASE_05K_K06F1_RECOVERY.md.
