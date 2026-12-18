@@ -156,3 +156,5 @@ K06d offline sequential ledger candidate added; tests pending. One-shot local ap
 - K06d offline ledger source gate PASS (`877858f`, 198 source tests); isolated actual Blender batch host candidate and eight-operation smoke added, dual-version CI pending. No new MCP tools, local launch or main merge.
 
 - K06d Windows offline host PASS at ab369a3; run 50381251166 both Blender versions and all prior host regressions success, three K06d markers each. 198 Windows/Ubuntu source tests, fresh macOS source queued. See PHASE_05K_K06D_BATCH_LEDGER.md for measured geometry, failure semantics and limitations. No runtime MCP, no main merge.
+
+- K06e1 typed material/modifier planner and isolated Blender parity fixture candidate added. Source and dual-version CI pending; K06e2 transactional integration required. No MCP or local launch.

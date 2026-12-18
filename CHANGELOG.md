@@ -177,3 +177,5 @@ K06d offline sequential ledger candidate added; tests pending. One-shot local ap
 - K06d isolated Blender batch host candidate: stable creation UUID, exact modeled-state pre/post digest, per-step approval, actual world-vertex readback, exclusive collection ownership and fail-closed unknown outcome. Ledger CI at 877858f all green; new smoke pending. No transport or recovery exposure.
 
 - K06d Windows offline host PASS at ab369a3; run 50381251166 both Blender versions and all prior host regressions success, three K06d markers each. 198 Windows/Ubuntu source tests, fresh macOS source queued. See PHASE_05K_K06D_BATCH_LEDGER.md for measured geometry, failure semantics and limitations. No runtime MCP, no main merge.
+
+- K06e1 adds fixed Principled linear RGB/metallic/roughness, bounded box bevel, deterministic triangulation schemas, trusted base mesh signature, evaluated mesh verifier and isolated real Blender tests. No new runtime paths; CI pending.
