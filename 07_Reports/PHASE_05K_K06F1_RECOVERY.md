@@ -25,3 +25,8 @@ Successful commit settlement is outside compensation handling. If an already com
 ## Acceptance
 
 Six pure decision tests and two factory-startup Blender fixture modes: verified no-write, primitive, transform, modifier, material restoration; earlier steps preserved; discarded receipt/replay; pre-claim inventory drift; unknown untracked orphan post-write; separate interrupted inverse mode; cross-host lock; baseline cleanup only in test harness. Required markers K06F_BLENDER_COMPENSATION_OK, K06F_BLENDER_RECEIPT_REPLAY_OK, K06F_BLENDER_UNKNOWN_LOCK_OK (both modes) and K06F_BLENDER_CLEANUP_OK (both modes) on both Blender versions. Source and dual-version CI pending. No main merge.
+
+
+## Initial candidate finding
+
+Pinned bf947e9: 222 source tests passed three platforms (run 50387423690), both real Blender jobs 155456118803 and 155456119175 in run 50387423742 failed material compensation readback at _decoration after removing the single material; new host locked outcome_unknown. A residual object material slot survived the pop path. Correction uses clear of only the verified single newly assigned slot, refresh, and explicitly requires both mesh and object material slot arrays empty before removing the generated unreferenced material. The ownership guard is unchanged. Fresh dual-version CI required; initial failure is not a PASS.

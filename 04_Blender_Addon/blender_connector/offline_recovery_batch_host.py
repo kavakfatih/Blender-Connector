@@ -127,8 +127,14 @@ class OfflineRecoveryBatchHost(OfflineAppearanceBatchHost):
                 if (material is None or material.as_pointer() != self._materials[object_id][1]
                         or material.users != 1 or material.use_fake_user):
                     fail("ownership_violation")
-                obj.data.materials.pop(index=0)
-                if material.users != 0:
+                # Both Blender versions can retain a stale object slot after pop.
+                # The prior object was proven to have zero slots, and the only
+                # current slot belongs to this claim. Clear the entire one-slot
+                # array (not a pre-existing material) and force data refresh.
+                obj.data.materials.clear()
+                obj.data.update()
+                bpy.context.view_layer.update()
+                if len(obj.data.materials) or len(obj.material_slots) or material.users != 0:
                     fail("ownership_violation")
                 bpy.data.materials.remove(material, do_unlink=False)
                 del self._materials[object_id]
