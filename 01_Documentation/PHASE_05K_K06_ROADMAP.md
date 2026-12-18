@@ -57,3 +57,5 @@ K06e2 private mixed batch host candidate: creation, pristine transform, material
 
 
 K06f1 candidate: verified current-claim compensation only on exact pre/target evidence plus bounded ID inventory, pure recovery policy, isolated host and two real Blender fixture modes; CI pending. K06f2 actual transport/lifecycle/restart/persistence evidence remains gated. See PHASE_05K_K06F1_RECOVERY.md.
+
+- K06f1 offline compensation PASS at 6e984e7 (initial bf947e9 failed material slot readback; exact slot-clear correction passed 222/222 Windows/Ubuntu/macOS and full dual Blender 50387862421 with all recovery markers). K06f2 actual transport/lifecycle/persistent recovery still pending. No MCP/live launch or main merge. See PHASE_05K_K06F1_RECOVERY.md.
