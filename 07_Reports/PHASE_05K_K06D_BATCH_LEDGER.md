@@ -1,8 +1,8 @@
 # K06d — Offline bounded multi-operation ledger
 
-Status: implementation candidate; source CI pending. 18 December 2026 (TR).
+Status: offline ledger source PASS at 877858f; isolated real-Blender host candidate pending dual-version CI. 18 December 2026 (TR).
 
-The ledger coordinates one batch per local session, with at most eight sequential steps, eight total owned objects, 2048 total vertices and 2048 total faces. These are deliberately conservative pilot limits, not production limits. It accepts only the K06a primitive and K06c transform schemas. Transform object revision is distinct from the scene/collection revision. No automatic creation-to-transform reference resolution is implemented; a future host must bind actual object UUIDs.
+The ledger coordinates one batch per local session, with at most eight sequential steps, eight total owned objects, 2048 total vertices and 2048 total faces. These are deliberately conservative pilot limits, not production limits. It accepts only the K06a primitive and K06c transform schemas. Transform object revision is distinct from the scene/collection revision. In the ledger alone no creation-to-transform reference resolution is implemented; the isolated host below binds a created object's UUID to its creation operation UUID.
 
 The trusted host must independently establish the isolated owned collection, scene identity, exact revision and canonical full-state hash, construct a concrete operation preview and predicted post-state, and verify the actual post-state. The ledger checks those supplied contracts, not Blender itself. It must never accept Context objects, preview hashes or settlement evidence from a remote caller. No arbitrary Python, file, socket, MCP entrypoint, bpy or callback.
 
@@ -13,3 +13,15 @@ Completed steps remain applied. Confirmed current-step rollback stops the batch,
 ## Acceptance boundary
 
 Pure source unit tests cover sequential claims, replay after completion or in-flight, per-step approval, order, input detachment, expiry/revocation, context and settlement mismatches, verified/unverified rollback, caps, thread and clock guards. CI must run before acceptance. These are simulations of a trusted host contract, not actual Blender transactions. Next gate: implement trusted snapshot construction, actual isolated collection/geometry transaction executor, real Blender fault injection and rollback verification before MCP exposure. K04/05J verified packages and runtime unchanged. No main merge.
+
+## Source ledger evidence
+
+Pinned 877858fda715afe2bc03454e37280184910401e0: push connector tests run 50175170247, PR connector tests run 50175184141, Windows K00 run 50175170238 and dual Windows Blender host run 50175170266 all concluded success. Source suite contains 198 tests including 14 ledger tests. This is not evidence for the new host below.
+
+## Offline Blender owned-collection host candidate
+
+New offline_batch_host.py is deliberately unregistered, unsaved background-only, single-scene with scale_length=1. It creates a fresh collection after validating the bounded batch. A single active batch is supported in the process. Created objects use the creation operation UUID as their object identifier, initial object revision 1; transform operations must state that identifier and current per-object revision. The host binds actual object and mesh datablock pointers, tags, exclusive links, users, allowed mesh topology, transform channels, identity and revision. It rejects extra collection members, nested/shared/linked data, parents, children, animation/modifiers/constraints, non-XYZ rotation and delta transforms. No arbitrary deletion, remote callback, file, render, or MCP surface. Existing scene objects are not selected or changed.
+
+Before approval, the host predicts canonical float32 Blender coordinates and channels, binds modeled state and geometric preview to one-shot approval, re-reads context before claim, and reads actual mesh topology and transforms after apply. The preview measures mesh-vertex world extents, not the conservative rotated bounding box for non-box solids; every resulting world vertex is checked at 0.01 mm tolerance. Exact state digest covers modeled geometry/topology/names/revisions/transforms, not every Blender property. Unexpected float storage boundary failures are rejected. No-op transforms still increment revisions. Context drift before claim blocks subsequent writes; failed or ambiguous apply locks process-local host creation/execution, preserves unknown evidence and skips subsequent steps. The five-second apply budget is detected after the synchronous operation, not a hard interrupt. No automatic compensation, persistent crash recovery, live approval UI or actual transport response-loss handling; K06f remains required. Test-only fault injection simulates write followed by missing completion, not an actual network failure. Cleanup is explicitly test harness only.
+
+Headless CI candidate exercises eight ordered operations covering four primitives and translation/rotation/scale, exact replay rejection, name collision, stale pre-claim state, foreign members, synthetic post-write failure and no rearm; compares factory objects and cleanup. Evidence markers K06D_BLENDER_BATCH_OK, K06D_BLENDER_FAULT_LOCK_OK, K06D_BLENDER_CLEANUP_OK must be seen in both pinned Blender versions before offline acceptance.
