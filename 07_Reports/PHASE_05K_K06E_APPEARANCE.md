@@ -43,3 +43,6 @@ Pinned source 47d2b2179c79dd8dbdb05241441d2218e5cbaff0. General push run 5038276
 | Triangulate | Cone | 65 | 126 | 50 × 50 × 40 | 26137.9038 |
 
 Volume is measured on the tessellated Blender mesh, not the theoretical continuous cylinder/sphere/cone. Bevel width and segment values were varied together, not an isolated experiment controlling one variable. Signed volume, fixed properties and immutable base mesh were verified by the fixture. This is K06e1 parity acceptance only, not K06e2 approved execution or overall K06e gate completion. K06d prior macOS source job 155434333348 also completed 198/198 SUCCESS after its initial queue.
+
+
+K06e2 integration candidate added in separate private opt-in host. See PHASE_05K_K06E2_BATCH.md. Fresh dual-version CI pending.

@@ -160,3 +160,5 @@ K06d offline sequential ledger candidate added; tests pending. One-shot local ap
 - K06e1 typed material/modifier planner and isolated Blender parity fixture candidate added. Source and dual-version CI pending; K06e2 transactional integration required. No MCP or local launch.
 
 - K06e1 offline planner and Blender parity PASS at 47d2b21: 210/210 Windows/Ubuntu/macOS source; dual host 50382760889 all prior regressions and eight appearance metrics identical in 4.5.0/5.3.1. K06d macOS 198/198 confirmed after queue. K06e2 approval/ledger/executor integration pending, no MCP, no main merge.
+
+- K06e2 private opt-in approved mixed appearance batch candidate added; prior default host remains pristine-only; dual Blender and source CI pending. No new MCP exposure.

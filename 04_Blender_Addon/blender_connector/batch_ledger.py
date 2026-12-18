@@ -66,7 +66,7 @@ def _context_valid(ctx):
             and ((ctx.object_count == 0) == (ctx.face_count == 0)))
 
 
-def _build_steps(entries, start):
+def _build_steps(entries, start, allow_appearance=False):
     import json
     if type(entries) not in (list, tuple) or not 1 <= len(entries) <= MAX_STEPS:
         fail("invalid_batch")
@@ -96,6 +96,17 @@ def _build_steps(entries, start):
             if normalized["request_id"] != op_id:
                 fail("conflict")
             delta = (0, 0, 0)
+        elif allow_appearance:
+            # Separate trusted local host opt-in; no runtime or remote catalog.
+            from .appearance_planner import REGISTRY as APPEARANCE_REGISTRY, validate_payload as validate_appearance
+            if op not in APPEARANCE_REGISTRY:
+                fail("unknown_operation")
+            normalized = validate_appearance(op, args)
+            if normalized["request_id"] != op_id:
+                fail("conflict")
+            # Base mesh counts stay unchanged. The appearance host must reserve
+            # and verify aggregate evaluated geometry separately.
+            delta = (0, 0, 0)
         else:
             fail("unknown_operation")
         counts = [a + b for a, b in zip(counts, delta)]
@@ -108,12 +119,14 @@ def _build_steps(entries, start):
 
 class BatchLedger:
     """One bounded batch per local session; terminal states cannot be rearmed."""
-    def __init__(self, batch_id, entries, context, clock=time.monotonic):
+    def __init__(self, batch_id, entries, context, clock=time.monotonic, *, allow_appearance=False):
         if threading.current_thread() is not threading.main_thread():
             fail("wrong_thread")
         if not uuid4_text(batch_id) or not _context_valid(context):
             fail("invalid_batch")
-        self._steps = _build_steps(entries, context)
+        if type(allow_appearance) is not bool:
+            fail("invalid_batch")
+        self._steps = _build_steps(entries, context, allow_appearance)
         self._clock = clock
         now = clock()
         if not math.isfinite(now):

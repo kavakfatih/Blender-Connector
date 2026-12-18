@@ -181,3 +181,5 @@ K06d offline sequential ledger candidate added; tests pending. One-shot local ap
 - K06e1 adds fixed Principled linear RGB/metallic/roughness, bounded box bevel, deterministic triangulation schemas, trusted base mesh signature, evaluated mesh verifier and isolated real Blender tests. No new runtime paths; CI pending.
 
 - K06e1 offline planner and Blender parity PASS at 47d2b21: 210/210 Windows/Ubuntu/macOS source; dual host 50382760889 all prior regressions and eight appearance metrics identical in 4.5.0/5.3.1. K06d macOS 198/198 confirmed after queue. K06e2 approval/ledger/executor integration pending, no MCP, no main merge.
+
+- K06e2: local opt-in ledger plus private mixed host; material/modifier composition, exact before/after state, evaluation caps, property readback, replay denial, drift and fault lock. CI candidate only.

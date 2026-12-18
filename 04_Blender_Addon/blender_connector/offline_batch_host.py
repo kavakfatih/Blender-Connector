@@ -111,7 +111,7 @@ class OfflineBatchHost:
         self._preview = None
         # Validate all schemas and aggregate budgets prior to creating a collection.
         initial = _context(self._scene_id, self._collection_id, 0, {})
-        self._ledger = BatchLedger(batch_id, entries, initial)
+        self._ledger = self._new_ledger(batch_id, entries, initial)
         self._entries = deepcopy(entries)
         self._collection_name = "BC_K06D_" + self._collection_id
         collection = bpy.data.collections.new(self._collection_name)
@@ -121,6 +121,18 @@ class OfflineBatchHost:
         self._scene.collection.children.link(collection)
         self._read()
         _ACTIVE = self
+
+    def _new_ledger(self, batch_id, entries, initial):
+        return BatchLedger(batch_id, entries, initial)
+
+    def _decoration(self, obj, row):
+        if len(obj.modifiers) or len(obj.data.materials):
+            fail("ownership_violation")
+        return {}
+
+    def _validate_proposed(self, records):
+        # Extended local host may enforce additional evaluated-mesh budgets.
+        pass
 
     def _collection(self):
         _main()
@@ -148,7 +160,7 @@ class OfflineBatchHost:
                 or obj.library is not None or obj.override_library is not None
                 or obj.users != 1 or tuple(obj.users_collection) != (collection,)
                 or self._scene.objects.get(obj.name) != obj
-                or obj.parent is not None or obj.children or obj.modifiers
+                or obj.parent is not None or obj.children
                 or obj.constraints or obj.animation_data is not None
                 or obj.rotation_mode != "XYZ" or obj.instance_type != "NONE"
                 or tuple(obj.delta_location) != (0., 0., 0.)
@@ -160,7 +172,7 @@ class OfflineBatchHost:
         if (self._objects[object_id][1] != mesh.as_pointer()
                 or mesh.library is not None or mesh.override_library is not None
                 or mesh.users != 1 or mesh.animation_data is not None
-                or mesh.shape_keys is not None or len(mesh.materials)
+                or mesh.shape_keys is not None
                 or len(mesh.vertices) > MAX_VERTICES or len(mesh.polygons) > MAX_FACES
                 or len(mesh.edges) > MAX_VERTICES * 3
                 or len(mesh.loops) > MAX_FACES * 64):
@@ -173,10 +185,12 @@ class OfflineBatchHost:
         if any(abs(max(v[i] for v in vertices) + min(v[i] for v in vertices)) > 2e-6
                for i in range(3)):
             fail("ownership_violation")
-        return {"id": object_id, "revision": rev, "name": obj.name,
+        row = {"id": object_id, "revision": rev, "name": obj.name,
                 "mesh_name": mesh.name, "vertices": vertices, "faces": faces,
                 "edges": edges, "location": _vec(obj.location),
                 "rotation": _vec(obj.rotation_euler), "scale": _vec(obj.scale)}
+        row.update(self._decoration(obj, row))
+        return row
 
     def _read(self):
         collection = self._collection()
@@ -246,6 +260,7 @@ class OfflineBatchHost:
             # Reject preview if Blender's storage precision violates the planner.
             verify_applied_snapshot(plan, _snapshot(row, self._collection_id))
         proposed[row["id"]] = row
+        self._validate_proposed(proposed)
         target = _context(self._scene_id, self._collection_id, self._revision + 1, proposed)
         preview = {"operation_id": operation_id, "operation": operation,
                    "object_id": row["id"], "name": row["name"],
