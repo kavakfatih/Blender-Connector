@@ -17,3 +17,21 @@ Unexpected failure after claim marks outcome_unknown, skips remaining steps and 
 ## Verification candidate
 
 Six pure ledger tests cover opt-in/default rejection, approval/replay, exact inputs, base count drift and unknown stop. Real Blender mixed eight-step smoke covers both material+modifier orders, creation and translation, detached preview, actual evaluated readback, replay, aggregate budget rejection, duplicate material and decorated transform rejection, previous material drift, name collision after approval, post-write exception, cross-host lock and baseline-scene cleanup. Test harness only removes synthetic data. Required both Blender versions: K06E2_BLENDER_BATCH_OK, K06E2_BLENDER_FAULT_LOCK_OK, K06E2_BLENDER_CLEANUP_OK. CI pending; no main merge.
+
+
+## K06e2 offline acceptance — PASS
+
+Pinned source d229d06fac377a2790dbe9d07c3649ee83ad89f5. PR source run 50384489675 all three platforms SUCCESS; Windows and Ubuntu push logs 155445772253/155445772178 and macOS PR log 155445802656 each report 216/216 OK. Windows K00 run 50384479773 SUCCESS. Full Windows dual-version host run 50384479733 both jobs SUCCESS: Blender 4.5.0 job 155445772527, 5.3.1 job 155445772036. Both raw logs confirm K06E2_BLENDER_BATCH_OK, K06E2_BLENDER_FAULT_LOCK_OK and K06E2_BLENDER_CLEANUP_OK, with all eight operation records exactly equal between versions. K06d/K06e1 and prior host regressions remain green.
+
+| Revision | Operation | Evaluated local vertices / faces | Local dimensions mm | Signed volume mm³ |
+|---:|---|---:|---|---:|
+| 1 | Create box | Base 8 / 6 | 20 × 30 × 40 | — |
+| 2 | Translate box (120 mm X) | Base unchanged | 20 × 30 × 40 | — |
+| 3 | Assign material to box | 8 / 6 | 20 × 30 × 40 | 23999.9984 |
+| 4 | Bevel material box (1.5 mm, 2 segments) | 56 / 54 | 20 × 30 × 40 | 23770.5016 |
+| 5 | Create cylinder | Base 128 / 66 | 100 × 100 × 20 | — |
+| 6 | Triangulate cylinder | 128 / 252 | 100 × 100 × 20 | 156827.4226 |
+| 7 | Assign material to triangulated cylinder | 128 / 252 | 100 × 100 × 20 | 156827.4226 |
+| 8 | Create sphere | Base 482 / 512 | 35 × 35 × 35 | — |
+
+Both combination orders passed; no duplicated mesh/material on replay; aggregate reservation failure prevented a third bevel, previous material drift and name collision blocked new claims, duplicate material/decorated transform rejected. Fixture write-then-exception left one earlier applied step, one outcome_unknown step and one skipped step; subsequent host creation refused. This is process-local, not persistent or real response-loss recovery. Cleanup belongs to the test harness, not a remote deletion function. K06e offline gate accepted; K06f recovery/compensation next. No local user-machine launch or live tool exposure. K06g package/live authorization and main merge remain gated.

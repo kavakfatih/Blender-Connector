@@ -46,3 +46,5 @@ Volume is measured on the tessellated Blender mesh, not the theoretical continuo
 
 
 K06e2 integration candidate added in separate private opt-in host. See PHASE_05K_K06E2_BATCH.md. Fresh dual-version CI pending.
+
+- K06e2 offline integration PASS at d229d06; 216/216 Windows/Ubuntu/macOS, full Windows Blender 4.5.0/5.3.1 host run 50384479733 with identical eight-step metrics and fault/cleanup markers. K06e offline gate accepted. K06f recovery/compensation next; no runtime or local launch, no main merge. See PHASE_05K_K06E2_BATCH.md.
